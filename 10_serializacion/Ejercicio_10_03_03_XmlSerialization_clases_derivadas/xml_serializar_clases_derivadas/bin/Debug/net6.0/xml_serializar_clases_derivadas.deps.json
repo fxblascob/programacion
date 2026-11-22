@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v6.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v6.0": {
+      "xml_serializar_clases_derivadas/1.0.0": {
+        "runtime": {
+          "xml_serializar_clases_derivadas.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "xml_serializar_clases_derivadas/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,9 @@
+C:\Users\mestr\Dropbox\modulos\programacion\temario\13_web_mvc\mvcNetCoreEntityFramework\MvcAcademia\obj\Debug\net10.0\MvcAcademia.csproj.AssemblyReference.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\13_web_mvc\mvcNetCoreEntityFramework\MvcAcademia\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\mestr\Dropbox\modulos\programacion\temario\13_web_mvc\mvcNetCoreEntityFramework\MvcAcademia\obj\Debug\net10.0\MvcAcademia.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mestr\Dropbox\modulos\programacion\temario\13_web_mvc\mvcNetCoreEntityFramework\MvcAcademia\obj\Debug\net10.0\MvcAcademia.AssemblyInfoInputs.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\13_web_mvc\mvcNetCoreEntityFramework\MvcAcademia\obj\Debug\net10.0\MvcAcademia.AssemblyInfo.cs
+C:\Users\mestr\Dropbox\modulos\programacion\temario\13_web_mvc\mvcNetCoreEntityFramework\MvcAcademia\obj\Debug\net10.0\MvcAcademia.csproj.CoreCompileInputs.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\13_web_mvc\mvcNetCoreEntityFramework\MvcAcademia\obj\Debug\net10.0\MvcAcademia.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\13_web_mvc\mvcNetCoreEntityFramework\MvcAcademia\obj\Debug\net10.0\MvcAcademia.RazorAssemblyInfo.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\13_web_mvc\mvcNetCoreEntityFramework\MvcAcademia\obj\Debug\net10.0\MvcAcademia.RazorAssemblyInfo.cs

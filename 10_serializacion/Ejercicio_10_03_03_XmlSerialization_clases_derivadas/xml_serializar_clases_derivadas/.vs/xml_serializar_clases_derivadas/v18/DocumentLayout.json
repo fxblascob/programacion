@@ -1,0 +1,81 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_03_03_XmlSerialization_clases_derivadas\\xml_serializar_clases_derivadas\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BA501F-54C7-4824-8224-1F8242BCB49B}|xml_serializar_clases_derivadas.csproj|c:\\users\\mestr\\dropbox\\modulos\\programacion\\temario\\10_serializacion\\ejercicio_10_03_03_xmlserialization_clases_derivadas\\xml_serializar_clases_derivadas\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9BA501F-54C7-4824-8224-1F8242BCB49B}|xml_serializar_clases_derivadas.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BA501F-54C7-4824-8224-1F8242BCB49B}|xml_serializar_clases_derivadas.csproj|c:\\users\\mestr\\dropbox\\modulos\\programacion\\temario\\10_serializacion\\ejercicio_10_03_03_xmlserialization_clases_derivadas\\xml_serializar_clases_derivadas\\xml_serializar_clases_derivadas.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{F9BA501F-54C7-4824-8224-1F8242BCB49B}|xml_serializar_clases_derivadas.csproj|solutionrelative:xml_serializar_clases_derivadas.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "xml_serializar_clases_derivadas",
+              "DocumentMoniker": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_03_03_XmlSerialization_clases_derivadas\\xml_serializar_clases_derivadas\\xml_serializar_clases_derivadas.csproj",
+              "RelativeDocumentMoniker": "xml_serializar_clases_derivadas.csproj",
+              "ToolTip": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_03_03_XmlSerialization_clases_derivadas\\xml_serializar_clases_derivadas\\xml_serializar_clases_derivadas.csproj",
+              "RelativeToolTip": "xml_serializar_clases_derivadas.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-03-10T10:58:30.355Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_03_03_XmlSerialization_clases_derivadas\\xml_serializar_clases_derivadas\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_03_03_XmlSerialization_clases_derivadas\\xml_serializar_clases_derivadas\\Program.cs*",
+              "RelativeToolTip": "Program.cs*",
+              "ViewState": "AgIAABcAAAAAAAAAAAA3wAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2023-05-04T06:11:13.34Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

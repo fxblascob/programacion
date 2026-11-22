@@ -1,0 +1,16 @@
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\bin\Debug\net6.0-windows\contactos.exe
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\bin\Debug\net6.0-windows\contactos.deps.json
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\bin\Debug\net6.0-windows\contactos.runtimeconfig.json
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\bin\Debug\net6.0-windows\contactos.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\bin\Debug\net6.0-windows\contactos.pdb
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\obj\Debug\net6.0-windows\contactos.FrmContactos.resources
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\obj\Debug\net6.0-windows\contactos.csproj.GenerateResource.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\obj\Debug\net6.0-windows\contactos.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\obj\Debug\net6.0-windows\contactos.AssemblyInfoInputs.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\obj\Debug\net6.0-windows\contactos.AssemblyInfo.cs
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\obj\Debug\net6.0-windows\contactos.csproj.CoreCompileInputs.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\obj\Debug\net6.0-windows\contactos.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\obj\Debug\net6.0-windows\refint\contactos.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\obj\Debug\net6.0-windows\contactos.pdb
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\obj\Debug\net6.0-windows\contactos.genruntimeconfig.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\windows_forms\contactos\obj\Debug\net6.0-windows\ref\contactos.dll

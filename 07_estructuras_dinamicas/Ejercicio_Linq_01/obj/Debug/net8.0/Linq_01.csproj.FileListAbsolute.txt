@@ -1,0 +1,14 @@
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Linq_01\bin\Debug\net8.0\Linq_01.exe
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Linq_01\bin\Debug\net8.0\Linq_01.deps.json
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Linq_01\bin\Debug\net8.0\Linq_01.runtimeconfig.json
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Linq_01\bin\Debug\net8.0\Linq_01.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Linq_01\bin\Debug\net8.0\Linq_01.pdb
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Linq_01\obj\Debug\net8.0\Linq_01.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Linq_01\obj\Debug\net8.0\Linq_01.AssemblyInfoInputs.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Linq_01\obj\Debug\net8.0\Linq_01.AssemblyInfo.cs
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Linq_01\obj\Debug\net8.0\Linq_01.csproj.CoreCompileInputs.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Linq_01\obj\Debug\net8.0\Linq_01.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Linq_01\obj\Debug\net8.0\refint\Linq_01.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Linq_01\obj\Debug\net8.0\Linq_01.pdb
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Linq_01\obj\Debug\net8.0\Linq_01.genruntimeconfig.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Linq_01\obj\Debug\net8.0\ref\Linq_01.dll

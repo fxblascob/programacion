@@ -1,0 +1,14 @@
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\Ejercicio_9_6_1\Ejercicio_9_6_1\obj\Debug\netcoreapp3.1\Ejercicio_9_6_1.AssemblyInfoInputs.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\Ejercicio_9_6_1\Ejercicio_9_6_1\obj\Debug\netcoreapp3.1\Ejercicio_9_6_1.AssemblyInfo.cs
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\Ejercicio_9_6_1\Ejercicio_9_6_1\obj\Debug\netcoreapp3.1\Ejercicio_9_6_1.csproj.CoreCompileInputs.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\Ejercicio_9_6_1\Ejercicio_9_6_1\bin\Debug\netcoreapp3.1\Ejercicio_9_6_1.exe
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\Ejercicio_9_6_1\Ejercicio_9_6_1\bin\Debug\netcoreapp3.1\Ejercicio_9_6_1.deps.json
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\Ejercicio_9_6_1\Ejercicio_9_6_1\bin\Debug\netcoreapp3.1\Ejercicio_9_6_1.runtimeconfig.json
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\Ejercicio_9_6_1\Ejercicio_9_6_1\bin\Debug\netcoreapp3.1\Ejercicio_9_6_1.runtimeconfig.dev.json
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\Ejercicio_9_6_1\Ejercicio_9_6_1\bin\Debug\netcoreapp3.1\Ejercicio_9_6_1.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\Ejercicio_9_6_1\Ejercicio_9_6_1\bin\Debug\netcoreapp3.1\Ejercicio_9_6_1.pdb
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\Ejercicio_9_6_1\Ejercicio_9_6_1\obj\Debug\netcoreapp3.1\Ejercicio_9_6_1.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\Ejercicio_9_6_1\Ejercicio_9_6_1\obj\Debug\netcoreapp3.1\Ejercicio_9_6_1.pdb
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\Ejercicio_9_6_1\Ejercicio_9_6_1\obj\Debug\netcoreapp3.1\Ejercicio_9_6_1.genruntimeconfig.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\Ejercicio_9_6_1\Ejercicio_9_6_1\obj\Debug\netcoreapp3.1\Ejercicio_9_6_1.csproj.AssemblyReference.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\09_bibliotecas\Ejercicio_9_6_1\Ejercicio_9_6_1\obj\Debug\netcoreapp3.1\Ejercicio_9_6_1.GeneratedMSBuildEditorConfig.editorconfig

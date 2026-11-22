@@ -1,0 +1,17 @@
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\bin\Debug\net8.0-windows\PrimeraAplicacion.exe
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\bin\Debug\net8.0-windows\PrimeraAplicacion.deps.json
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\bin\Debug\net8.0-windows\PrimeraAplicacion.runtimeconfig.json
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\bin\Debug\net8.0-windows\PrimeraAplicacion.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\bin\Debug\net8.0-windows\PrimeraAplicacion.pdb
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\obj\Debug\net8.0-windows\PrimeraAplicacion.Form1.resources
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\obj\Debug\net8.0-windows\PrimeraAplicacion.Properties.Resources.resources
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\obj\Debug\net8.0-windows\PrimeraAplicacion.csproj.GenerateResource.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\obj\Debug\net8.0-windows\PrimeraAplicacion.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\obj\Debug\net8.0-windows\PrimeraAplicacion.AssemblyInfoInputs.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\obj\Debug\net8.0-windows\PrimeraAplicacion.AssemblyInfo.cs
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\obj\Debug\net8.0-windows\PrimeraAplicacion.csproj.CoreCompileInputs.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\obj\Debug\net8.0-windows\PrimeraAplicacion.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\obj\Debug\net8.0-windows\refint\PrimeraAplicacion.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\obj\Debug\net8.0-windows\PrimeraAplicacion.pdb
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\obj\Debug\net8.0-windows\PrimeraAplicacion.genruntimeconfig.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\09_bibliotecas\windows_forms\PrimeraAplicacion\obj\Debug\net8.0-windows\ref\PrimeraAplicacion.dll

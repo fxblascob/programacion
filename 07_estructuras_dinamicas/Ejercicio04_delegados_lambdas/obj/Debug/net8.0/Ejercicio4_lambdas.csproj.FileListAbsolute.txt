@@ -1,0 +1,14 @@
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Ejercicio4_lambdas\bin\Debug\net8.0\Ejercicio4_lambdas.exe
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Ejercicio4_lambdas\bin\Debug\net8.0\Ejercicio4_lambdas.deps.json
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Ejercicio4_lambdas\bin\Debug\net8.0\Ejercicio4_lambdas.runtimeconfig.json
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Ejercicio4_lambdas\bin\Debug\net8.0\Ejercicio4_lambdas.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Ejercicio4_lambdas\bin\Debug\net8.0\Ejercicio4_lambdas.pdb
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Ejercicio4_lambdas\obj\Debug\net8.0\Ejercicio4_lambdas.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Ejercicio4_lambdas\obj\Debug\net8.0\Ejercicio4_lambdas.AssemblyInfoInputs.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Ejercicio4_lambdas\obj\Debug\net8.0\Ejercicio4_lambdas.AssemblyInfo.cs
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Ejercicio4_lambdas\obj\Debug\net8.0\Ejercicio4_lambdas.csproj.CoreCompileInputs.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Ejercicio4_lambdas\obj\Debug\net8.0\Ejercicio4_lambdas.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Ejercicio4_lambdas\obj\Debug\net8.0\refint\Ejercicio4_lambdas.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Ejercicio4_lambdas\obj\Debug\net8.0\Ejercicio4_lambdas.pdb
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Ejercicio4_lambdas\obj\Debug\net8.0\Ejercicio4_lambdas.genruntimeconfig.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\Ejercicio4_lambdas\obj\Debug\net8.0\ref\Ejercicio4_lambdas.dll

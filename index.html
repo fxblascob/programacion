@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programación en C# — Temario completo (1º DAM)</title>
+  <link rel="stylesheet" href="assets/nav.css">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #312e81;
+      --primary-light: #eef2ff;
+      --secondary: #0ea5e9;
+      --secondary-light: #e0f2fe;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #f59e0b;
+      --accent-light: #fffbeb;
+      --emerald: #059669;
+      --emerald-light: #ecfdf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 2rem 1rem 3rem;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Portada / Hero */
+    header.hero {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 58%, #0ea5e9 100%);
+      color: #ffffff;
+      padding: 2.85rem 2.25rem 2.4rem;
+      border-radius: 1.15rem;
+      box-shadow: 0 16px 32px -10px rgba(49, 46, 129, 0.32);
+      margin-bottom: 1.75rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.28rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.95rem;
+    }
+
+    header.hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 0.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    header.hero .hero-subtitle {
+      font-size: 1.12rem;
+      color: #e0e7ff;
+      max-width: 720px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .stat-pill {
+      background: rgba(15, 23, 42, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    /* Buscador rápido en portada */
+    .hero-search-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative;
+      text-align: left;
+    }
+
+    .hero-search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: #ffffff;
+      border-radius: 0.75rem;
+      padding: 0.55rem 0.9rem;
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.3);
+    }
+
+    .hero-search-box svg {
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    .hero-search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 0.98rem;
+      font-family: inherit;
+      color: #0f172a;
+      background: transparent;
+      min-width: 0;
+    }
+
+    .hero-search-box input::placeholder {
+      color: #94a3b8;
+    }
+
+    .hero-search-clear {
+      display: none;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .hero-search-clear.visible {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-search-dropdown {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 0.5rem);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      box-shadow: 0 20px 44px -10px rgba(15, 23, 42, 0.25);
+      max-height: 360px;
+      overflow-y: auto;
+      z-index: 50;
+      padding: 0.4rem;
+    }
+
+    .hero-search-dropdown.open {
+      display: block;
+    }
+
+    /* Banner continuar leyendo */
+    .resume-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: #ffffff;
+      border: 1px solid #c7d2fe;
+      border-left: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 0.9rem 1.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 10px -2px rgba(79, 70, 229, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .resume-banner.visible {
+      display: flex;
+    }
+
+    .resume-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .resume-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.35rem;
+    }
+
+    .resume-title {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.96rem;
+    }
+
+    .resume-go {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.45rem 0.95rem;
+      border-radius: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: background-color 0.15s;
+    }
+
+    .resume-go:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Filtros de evaluación */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-tab {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .filter-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 10px -2px rgba(79, 70, 229, 0.35);
+    }
+
+    /* Bloques de evaluación */
+    section.eval-block {
+      margin-bottom: 2.25rem;
+    }
+
+    section.eval-block.hidden {
+      display: none;
+    }
+
+    .eval-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .eval-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .eval-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .eval-pill.ev1 { background: var(--primary-light); color: var(--primary-dark); }
+    .eval-pill.ev2 { background: var(--secondary-light); color: #0369a1; }
+    .eval-pill.ev3 { background: var(--emerald-light); color: #047857; }
+    .eval-pill.ev-ex { background: var(--accent-light); color: #b45309; }
+
+    .eval-header h2 {
+      font-size: 1.38rem;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .eval-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Rejilla de tarjetas */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .topic-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.35rem 1.4rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .topic-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.16);
+    }
+
+    .topic-card.is-complement {
+      border-style: dashed;
+      border-color: #93c5fd;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 45%);
+    }
+
+    .topic-card.is-complement:hover {
+      border-style: solid;
+      border-color: var(--secondary);
+      box-shadow: 0 12px 24px -8px rgba(14, 165, 233, 0.18);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .topic-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 0.4rem;
+      letter-spacing: 0.02em;
+    }
+
+    .topic-card.is-complement .topic-badge {
+      background: var(--secondary-light);
+      color: #0369a1;
+    }
+
+    .card-meta-tag {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .topic-card h3 {
+      font-size: 1.15rem;
+      line-height: 1.3;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .topic-card h3 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topic-card h3 a:hover {
+      color: var(--primary);
+    }
+
+    .topic-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+      flex: 1;
+    }
+
+    .topic-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 1.05rem;
+    }
+
+    .chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 0.14rem 0.5rem;
+      border-radius: 0.35rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid #f1f5f9;
+      flex-wrap: wrap;
+    }
+
+    .card-btn-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: gap 0.15s ease, color 0.15s ease;
+    }
+
+    .card-btn-main:hover {
+      color: var(--primary-dark);
+      gap: 0.55rem;
+    }
+
+    .topic-card.is-complement .card-btn-main {
+      color: #0284c7;
+    }
+
+    .topic-card.is-complement .card-btn-main:hover {
+      color: #0369a1;
+    }
+
+    .card-btn-sec {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 0.45rem;
+      background: var(--accent-light);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .card-btn-sec:hover {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #ffffff;
+    }
+
+    /* Sección de ejercicios y recursos */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .resource-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.35rem 1.45rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .resource-card h3 {
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+    }
+
+    .resource-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.72rem;
+      border-radius: 0.45rem;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #c7d2fe;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .quick-pill:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .file-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .file-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.44rem 0.65rem;
+      border-radius: 0.45rem;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+    }
+
+    .file-list a:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .file-ext {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.12rem 0.42rem;
+      border-radius: 0.3rem;
+      background: #e2e8f0;
+      color: #334155;
+      flex-shrink: 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 680px) {
+      header.hero {
+        padding: 2.1rem 1.25rem 1.85rem;
+      }
+      header.hero h1 {
+        font-size: 1.85rem;
+      }
+      .cards-grid,
+      .resources-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page-id="home" data-site-root=".">
+
+<div class="container">
+
+  <header class="hero">
+    <div class="hero-badge">1º DAM &middot; Desarrollo de Aplicaciones Multiplataforma</div>
+    <h1>Programación en C#</h1>
+    <p class="hero-subtitle">Temario completo del módulo y guías prácticas complementarias organizadas por evaluaciones.</p>
+
+    <div class="hero-stats">
+      <span class="stat-pill">11 Temas principales</span>
+      <span class="stat-pill">2 Guías complementarias</span>
+      <span class="stat-pill">3 Evaluaciones</span>
+    </div>
+
+    <div class="hero-search-wrap">
+      <div class="hero-search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="homeSearchInput" placeholder="Buscar cualquier tema o apartado: ej. LINQ, override, StreamReader, MySQL, JSON..." autocomplete="off" aria-label="Buscar en el temario">
+        <button type="button" class="hero-search-clear" id="homeSearchClear" aria-label="Limpiar búsqueda">&times;</button>
+      </div>
+      <div class="hero-search-dropdown" id="homeSearchDropdown" role="listbox"></div>
+    </div>
+  </header>
+
+  <div class="resume-banner" id="resumeBanner">
+    <div class="resume-info">
+      <span class="resume-label">Última lectura</span>
+      <span class="resume-title" id="resumeTitle"></span>
+    </div>
+    <a class="resume-go" id="resumeLink" href="#">Continuar &rarr;</a>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-tabs" role="tablist" aria-label="Filtrar por evaluación">
+      <button type="button" class="filter-tab active" data-filter="all">Todo el temario</button>
+      <button type="button" class="filter-tab" data-filter="eval1">1ª Evaluación</button>
+      <button type="button" class="filter-tab" data-filter="eval2">2ª Evaluación</button>
+      <button type="button" class="filter-tab" data-filter="eval3">3ª Evaluación</button>
+    </div>
+  </div>
+
+  <!-- ===================== 1ª EVALUACIÓN ===================== -->
+  <section class="eval-block" data-eval="eval1" id="evaluacion-1">
+    <div class="eval-header">
+      <div class="eval-title-wrap">
+        <span class="eval-pill ev1">1ª Evaluación</span>
+        <h2>Fundamentos de programación en C#</h2>
+      </div>
+      <span class="eval-meta">Temas 1 al 5 &middot; 11 semanas</span>
+    </div>
+
+    <div class="cards-grid">
+      <article class="topic-card">
+        <div class="card-top">
+          <span class="topic-badge">Tema 1</span>
+          <span class="card-meta-tag">26 apartados &middot; 1 sem.</span>
+        </div>
+        <h3><a href="01/01_toma_de_contacto.html">Toma de contacto con C#</a></h3>
+        <p class="topic-desc">Conceptos básicos, compiladores y entornos (Visual Studio, Geany, Mono), salida por consola, operadores, variables <code>int</code> y lectura de datos.</p>
+        <div class="topic-tags">
+          <span class="chip">WriteLine</span>
+          <span class="chip">ReadLine</span>
+          <span class="chip">int</span>
+          <span class="chip">Visual Studio</span>
+        </div>
+        <div class="card-actions">
+          <a class="card-btn-main" href="01/01_toma_de_contacto.html">Abrir tema &rarr;</a>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="card-top">
+          <span class="topic-badge">Tema 2</span>
+          <span class="card-meta-tag">31 apartados &middot; 3 sem.</span>
+        </div>
+        <h3><a href="02_bucles/02_bucles.html">Estructuras de control</a></h3>
+        <p class="topic-desc">Condiciones (<code>if</code>, <code>else</code>, <code>switch</code>, operador ternario), diagramas de flujo, bucles (<code>while</code>, <code>do-while</code>, <code>for</code>, <code>foreach</code>), excepciones y depuración.</p>
+        <div class="topic-tags">
+          <span class="chip">if / switch</span>
+          <span class="chip">while / for</span>
+          <span class="chip">try / catch</span>
+          <span class="chip">Depuración</span>
+        </div>
+        <div class="card-actions">
+          <a class="card-btn-main" href="02_bucles/02_bucles.html">Abrir tema &rarr;</a>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="card-top">
+          <span class="topic-badge">Tema 3</span>
+          <span class="card-meta-tag">15 apartados &middot; 1 sem.</span>
+        </div>
+        <h3><a href="03_tipos_datos_basicos/03_tipos_datos_basicos.html">Tipos de datos básicos</a></h3>
+        <p class="topic-desc">Enteros, operaciones con bits, reales y precisión, formateo numérico, cambios de base, <code>Math</code>, caracteres, cadenas, booleanos, constantes y <code>enum</code>.</p>
+        <div class="topic-tags">
+          <span class="chip">float / double</span>
+          <span class="chip">char / bool</span>
+          <span class="chip">Math</span>
+          <span class="chip">enum</span>
+        </div>
+        <div class="card-actions">
+          <a class="card-btn-main" href="03_tipos_datos_basicos/03_tipos_datos_basicos.html">Abrir tema &rarr;</a>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="card-top">
+          <span class="topic-badge">Tema 4</span>
+          <span class="card-meta-tag">11 apartados &middot; 3 sem.</span>
+        </div>
+        <h3><a href="04_arrays/04_arrays.html">Arrays, estructuras y cadenas de texto</a></h3>
+        <p class="topic-desc">Arrays 1D y 2D, operaciones habituales (buscar, insertar, borrar), registros (<code>struct</code>), manipulación de cadenas, <code>StringBuilder</code> y ordenaciones simples.</p>
+        <div class="topic-tags">
+          <span class="chip">Arrays 1D/2D</span>
+          <span class="chip">struct</span>
+          <span class="chip">StringBuilder</span>
+          <span class="chip">Ordenación</span>
+        </div>
+        <div class="card-actions">
+          <a class="card-btn-main" href="04_arrays/04_arrays.html">Abrir tema &rarr;</a>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="card-top">
+          <span class="topic-badge">Tema 5</span>
+          <span class="card-meta-tag">13 apartados &middot; 3 sem.</span>
+        </div>
+        <h3><a href="05_funciones/05_funciones.html">Introducción a las funciones</a></h3>
+        <p class="topic-desc">Diseño modular, parámetros y valor de retorno, ámbito de variables, paso por referencia (<code>ref</code> / <code>out</code>), <code>TryParse</code>, recursividad y argumentos de <code>Main</code>.</p>
+        <div class="topic-tags">
+          <span class="chip">void / return</span>
+          <span class="chip">ref / out</span>
+          <span class="chip">TryParse</span>
+          <span class="chip">Recursividad</span>
+        </div>
+        <div class="card-actions">
+          <a class="card-btn-main" href="05_funciones/05_funciones.html">Abrir tema &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== 2ª EVALUACIÓN ===================== -->
+  <section class="eval-block" data-eval="eval2" id="evaluacion-2">
+    <div class="eval-header">
+      <div class="eval-title-wrap">
+        <span class="eval-pill ev2">2ª Evaluación</span>
+        <h2>POO, Colecciones y Bibliotecas</h2>
+      </div>
+      <span class="eval-meta">Temas 6, 7 y 9 + Complementos &middot; 7 semanas</span>
+    </div>
+
+    <div class="cards-grid">
+      <article class="topic-card">
+        <div class="card-top">
+          <span class="topic-badge">Tema 6</span>
+          <span class="card-meta-tag">27 apartados &middot; 4 sem.</span>
+        </div>
+        <h3><a href="06_poo/06_poo.html">Programación orientada a objetos</a></h3>
+        <p class="topic-desc">Clases y objetos, encapsulación y visibilidad, constructores, herencia, propiedades, <code>virtual</code> / <code>override</code>, <code>static</code>, asociación, clases abstractas e interfaces.</p>
+        <div class="topic-tags">
+          <span class="chip">Clases</span>
+          <span class="chip">Herencia</span>
+          <span class="chip">Polimorfismo</span>
+          <span class="chip">Interfaces</span>
+        </div>
+        <div class="card-actions">
+          <a class="card-btn-main" href="06_poo/06_poo.html">Abrir tema &rarr;</a>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="card-top">
+          <span class="topic-badge">Tema 7</span>
+          <span class="card-meta-tag">9 apartados &middot; 2 sem.</span>
+        </div>
+        <h3><a href="07_estructuras_dinamicas/07_estructuras_dinamicas.html">Gestión dinámica de memoria</a></h3>
+        <p class="topic-desc">Colecciones dinámicas y genéricas en C#: pilas (<code>Stack&lt;T&gt;</code>), colas (<code>Queue&lt;T&gt;</code>), listas (<code>List&lt;T&gt;</code>), diccionarios (<code>SortedList</code>, <code>Dictionary</code>) y conjuntos (<code>HashSet</code>).</p>
+        <div class="topic-tags">
+          <span class="chip">List&lt;T&gt;</span>
+          <span class="chip">Stack / Queue</span>
+          <span class="chip">Dictionary</span>
+          <span class="chip">HashSet</span>
+        </div>
+        <div class="card-actions">
+          <a class="card-btn-main" href="07_estructuras_dinamicas/07_estructuras_dinamicas.html">Abrir tema &rarr;</a>
+        </div>
+      </article>
+
+      <article class="topic-card is-complement">
+        <div class="card-top">
+          <span class="topic-badge">Complemento &middot; Tema 7</span>
+          <span class="card-meta-tag">12 apartados</span>
+        </div>
+        <h3><a href="07_estructuras_dinamicas/programacion_funcional.html">Programación funcional: Lambda y LINQ</a></h3>
+        <p class="topic-desc">Expresiones Lambda, tipos funcionales (<code>Action</code>, <code>Func</code>, <code>Predicate</code>), métodos de colección y consultas de datos con LINQ.</p>
+        <div class="topic-tags">
+          <span class="chip">Lambdas =&gt;</span>
+          <span class="chip">Func / Action</span>
+          <span class="chip">LINQ</span>
+          <span class="chip">Where / Select</span>
+        </div>
+        <div class="card-actions">
+          <a class="card-btn-main" href="07_estructuras_dinamicas/programacion_funcional.html">Abrir guía &rarr;</a>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="card-top">
+          <span class="topic-badge">Tema 9</span>
+          <span class="card-meta-tag">8 apartados &middot; 1 sem.</span>
+        </div>
+        <h3><a href="09_bibliotecas/09_bibliotecas.html">Bibliotecas adicionales de uso frecuente</a></h3>
+        <p class="topic-desc">Fechas y temporización (<code>DateTime</code>, <code>Thread.Sleep</code>), consola avanzada, números aleatorios (<code>Random</code>), directorios, procesos externos, entorno y descargas web.</p>
+        <div class="topic-tags">
+          <span class="chip">DateTime</span>
+          <span class="chip">Console</span>
+          <span class="chip">Random</span>
+          <span class="chip">DirectoryInfo</span>
+        </div>
+        <div class="card-actions">
+          <a class="card-btn-main" href="09_bibliotecas/09_bibliotecas.html">Abrir tema &rarr;</a>
+        </div>
+      </article>
+
+      <article class="topic-card is-complement">
+        <div class="card-top">
+          <span class="topic-badge">Complemento &middot; Tema 9</span>
+          <span class="card-meta-tag">13 apartados</span>
+        </div>
+        <h3><a href="09_bibliotecas/windows_forms/windows_forms.html">Windows Forms — Tutorial introductorio</a></h3>
+        <p class="topic-desc">Interfaces gráficas de escritorio en C#: creación de proyectos, controles y propiedades, contenedores, eventos, menús y diálogos.</p>
+        <div class="topic-tags">
+          <span class="chip">WinForms</span>
+          <span class="chip">Controles</span>
+          <span class="chip">Eventos</span>
+          <span class="chip">Diálogos</span>
+        </div>
+        <div class="card-actions">
+          <a class="card-btn-main" href="09_bibliotecas/windows_forms/windows_forms.html">Abrir guía &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== 3ª EVALUACIÓN ===================== -->
+  <section class="eval-block" data-eval="eval3" id="evaluacion-3">
+    <div class="eval-header">
+      <div class="eval-title-wrap">
+        <span class="eval-pill ev3">3ª Evaluación</span>
+        <h2>Ficheros, Persistencia y Bases de Datos</h2>
+      </div>
+      <span class="eval-meta">Temas 8, 10 y 11 &middot; 7 semanas + Proyecto final</span>
+    </div>
+
+    <div class="cards-grid">
+      <article class="topic-card">
+        <div class="card-top">
+          <span class="topic-badge">Tema 8</span>
+          <span class="card-meta-tag">9 apartados &middot; 2 sem.</span>
+        </div>
+        <h3><a href="08_ficheros/08_ficheros.html">Manejo de ficheros</a></h3>
+        <p class="topic-desc">Escritura y lectura de ficheros de texto con <code>StreamWriter</code>, <code>StreamReader</code> y <code>File</code>, añadir contenido, rutas, comprobación de existencia y control de excepciones.</p>
+        <div class="topic-tags">
+          <span class="chip">StreamWriter</span>
+          <span class="chip">StreamReader</span>
+          <span class="chip">File.ReadAllLines</span>
+          <span class="chip">Excepciones</span>
+        </div>
+        <div class="card-actions">
+          <a class="card-btn-main" href="08_ficheros/08_ficheros.html">Abrir tema &rarr;</a>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="card-top">
+          <span class="topic-badge">Tema 10</span>
+          <span class="card-meta-tag">15 apartados &middot; 2 sem.</span>
+        </div>
+        <h3><a href="10_serializacion/tema10_serializacion.html">Serialización y persistencia de objetos</a></h3>
+        <p class="topic-desc">Persistencia en texto plano manual, serialización en XML (<code>XmlSerializer</code>) y JSON (<code>System.Text.Json</code>), colecciones y polimorfismo en clases derivadas.</p>
+        <div class="topic-tags">
+          <span class="chip">XML</span>
+          <span class="chip">JSON</span>
+          <span class="chip">XmlSerializer</span>
+          <span class="chip">Polimorfismo</span>
+        </div>
+        <div class="card-actions">
+          <a class="card-btn-main" href="10_serializacion/tema10_serializacion.html">Abrir tema &rarr;</a>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="card-top">
+          <span class="topic-badge">Tema 11</span>
+          <span class="card-meta-tag">24 apartados &middot; 3 sem.</span>
+        </div>
+        <h3><a href="11_bases_de_datos/11_bases_de_datos.html">Acceso a Bases de Datos (MySQL)</a></h3>
+        <p class="topic-desc">Instalación de XAMPP y MySQL Connector/NET, diseño y desarrollo completo de la aplicación <em>Academia</em> en arquitectura multicapa (Presentación, Negocio y Datos).</p>
+        <div class="topic-tags">
+          <span class="chip">MySQL</span>
+          <span class="chip">ADO.NET</span>
+          <span class="chip">Multicapa</span>
+          <span class="chip">CRUD</span>
+        </div>
+        <div class="card-actions">
+          <a class="card-btn-main" href="11_bases_de_datos/11_bases_de_datos.html">Abrir tema &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    1º DAM &middot; Programación en C# &middot; Basado en <em>Introducción a la programación con C#</em> (Nacho Cabanes) y material del módulo
+  </footer>
+
+</div>
+
+<script src="assets/site-data.js"></script>
+<script src="assets/nav.js"></script>
+<script>
+  (function () {
+    "use strict";
+
+    // 1. Filtro por evaluación
+    var tabs = document.querySelectorAll(".filter-tab");
+    var blocks = document.querySelectorAll("section.eval-block");
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var filter = tab.getAttribute("data-filter");
+        tabs.forEach(function (t) { t.classList.remove("active"); });
+        tab.classList.add("active");
+        blocks.forEach(function (b) {
+          if (filter === "all" || b.getAttribute("data-eval") === filter) {
+            b.classList.remove("hidden");
+          } else {
+            b.classList.add("hidden");
+          }
+        });
+      });
+    });
+
+    // 2. Banner de "Continuar leyendo"
+    try {
+      var raw = localStorage.getItem("temario_csharp_last_page");
+      if (raw) {
+        var last = JSON.parse(raw);
+        if (last && last.path && last.title) {
+          var banner = document.getElementById("resumeBanner");
+          var titleEl = document.getElementById("resumeTitle");
+          var linkEl = document.getElementById("resumeLink");
+          titleEl.textContent = last.title;
+          linkEl.setAttribute("href", last.path);
+          banner.classList.add("visible");
+        }
+      }
+    } catch (e) {}
+
+    // 3. Buscador rápido integrado en la portada
+    var input = document.getElementById("homeSearchInput");
+    var clearBtn = document.getElementById("homeSearchClear");
+    var dropdown = document.getElementById("homeSearchDropdown");
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function updateDropdown() {
+      var q = input.value.trim();
+      clearBtn.classList.toggle("visible", q.length > 0);
+      if (!q || typeof window.siteSearchQuery !== "function") {
+        dropdown.classList.remove("open");
+        dropdown.innerHTML = "";
+        return;
+      }
+      var results = window.siteSearchQuery(q, 14);
+      if (!results.length) {
+        dropdown.innerHTML = '<div class="site-search-empty">Sin resultados para <strong>' + esc(q) + '</strong></div>';
+      } else {
+        dropdown.innerHTML = results.map(function (r) {
+          return (
+            '<a class="site-search-item" href="' + esc(r.href) + '">' +
+            '  <div class="site-search-item-main">' +
+            '    <div class="site-search-item-title">' + esc(r.title) + '</div>' +
+            '    <div class="site-search-item-meta">' + esc(r.meta) + '</div>' +
+            '  </div>' +
+            '  <span class="site-search-tag">' + esc(r.type) + '</span>' +
+            '</a>'
+          );
+        }).join("");
+      }
+      dropdown.classList.add("open");
+    }
+
+    input.addEventListener("input", updateDropdown);
+    input.addEventListener("focus", updateDropdown);
+    clearBtn.addEventListener("click", function () {
+      input.value = "";
+      updateDropdown();
+      input.focus();
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".hero-search-wrap")) {
+        dropdown.classList.remove("open");
+      }
+    });
+  })();
+</script>
+</body>
+</html>

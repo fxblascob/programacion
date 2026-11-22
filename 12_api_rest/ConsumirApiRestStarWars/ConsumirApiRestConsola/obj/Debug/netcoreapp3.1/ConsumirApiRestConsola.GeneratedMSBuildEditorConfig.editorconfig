@@ -1,0 +1,8 @@
+is_global = true
+build_property.RootNamespace = ConsumirApiRestConsola
+build_property.ProjectDir = C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRestStarWars\ConsumirApiRestConsola\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 
+build_property.EnableCodeStyleSeverity = 

@@ -1,0 +1,129 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_5_4_Json_clases_derivadas_separadas\\10_6_4_1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B5721E2A-B6CC-4702-AC2E-15E3D3EDB953}|10_6_1_1.csproj|c:\\users\\mestr\\dropbox\\modulos\\programacion\\temario\\10_serializacion\\ejercicio_10_5_4_json_clases_derivadas_separadas\\10_6_4_1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5721E2A-B6CC-4702-AC2E-15E3D3EDB953}|10_6_1_1.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5721E2A-B6CC-4702-AC2E-15E3D3EDB953}|10_6_1_1.csproj|c:\\users\\mestr\\dropbox\\modulos\\programacion\\temario\\10_serializacion\\ejercicio_10_5_4_json_clases_derivadas_separadas\\10_6_4_1\\perro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5721E2A-B6CC-4702-AC2E-15E3D3EDB953}|10_6_1_1.csproj|solutionrelative:perro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5721E2A-B6CC-4702-AC2E-15E3D3EDB953}|10_6_1_1.csproj|c:\\users\\mestr\\dropbox\\modulos\\programacion\\temario\\10_serializacion\\ejercicio_10_5_4_json_clases_derivadas_separadas\\10_6_4_1\\animal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5721E2A-B6CC-4702-AC2E-15E3D3EDB953}|10_6_1_1.csproj|solutionrelative:animal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5721E2A-B6CC-4702-AC2E-15E3D3EDB953}|10_6_1_1.csproj|c:\\users\\mestr\\dropbox\\modulos\\programacion\\temario\\10_serializacion\\ejercicio_10_5_4_json_clases_derivadas_separadas\\10_6_4_1\\gato.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5721E2A-B6CC-4702-AC2E-15E3D3EDB953}|10_6_1_1.csproj|solutionrelative:gato.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5721E2A-B6CC-4702-AC2E-15E3D3EDB953}|10_6_1_1.csproj|c:\\users\\mestr\\dropbox\\modulos\\programacion\\temario\\10_serializacion\\ejercicio_10_5_4_json_clases_derivadas_separadas\\10_6_4_1\\pato.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5721E2A-B6CC-4702-AC2E-15E3D3EDB953}|10_6_1_1.csproj|solutionrelative:pato.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 11,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Pato.cs",
+              "DocumentMoniker": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_5_4_Json_clases_derivadas_separadas\\10_6_4_1\\Pato.cs",
+              "RelativeDocumentMoniker": "Pato.cs",
+              "ToolTip": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_5_4_Json_clases_derivadas_separadas\\10_6_4_1\\Pato.cs",
+              "RelativeToolTip": "Pato.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-13T16:51:09.466Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Gato.cs",
+              "DocumentMoniker": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_5_4_Json_clases_derivadas_separadas\\10_6_4_1\\Gato.cs",
+              "RelativeDocumentMoniker": "Gato.cs",
+              "ToolTip": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_5_4_Json_clases_derivadas_separadas\\10_6_4_1\\Gato.cs",
+              "RelativeToolTip": "Gato.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-26T17:24:12.265Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Perro.cs",
+              "DocumentMoniker": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_5_4_Json_clases_derivadas_separadas\\10_6_4_1\\Perro.cs",
+              "RelativeDocumentMoniker": "Perro.cs",
+              "ToolTip": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_5_4_Json_clases_derivadas_separadas\\10_6_4_1\\Perro.cs",
+              "RelativeToolTip": "Perro.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAowBAAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-26T17:21:29.922Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Animal.cs",
+              "DocumentMoniker": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_5_4_Json_clases_derivadas_separadas\\10_6_4_1\\Animal.cs",
+              "RelativeDocumentMoniker": "Animal.cs",
+              "ToolTip": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_5_4_Json_clases_derivadas_separadas\\10_6_4_1\\Animal.cs",
+              "RelativeToolTip": "Animal.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-26T16:52:20.081Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_5_4_Json_clases_derivadas_separadas\\10_6_4_1\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\mestr\\Dropbox\\modulos\\programacion\\temario\\10_serializacion\\Ejercicio_10_5_4_Json_clases_derivadas_separadas\\10_6_4_1\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJMAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-26T16:50:27.63Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

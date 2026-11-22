@@ -1,0 +1,10 @@
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\12_api_rest\ConsumirApiRest\ConsumirApiRest\bin\Debug\ConsumirApiRest.exe.config
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\12_api_rest\ConsumirApiRest\ConsumirApiRest\bin\Debug\ConsumirApiRest.exe
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\12_api_rest\ConsumirApiRest\ConsumirApiRest\bin\Debug\ConsumirApiRest.pdb
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\12_api_rest\ConsumirApiRest\ConsumirApiRest\obj\Debug\ConsumirApiRest.Properties.Resources.resources
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\12_api_rest\ConsumirApiRest\ConsumirApiRest\obj\Debug\ConsumirApiRest.csproj.GenerateResource.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\12_api_rest\ConsumirApiRest\ConsumirApiRest\obj\Debug\ConsumirApiRest.csproj.CoreCompileInputs.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\12_api_rest\ConsumirApiRest\ConsumirApiRest\obj\Debug\ConsumirApiRest.exe
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\12_api_rest\ConsumirApiRest\ConsumirApiRest\obj\Debug\ConsumirApiRest.pdb
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\12_api_rest\ConsumirApiRest\ConsumirApiRest\obj\Debug\ConsumirApiRest.csproj.AssemblyReference.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRest\ConsumirApiRest\obj\Debug\ConsumirApiRest.csproj.SuggestedBindingRedirects.cache

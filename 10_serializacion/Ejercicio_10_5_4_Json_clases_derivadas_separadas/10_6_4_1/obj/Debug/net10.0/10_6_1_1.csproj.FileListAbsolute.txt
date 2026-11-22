@@ -1,0 +1,14 @@
+C:\Users\mestr\Dropbox\modulos\programacion\temario\10_serializacion\Ejercicio_10_5_4_Json_clases_derivadas_separadas\10_6_4_1\bin\Debug\net10.0\10_6_1_1.exe
+C:\Users\mestr\Dropbox\modulos\programacion\temario\10_serializacion\Ejercicio_10_5_4_Json_clases_derivadas_separadas\10_6_4_1\bin\Debug\net10.0\10_6_1_1.deps.json
+C:\Users\mestr\Dropbox\modulos\programacion\temario\10_serializacion\Ejercicio_10_5_4_Json_clases_derivadas_separadas\10_6_4_1\bin\Debug\net10.0\10_6_1_1.runtimeconfig.json
+C:\Users\mestr\Dropbox\modulos\programacion\temario\10_serializacion\Ejercicio_10_5_4_Json_clases_derivadas_separadas\10_6_4_1\bin\Debug\net10.0\10_6_1_1.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\10_serializacion\Ejercicio_10_5_4_Json_clases_derivadas_separadas\10_6_4_1\bin\Debug\net10.0\10_6_1_1.pdb
+C:\Users\mestr\Dropbox\modulos\programacion\temario\10_serializacion\Ejercicio_10_5_4_Json_clases_derivadas_separadas\10_6_4_1\obj\Debug\net10.0\10_6_1_1.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mestr\Dropbox\modulos\programacion\temario\10_serializacion\Ejercicio_10_5_4_Json_clases_derivadas_separadas\10_6_4_1\obj\Debug\net10.0\10_6_1_1.AssemblyInfoInputs.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\10_serializacion\Ejercicio_10_5_4_Json_clases_derivadas_separadas\10_6_4_1\obj\Debug\net10.0\10_6_1_1.AssemblyInfo.cs
+C:\Users\mestr\Dropbox\modulos\programacion\temario\10_serializacion\Ejercicio_10_5_4_Json_clases_derivadas_separadas\10_6_4_1\obj\Debug\net10.0\10_6_1_1.csproj.CoreCompileInputs.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\10_serializacion\Ejercicio_10_5_4_Json_clases_derivadas_separadas\10_6_4_1\obj\Debug\net10.0\10_6_1_1.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\10_serializacion\Ejercicio_10_5_4_Json_clases_derivadas_separadas\10_6_4_1\obj\Debug\net10.0\refint\10_6_1_1.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\10_serializacion\Ejercicio_10_5_4_Json_clases_derivadas_separadas\10_6_4_1\obj\Debug\net10.0\10_6_1_1.pdb
+C:\Users\mestr\Dropbox\modulos\programacion\temario\10_serializacion\Ejercicio_10_5_4_Json_clases_derivadas_separadas\10_6_4_1\obj\Debug\net10.0\10_6_1_1.genruntimeconfig.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\10_serializacion\Ejercicio_10_5_4_Json_clases_derivadas_separadas\10_6_4_1\obj\Debug\net10.0\ref\10_6_1_1.dll

@@ -1,0 +1,14 @@
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\Ejercicio_10_xmlSerializer\bin\Debug\netcoreapp3.1\Ejercicio_10_xmlSerializer.exe
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\Ejercicio_10_xmlSerializer\bin\Debug\netcoreapp3.1\Ejercicio_10_xmlSerializer.deps.json
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\Ejercicio_10_xmlSerializer\bin\Debug\netcoreapp3.1\Ejercicio_10_xmlSerializer.runtimeconfig.json
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\Ejercicio_10_xmlSerializer\bin\Debug\netcoreapp3.1\Ejercicio_10_xmlSerializer.runtimeconfig.dev.json
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\Ejercicio_10_xmlSerializer\bin\Debug\netcoreapp3.1\Ejercicio_10_xmlSerializer.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\Ejercicio_10_xmlSerializer\bin\Debug\netcoreapp3.1\Ejercicio_10_xmlSerializer.pdb
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\Ejercicio_10_xmlSerializer\obj\Debug\netcoreapp3.1\Ejercicio_10_xmlSerializer.AssemblyInfoInputs.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\Ejercicio_10_xmlSerializer\obj\Debug\netcoreapp3.1\Ejercicio_10_xmlSerializer.AssemblyInfo.cs
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\Ejercicio_10_xmlSerializer\obj\Debug\netcoreapp3.1\Ejercicio_10_xmlSerializer.csproj.CoreCompileInputs.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\Ejercicio_10_xmlSerializer\obj\Debug\netcoreapp3.1\Ejercicio_10_xmlSerializer.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\Ejercicio_10_xmlSerializer\obj\Debug\netcoreapp3.1\Ejercicio_10_xmlSerializer.pdb
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\Ejercicio_10_xmlSerializer\obj\Debug\netcoreapp3.1\Ejercicio_10_xmlSerializer.genruntimeconfig.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\Ejercicio_10_xmlSerializer\obj\Debug\netcoreapp3.1\Ejercicio_10_xmlSerializer.csproj.AssemblyReference.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\Ejercicio_10_xmlSerializer\obj\Debug\netcoreapp3.1\Ejercicio_10_xmlSerializer.GeneratedMSBuildEditorConfig.editorconfig

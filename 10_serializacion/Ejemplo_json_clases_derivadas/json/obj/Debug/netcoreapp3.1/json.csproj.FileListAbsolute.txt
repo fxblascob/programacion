@@ -1,0 +1,14 @@
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\bin\Debug\netcoreapp3.1\json.exe
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\bin\Debug\netcoreapp3.1\json.deps.json
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\bin\Debug\netcoreapp3.1\json.runtimeconfig.json
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\bin\Debug\netcoreapp3.1\json.runtimeconfig.dev.json
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\bin\Debug\netcoreapp3.1\json.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\bin\Debug\netcoreapp3.1\json.pdb
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\netcoreapp3.1\json.csproj.AssemblyReference.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\netcoreapp3.1\json.AssemblyInfoInputs.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\netcoreapp3.1\json.AssemblyInfo.cs
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\netcoreapp3.1\json.csproj.CoreCompileInputs.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\netcoreapp3.1\json.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\netcoreapp3.1\json.pdb
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\netcoreapp3.1\json.genruntimeconfig.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\netcoreapp3.1\json.GeneratedMSBuildEditorConfig.editorconfig

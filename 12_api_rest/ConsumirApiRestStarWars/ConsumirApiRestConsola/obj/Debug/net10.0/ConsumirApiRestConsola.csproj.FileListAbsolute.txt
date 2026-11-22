@@ -1,0 +1,14 @@
+C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRestStarWars\ConsumirApiRestConsola\bin\Debug\net10.0\ConsumirApiRestConsola.exe
+C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRestStarWars\ConsumirApiRestConsola\bin\Debug\net10.0\ConsumirApiRestConsola.deps.json
+C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRestStarWars\ConsumirApiRestConsola\bin\Debug\net10.0\ConsumirApiRestConsola.runtimeconfig.json
+C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRestStarWars\ConsumirApiRestConsola\bin\Debug\net10.0\ConsumirApiRestConsola.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRestStarWars\ConsumirApiRestConsola\bin\Debug\net10.0\ConsumirApiRestConsola.pdb
+C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRestStarWars\ConsumirApiRestConsola\obj\Debug\net10.0\ConsumirApiRestConsola.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRestStarWars\ConsumirApiRestConsola\obj\Debug\net10.0\ConsumirApiRestConsola.AssemblyInfoInputs.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRestStarWars\ConsumirApiRestConsola\obj\Debug\net10.0\ConsumirApiRestConsola.AssemblyInfo.cs
+C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRestStarWars\ConsumirApiRestConsola\obj\Debug\net10.0\ConsumirApiRestConsola.csproj.CoreCompileInputs.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRestStarWars\ConsumirApiRestConsola\obj\Debug\net10.0\ConsumirApiRestConsola.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRestStarWars\ConsumirApiRestConsola\obj\Debug\net10.0\refint\ConsumirApiRestConsola.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRestStarWars\ConsumirApiRestConsola\obj\Debug\net10.0\ConsumirApiRestConsola.pdb
+C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRestStarWars\ConsumirApiRestConsola\obj\Debug\net10.0\ConsumirApiRestConsola.genruntimeconfig.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\12_api_rest\ConsumirApiRestStarWars\ConsumirApiRestConsola\obj\Debug\net10.0\ref\ConsumirApiRestConsola.dll

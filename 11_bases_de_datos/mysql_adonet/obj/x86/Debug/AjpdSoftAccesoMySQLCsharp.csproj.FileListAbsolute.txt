@@ -1,0 +1,35 @@
+E:\Mis documentos\Visual Studio 2010\AjpdSoftAccesoMySQLCsharp\AjpdSoftAccesoMySQLCsharp\bin\Debug\AjpdSoftAccesoMySQLCsharp.exe
+E:\Mis documentos\Visual Studio 2010\AjpdSoftAccesoMySQLCsharp\AjpdSoftAccesoMySQLCsharp\bin\Debug\AjpdSoftAccesoMySQLCsharp.pdb
+E:\Mis documentos\Visual Studio 2010\AjpdSoftAccesoMySQLCsharp\AjpdSoftAccesoMySQLCsharp\obj\x86\Debug\ResolveAssemblyReference.cache
+E:\Mis documentos\Visual Studio 2010\AjpdSoftAccesoMySQLCsharp\AjpdSoftAccesoMySQLCsharp\obj\x86\Debug\AjpdSoftAccesoMySQLCsharp.formAccesoMySQL.resources
+E:\Mis documentos\Visual Studio 2010\AjpdSoftAccesoMySQLCsharp\AjpdSoftAccesoMySQLCsharp\obj\x86\Debug\AjpdSoftAccesoMySQLCsharp.Properties.Resources.resources
+E:\Mis documentos\Visual Studio 2010\AjpdSoftAccesoMySQLCsharp\AjpdSoftAccesoMySQLCsharp\obj\x86\Debug\GenerateResource.read.1.tlog
+E:\Mis documentos\Visual Studio 2010\AjpdSoftAccesoMySQLCsharp\AjpdSoftAccesoMySQLCsharp\obj\x86\Debug\GenerateResource.write.1.tlog
+E:\Mis documentos\Visual Studio 2010\AjpdSoftAccesoMySQLCsharp\AjpdSoftAccesoMySQLCsharp\obj\x86\Debug\AjpdSoftAccesoMySQLCsharp.exe
+E:\Mis documentos\Visual Studio 2010\AjpdSoftAccesoMySQLCsharp\AjpdSoftAccesoMySQLCsharp\obj\x86\Debug\AjpdSoftAccesoMySQLCsharp.pdb
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\obj\x86\Debug\AjpdSoftAccesoMySQLCsharp.formAccesoMySQL.resources
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\obj\x86\Debug\AjpdSoftAccesoMySQLCsharp.Properties.Resources.resources
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\obj\x86\Debug\AjpdSoftAccesoMySQLCsharp.csproj.GenerateResource.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\obj\x86\Debug\AjpdSoftAccesoMySQLCsharp.csproj.CoreCompileInputs.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\obj\x86\Debug\AjpdSoftAccesoMySQLCsharp.exe
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\obj\x86\Debug\AjpdSoftAccesoMySQLCsharp.pdb
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\AjpdSoftAccesoMySQLCsharp.exe.config
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\AjpdSoftAccesoMySQLCsharp.exe
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\AjpdSoftAccesoMySQLCsharp.pdb
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\MySql.Data.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\Google.Protobuf.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\Zstandard.Net.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\K4os.Compression.LZ4.Streams.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\BouncyCastle.Crypto.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\Ubiety.Dns.Core.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\Renci.SshNet.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\System.Memory.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\System.Buffers.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\K4os.Compression.LZ4.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\K4os.Hash.xxHash.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\bin\Debug\MySql.Data.xml
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\obj\x86\Debug\AjpdSoftAccesoMySQLCsharp.exe.config
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\11_bases_de_datos\mysql_adonet\obj\x86\Debug\AjpdSoftAccesoMySQLCsharp.csproj.CopyComplete
+C:\Users\mestr\Dropbox\modulos\programacion\temario\11_bases_de_datos\mysql_adonet\obj\x86\Debug\AjpdSoftAccesoMySQLCsharp.csproj.AssemblyReference.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\11_bases_de_datos\mysql_adonet\obj\x86\Debug\AjpdSoftAccesoMySQLCsharp.csproj.SuggestedBindingRedirects.cache

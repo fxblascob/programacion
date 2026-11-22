@@ -1,0 +1,15 @@
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\bin\Debug\net6.0\json.exe
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\bin\Debug\net6.0\json.deps.json
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\bin\Debug\net6.0\json.runtimeconfig.json
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\bin\Debug\net6.0\json.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\bin\Debug\net6.0\json.pdb
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\net6.0\json.csproj.AssemblyReference.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\net6.0\json.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\net6.0\json.AssemblyInfoInputs.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\net6.0\json.AssemblyInfo.cs
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\net6.0\json.csproj.CoreCompileInputs.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\net6.0\json.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\net6.0\refint\json.dll
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\net6.0\json.pdb
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\net6.0\json.genruntimeconfig.cache
+C:\Users\mestr\Dropbox\modulos\PROGRAMACION\temario\10_serializacion\json_serializar_con_clases_derivadas\json\obj\Debug\net6.0\ref\json.dll

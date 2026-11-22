@@ -1,0 +1,14 @@
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\universidad\bin\Debug\net8.0\universidad.exe
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\universidad\bin\Debug\net8.0\universidad.deps.json
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\universidad\bin\Debug\net8.0\universidad.runtimeconfig.json
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\universidad\bin\Debug\net8.0\universidad.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\universidad\bin\Debug\net8.0\universidad.pdb
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\universidad\obj\Debug\net8.0\universidad.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\universidad\obj\Debug\net8.0\universidad.AssemblyInfoInputs.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\universidad\obj\Debug\net8.0\universidad.AssemblyInfo.cs
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\universidad\obj\Debug\net8.0\universidad.csproj.CoreCompileInputs.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\universidad\obj\Debug\net8.0\universidad.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\universidad\obj\Debug\net8.0\refint\universidad.dll
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\universidad\obj\Debug\net8.0\universidad.pdb
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\universidad\obj\Debug\net8.0\universidad.genruntimeconfig.cache
+C:\Users\mestr\Dropbox\modulos\programacion\temario\07_estructurasDinamicas\universidad\obj\Debug\net8.0\ref\universidad.dll
