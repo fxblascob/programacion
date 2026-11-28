@@ -4,426 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tema 9 — Algunas bibliotecas adicionales de uso frecuente (C#)</title>
-  <style>
-    :root {
-      --primary: #4f46e5;
-      --primary-dark: #312e81;
-      --primary-light: #eef2ff;
-      --secondary: #0ea5e9;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --code-bg: #0f172a;
-      --code-header: #1e293b;
-      --accent: #f59e0b;
-      --accent-light: #fffbeb;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.7;
-      padding: 2rem 1rem;
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    header.hero {
-      background: linear-gradient(135deg, #312e81, #4f46e5 60%, #0ea5e9);
-      color: #ffffff;
-      padding: 2.75rem 2rem;
-      border-radius: 1rem;
-      box-shadow: 0 12px 24px -6px rgba(49, 46, 129, 0.25);
-      margin-bottom: 2rem;
-      text-align: center;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 0.25rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    header.hero h1 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 0.4rem;
-    }
-
-    header.hero .hero-subtitle {
-      font-size: 1.12rem;
-      font-weight: 500;
-      color: #e0e7ff;
-    }
-
-    nav.toc {
-      background: var(--card-bg);
-      border-radius: 0.75rem;
-      padding: 1.75rem 2rem;
-      margin-bottom: 2rem;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
-
-    nav.toc h2 {
-      font-size: 1.3rem;
-      color: var(--primary-dark);
-      margin-bottom: 1rem;
-      border-bottom: 2px solid var(--primary-light);
-      padding-bottom: 0.5rem;
-    }
-
-    nav.toc ul {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 0.3rem 1.25rem;
-      padding-left: 0;
-      margin: 0;
-    }
-
-    nav.toc a {
-      color: var(--text-main);
-      text-decoration: none;
-      padding: 0.28rem 0.5rem;
-      border-radius: 0.35rem;
-      display: block;
-      transition: background-color 0.15s, color 0.15s;
-      font-size: 0.95rem;
-    }
-
-    nav.toc a:hover {
-      background-color: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .sec-num {
-      color: var(--primary);
-      font-weight: 700;
-      margin-right: 0.3rem;
-    }
-
-    section.topic-section {
-      background: var(--card-bg);
-      border-radius: 0.75rem;
-      padding: 2rem 2.25rem;
-      margin-bottom: 1.75rem;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
-
-    h2.section-h2 {
-      font-size: 1.45rem;
-      color: var(--primary-dark);
-      border-bottom: 3px solid var(--primary);
-      padding-bottom: 0.45rem;
-      margin-bottom: 1.25rem;
-    }
-
-    h3.section-h3 {
-      font-size: 1.18rem;
-      color: #1e1b4b;
-      margin-top: 1.65rem;
-      margin-bottom: 0.8rem;
-      padding: 0.35rem 0.75rem;
-      background: var(--primary-light);
-      border-left: 4px solid var(--primary);
-      border-radius: 0 0.4rem 0.4rem 0;
-    }
-
-    p {
-      margin-bottom: 0.9rem;
-      text-align: justify;
-    }
-
-    ul, ol {
-      margin: 0.55rem 0 1rem 1.6rem;
-    }
-
-    li {
-      margin-bottom: 0.45rem;
-    }
-
-    a.ext-link {
-      color: var(--primary);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    a.ext-link:hover {
-      color: var(--primary-dark);
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      background: #f1f5f9;
-      color: #0f172a;
-      padding: 0.12rem 0.4rem;
-      border-radius: 0.3rem;
-      font-size: 0.89em;
-      border: 1px solid #e2e8f0;
-    }
-
-    .code-block {
-      margin: 1rem 0 1.35rem;
-      border-radius: 0.6rem;
-      overflow: hidden;
-      border: 1px solid #334155;
-      box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.15);
-    }
-
-    .code-header {
-      background: var(--code-header);
-      color: #cbd5e1;
-      padding: 0.45rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      border-bottom: 1px solid #334155;
-    }
-
-    .copy-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 0.35rem;
-      padding: 0.2rem 0.65rem;
-      font-size: 0.78rem;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .copy-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    pre {
-      background: var(--code-bg);
-      color: #e2e8f0;
-      padding: 1.1rem 1.25rem;
-      overflow-x: auto;
-      font-size: 0.85rem;
-      line-height: 1.55;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Cascadia Mono", monospace;
-      margin: 0;
-    }
-
-    pre code {
-      background: transparent;
-      color: inherit;
-      padding: 0;
-      border: none;
-      font-size: inherit;
-    }
-
-    .kw { color: #60a5fa; font-weight: 500; }
-    .cf { color: #c084fc; }
-    .ty { color: #2dd4bf; }
-    .st { color: #fca5a5; }
-    .cm { color: #86efac; font-style: italic; }
-    .nu { color: #f9a8d4; }
-
-    .sample-output {
-      background: #1e293b;
-      color: #f1f5f9;
-      padding: 0.85rem 1.1rem;
-      border-radius: 0.5rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.86rem;
-      margin: 0.75rem 0 1.2rem;
-      overflow-x: auto;
-      white-space: pre;
-      line-height: 1.55;
-    }
-
-    .callout-important {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-left: 4px solid var(--secondary);
-      border-radius: 0.5rem;
-      padding: 0.95rem 1.25rem;
-      margin: 1rem 0 1.25rem;
-    }
-
-    .callout-important p:last-child,
-    .callout-important ul:last-child {
-      margin-bottom: 0;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      margin: 1rem 0 1.4rem;
-    }
-
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      font-size: 0.93rem;
-    }
-
-    table.data-table th,
-    table.data-table td {
-      border: 1px solid var(--border);
-      padding: 0.6rem 0.9rem;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    table.data-table th {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-size: 0.92rem;
-    }
-
-    table.data-table tbody tr:nth-child(even) {
-      background: #f8fafc;
-    }
-
-    .badge-optional {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #4338ca;
-      background: #e0e7ff;
-      border: 1px solid #c7d2fe;
-      padding: 0.12rem 0.55rem;
-      border-radius: 999px;
-      vertical-align: middle;
-      margin-left: 0.5rem;
-    }
-
-    .exercise-box {
-      background: var(--accent-light);
-      border: 1px solid #fde68a;
-      border-left: 5px solid var(--accent);
-      border-radius: 0.65rem;
-      padding: 1.2rem 1.4rem;
-      margin: 1.4rem 0 0.6rem;
-    }
-
-    .exercise-box-title {
-      font-weight: 800;
-      color: #92400e;
-      font-size: 1.05rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .exercise-item {
-      display: flex;
-      gap: 0.65rem;
-      align-items: baseline;
-      padding: 0.65rem 0.85rem;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid #fde68a;
-      border-radius: 0.45rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .exercise-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .exercise-id {
-      font-weight: 700;
-      color: #b45309;
-      background: #fef3c7;
-      padding: 0.1rem 0.45rem;
-      border-radius: 0.25rem;
-      font-size: 0.86rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .exercise-body {
-      flex: 1;
-      text-align: justify;
-    }
-
-    .exercise-body pre.sample-output {
-      margin-top: 0.6rem;
-      margin-bottom: 0.2rem;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.875rem;
-      margin-top: 2.5rem;
-      padding-bottom: 1rem;
-    }
-
-    @media (max-width: 760px) {
-      section.topic-section {
-        padding: 1.35rem 1.1rem;
-      }
-      header.hero h1 {
-        font-size: 1.75rem;
-      }
-      .exercise-item {
-        flex-direction: column;
-        gap: 0.35rem;
-      }
-    }
-
-    @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
-      }
-      section.topic-section, nav.toc {
-        box-shadow: none;
-        border: 1px solid #cbd5e1;
-      }
-      .copy-btn {
-        display: none;
-      }
-    }
-  </style>
-
   <!-- site-nav-assets -->
-  <link rel="stylesheet" href="../assets/nav.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
   <!-- /site-nav-assets -->
 </head>
 <body data-page-id="tema-09" data-site-root="..">
 
 <div class="container">
-  <header class="hero">
-    <div class="hero-badge">Introducción a la programación con C# &middot; Nacho Cabanes</div>
+  <header class="hero text-white text-center p-4 p-md-5 rounded-4 shadow mb-4">
+    <div class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2 mb-3">Introducción a la programación con C# &middot; Nacho Cabanes</div>
     <h1>Tema 9: Algunas bibliotecas adicionales de uso frecuente</h1>
-    <div class="hero-subtitle">Fechas y temporización, consola avanzada, números aleatorios, directorios, procesos, entorno, expresiones regulares y red</div>
+    <div class="hero-subtitle fs-5 fw-medium mb-2">Fechas y temporización, consola avanzada, números aleatorios, directorios, procesos, entorno, expresiones regulares y red</div>
+    <div class="d-flex justify-content-center gap-2 flex-wrap mt-3">
+      <a href="./09_bibliotecas_presentacion.html" class="btn btn-light btn-sm fw-semibold rounded-pill px-3 shadow-sm">
+        <i class="bi bi-easel2-fill me-1 text-primary" aria-hidden="true"></i>Ver diapositivas del tema
+      </a>
+    </div>
   </header>
 
-  <nav class="toc" aria-label="Índice de contenidos">
+  <nav class="toc card shadow-sm border rounded-3 p-3 p-md-4 mb-4" aria-label="Índice de contenidos">
     <h2>Índice de apartados</h2>
     <ul>
       <li><a href="#sec-9-1"><span class="sec-num">9.1.</span> Fecha y hora. Temporización</a></li>
@@ -433,20 +34,20 @@
       <li><a href="#sec-9-5"><span class="sec-num">9.5.</span> Llamadas al sistema</a></li>
       <li><a href="#sec-9-6"><span class="sec-num">9.6.</span> Datos sobre el entorno</a></li>
       <li><a href="#sec-9-7"><span class="sec-num">9.7.</span> Introducción a las expresiones regulares</a></li>
-      <li><a href="#sec-9-8"><span class="sec-num">9.8.</span> Algunos servicios de red <span class="badge-optional">Ampliación</span></a></li>
+      <li><a href="#sec-9-8"><span class="sec-num">9.8.</span> Algunos servicios de red <span class="badge-optional badge rounded-pill text-bg-warning ms-2 align-middle">Ampliación</span></a></li>
     </ul>
   </nav>
 
   <!-- ==================== 9.1 ==================== -->
-  <section class="topic-section" id="sec-9-1">
-    <h2 class="section-h2"><span class="sec-num">9.1.</span> Fecha y hora. Temporización</h2>
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-9-1">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">9.1.</span> Fecha y hora. Temporización</h2>
     <p>Desde C# podemos manejar fechas y horas con facilidad mediante el tipo <code>DateTime</code>. Podemos obtener la fecha y hora actuales con <code>DateTime.Now</code> o crear una fecha concreta mediante su constructor:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Creación de fechas y horas</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="ty">DateTime</span> ahora = <span class="ty">DateTime</span>.Now;
+      <pre class="mb-0 p-3"><code><span class="ty">DateTime</span> ahora = <span class="ty">DateTime</span>.Now;
 <span class="ty">DateTime</span> nacimiento = <span class="kw">new</span> <span class="ty">DateTime</span>(<span class="nu">1990</span>, <span class="nu">9</span>, <span class="nu">18</span>);
 
 <span class="cm">// Desde .NET 6 también existen DateOnly (solo fecha) y TimeOnly (solo hora)</span>
@@ -454,12 +55,12 @@
 <span class="ty">TimeOnly</span> soloHora = <span class="kw">new</span> <span class="ty">TimeOnly</span>(<span class="nu">14</span>, <span class="nu">30</span>, <span class="nu">0</span>);</code></pre>
     </div>
     <p>Dentro de <code>DateTime</code> disponemos de propiedades para conocer el día (<code>Day</code>), el mes (<code>Month</code>) o el año (<code>Year</code>), y de métodos para calcular nuevas fechas sumando segundos (<code>AddSeconds</code>), días (<code>AddDays</code>), meses, etc.:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_01a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_01a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_01a.cs</span>
 <span class="cm">// Ejemplo básico de manejo de fechas</span>
 
 <span class="kw">using</span> System;
@@ -477,12 +78,12 @@
 }</code></pre>
     </div>
     <p>También podemos imprimir directamente una fecha con:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Mostrar fecha actual en formato regional</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="ty">Console</span>.WriteLine(<span class="st">&quot;Fecha actual: &quot;</span> + <span class="ty">DateTime</span>.Now);</code></pre>
+      <pre class="mb-0 p-3"><code><span class="ty">Console</span>.WriteLine(<span class="st">&quot;Fecha actual: &quot;</span> + <span class="ty">DateTime</span>.Now);</code></pre>
     </div>
     <p>En ese caso se mostrarán día, mes, año, hora, minutos y segundos según la configuración regional del sistema operativo (por ejemplo, <code>16/04/2026 11:01:02</code>).</p>
 
@@ -497,12 +98,12 @@
     </ul>
 
     <p>Si solo deseamos mostrar fechas con formatos concretos, podemos emplear <code>ToString</code> con especificadores estándar o personalizados:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>FormatosDeFecha.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="kw">using</span> System;
+      <pre class="mb-0 p-3"><code><span class="kw">using</span> System;
 
 <span class="kw">class</span> <span class="ty">FormatosDeFecha</span>
 {
@@ -519,7 +120,7 @@
     }
 }</code></pre>
     </div>
-    <div class="sample-output">31/12/1990 0:00:00
+    <div class="sample-output rounded-3 p-3 my-3">31/12/1990 0:00:00
 d= 31/12/1990
 D= lunes, 31 de diciembre de 1990
 g= 31/12/1990 0:00
@@ -527,12 +128,12 @@ t= 0:00
 ISO= 1990-12-31</div>
     <p>Puedes consultar todos los especificadores de formato en la <a class="ext-link" href="https://learn.microsoft.com/es-es/dotnet/standard/base-types/standard-date-and-time-format-strings" target="_blank" rel="noopener noreferrer">documentación oficial de Microsoft Learn</a>.</p>
     <p>Cuando pedimos una fecha al usuario por consola, lo más seguro es convertir la cadena usando <code>DateTime.TryParse</code> (o <code>DateTime.TryParseExact</code>) para evitar excepciones si el texto no tiene un formato válido:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Lectura segura de fechas con DateTime.TryParse</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="ty">Console</span>.Write(<span class="st">&quot;Introduce una fecha (dd/MM/yyyy): &quot;</span>);
+      <pre class="mb-0 p-3"><code><span class="ty">Console</span>.Write(<span class="st">&quot;Introduce una fecha (dd/MM/yyyy): &quot;</span>);
 <span class="kw">string</span> entrada = <span class="ty">Console</span>.ReadLine();
 
 <span class="cf">if</span> (<span class="ty">DateTime</span>.TryParse(entrada, <span class="kw">out</span> <span class="ty">DateTime</span> fechaUsuario))
@@ -545,19 +146,19 @@ ISO= 1990-12-31</div>
 }</code></pre>
     </div>
 
-    <h3 class="section-h3">Operaciones con fechas e intervalos (<code>TimeSpan</code>)</h3>
+    <h3 class="section-h3 h4 fw-bold">Operaciones con fechas e intervalos (<code>TimeSpan</code>)</h3>
     <p>Para calcular nuevas fechas a partir de una dada, <code>DateTime</code> ofrece métodos inmutables (devuelven un nuevo <code>DateTime</code> sin modificar el original):</p>
     <ul>
       <li><code>AddDays</code>, <code>AddMonths</code>, <code>AddYears</code>, <code>AddHours</code>, <code>AddMinutes</code>, <code>AddSeconds</code>, <code>AddMilliseconds</code>.</li>
       <li><code>Add(TimeSpan)</code> y <code>Subtract(DateTime)</code> (o el operador <code>-</code> directamente).</li>
     </ul>
     <p>Al restar dos fechas obtenemos un <strong>intervalo de tiempo</strong> (<code>TimeSpan</code>), del que podemos consultar la cantidad de días enteros (<code>Days</code>), días con decimales (<code>TotalDays</code>), horas (<code>TotalHours</code>), segundos (<code>TotalSeconds</code>), etc.:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_01b.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_01b.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_01b.cs</span>
 <span class="cm">// Diferencia entre dos fechas</span>
 
 <span class="kw">using</span> System;
@@ -579,18 +180,18 @@ ISO= 1990-12-31</div>
     }
 }</code></pre>
     </div>
-    <div class="sample-output">Han pasado 8886 días
+    <div class="sample-output rounded-3 p-3 my-3">Han pasado 8886 días
 Si lo quieres con decimales: 8886,41919806277 días
 Y si quieres más detalles: 8886.10:03:38.7126236</div>
 
-    <h3 class="section-h3">Pausas y medición de tiempos</h3>
+    <h3 class="section-h3 h4 fw-bold">Pausas y medición de tiempos</h3>
     <p>Si necesitamos pausar la ejecución durante un tiempo determinado, no debemos usar un bucle <code>while</code> comprobando la hora (consumiría el 100 % de la CPU), sino suspender el hilo actual con <code>Thread.Sleep(milisegundos)</code>, perteneciente al espacio de nombres <code>System.Threading</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_01c.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_01c.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_01c.cs</span>
 <span class="cm">// Pausas con Thread.Sleep</span>
 
 <span class="kw">using</span> System;
@@ -611,28 +212,28 @@ Y si quieres más detalles: 8886.10:03:38.7126236</div>
     }
 }</code></pre>
     </div>
-    <div class="callout-important">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
       <p><strong>Medir tiempos con precisión:</strong> si quieres cronometrar cuánto tarda un proceso o algoritmo (como en el ejercicio 9.5.2), la herramienta más precisa en .NET es <code>Stopwatch</code> (en <code>System.Diagnostics</code>): <code>Stopwatch sw = Stopwatch.StartNew(); ... sw.Stop();</code> y leer <code>sw.ElapsedMilliseconds</code> o <code>sw.Elapsed</code>.</p>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-9-1-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.1.1)</span>
-        <div class="exercise-body">Crea una versión mejorada del ejemplo 09_01a que muestre el nombre del mes (usa un array para almacenar los nombres y accede a la posición correspondiente), la hora, los minutos, los segundos y las décimas de segundo (no las milésimas). Si los minutos o los segundos son inferiores a 10, deberán mostrarse con un cero inicial, de modo que siempre aparezcan con dos cifras.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una versión mejorada del ejemplo 09_01a que muestre el nombre del mes (usa un array para almacenar los nombres y accede a la posición correspondiente), la hora, los minutos, los segundos y las décimas de segundo (no las milésimas). Si los minutos o los segundos son inferiores a 10, deberán mostrarse con un cero inicial, de modo que siempre aparezcan con dos cifras.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.1.2)</span>
-        <div class="exercise-body">Crea un reloj que se muestre en pantalla y que se actualice cada segundo (usando <code>Thread.Sleep</code>). En esta primera aproximación, el reloj se escribirá con <code>WriteLine</code>, de modo que aparecerá en la primera línea de pantalla, luego en la segunda, luego en la tercera y así sucesivamente (en el próximo apartado veremos cómo mantenerlo fijo en unas coordenadas).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un reloj que se muestre en pantalla y que se actualice cada segundo (usando <code>Thread.Sleep</code>). En esta primera aproximación, el reloj se escribirá con <code>WriteLine</code>, de modo que aparecerá en la primera línea de pantalla, luego en la segunda, luego en la tercera y así sucesivamente (en el próximo apartado veremos cómo mantenerlo fijo en unas coordenadas).</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.1.3)</span>
-        <div class="exercise-body">Crea un programa que pida al usuario su fecha de nacimiento y diga de qué día de la semana se trataba usando <code>.DayOfWeek</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida al usuario su fecha de nacimiento y diga de qué día de la semana se trataba usando <code>.DayOfWeek</code>.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.1.4)</span>
-        <div class="exercise-body">Crea un programa que muestre el calendario del mes actual (pista: primero deberás calcular qué día de la semana es el día 1 de este mes). Deberá ser algo como:
-          <pre class="sample-output">    Abril 2026
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que muestre el calendario del mes actual (pista: primero deberás calcular qué día de la semana es el día 1 de este mes). Deberá ser algo como:
+          <pre class="sample-output rounded-3 p-3 my-3">    Abril 2026
 
 lu ma mi ju vi sá do
        1  2  3  4  5
@@ -642,24 +243,24 @@ lu ma mi ju vi sá do
 27 28 29 30</pre>
         </div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.1.5)</span>
-        <div class="exercise-body">Crea un programa que muestre el calendario correspondiente al mes y el año que se indiquen como parámetros en línea de comandos.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que muestre el calendario correspondiente al mes y el año que se indiquen como parámetros en línea de comandos.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.1.6)</span>
-        <div class="exercise-body">Crea un programa que vuelque a un fichero de texto el calendario del año que se indique como parámetro en línea de comandos. Deben mostrarse tres meses en anchura: el primer bloque contendrá enero, febrero y marzo; el segundo tendrá abril, mayo y junio y así sucesivamente.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que vuelque a un fichero de texto el calendario del año que se indique como parámetro en línea de comandos. Deben mostrarse tres meses en anchura: el primer bloque contendrá enero, febrero y marzo; el segundo tendrá abril, mayo y junio y así sucesivamente. <em>(Requiere manejo de ficheros — Tema 8.)</em></div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.1.7)</span>
-        <div class="exercise-body">Crea un programa que pregunte al usuario el día y mes en que nació y le diga cuántos días faltan hasta su próximo cumpleaños.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pregunte al usuario el día y mes en que nació y le diga cuántos días faltan hasta su próximo cumpleaños.</div>
       </div>
     </div>
   </section>
 
   <!-- ==================== 9.2 ==================== -->
-  <section class="topic-section" id="sec-9-2">
-    <h2 class="section-h2"><span class="sec-num">9.2.</span> Más posibilidades de la consola</h2>
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-9-2">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">9.2.</span> Más posibilidades de la consola</h2>
     <p>En la clase <code>Console</code> hay muchas más utilidades aparte de <code>ReadLine</code> y <code>WriteLine</code>:</p>
     <ul>
       <li><code>Clear()</code>: borra la pantalla.</li>
@@ -673,15 +274,15 @@ lu ma mi ju vi sá do
       <li><code>WindowHeight</code> y <code>WindowWidth</code>: permiten consultar el alto y ancho actuales de la ventana de consola.</li>
     </ul>
 
-    <div class="callout-important">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
       <p><strong>Compatibilidad multiplataforma:</strong> los métodos <code>Console.SetWindowSize(w, h)</code>, <code>Console.SetBufferSize(w, h)</code> y las propiedades <code>BufferWidth</code>/<code>BufferHeight</code> (en escritura) <strong>solo están soportados en Windows</strong>; en Linux y macOS lanzan <code>PlatformNotSupportedException</code>. Por eso conviene protegerlos con <code>if (OperatingSystem.IsWindows())</code> y adaptarse dinámicamente a <code>Console.WindowWidth</code> y <code>Console.WindowHeight</code>.</p>
     </div>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_02a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_02a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_02a.cs</span>
 <span class="cm">// Más posibilidades de &quot;System.Console&quot;</span>
 
 <span class="kw">using</span> System;
@@ -739,22 +340,22 @@ lu ma mi ju vi sá do
       </li>
       <li><code>Modifiers</code>: comprueba si se mantuvieron pulsadas <code>Alt</code>, <code>Shift</code> o <code>Control</code> mediante el operador de bits <code>&amp;</code>:</li>
     </ul>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Comprobación de teclas modificadoras</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cf">if</span> ((tecla.Modifiers &amp; <span class="ty">ConsoleModifiers</span>.Alt) != <span class="nu">0</span>)
+      <pre class="mb-0 p-3"><code><span class="cf">if</span> ((tecla.Modifiers &amp; <span class="ty">ConsoleModifiers</span>.Alt) != <span class="nu">0</span>)
     <span class="ty">Console</span>.Write(<span class="st">&quot;Has pulsado Alt&quot;</span>);</code></pre>
     </div>
 
     <p>Como <code>Console.ReadKey</code> detiene el programa hasta que se pulse una tecla, si queremos realizar una animación o actualizar la pantalla mientras tanto debemos comprobar primero <code>Console.KeyAvailable</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_02b.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_02b.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_02b.cs</span>
 <span class="cm">// No bloquear el programa con Console.ReadKey</span>
 
 <span class="kw">using</span> System;
@@ -778,8 +379,8 @@ lu ma mi ju vi sá do
             <span class="cf">if</span> (<span class="ty">Console</span>.KeyAvailable)
             {
                 <span class="ty">ConsoleKeyInfo</span> tecla = <span class="ty">Console</span>.ReadKey(<span class="kw">true</span>);
-                <span class="cf">if</span> (tecla.Key == <span class="ty">ConsoleKey</span>.RightArrow) posX++;
-                <span class="cf">if</span> (tecla.Key == <span class="ty">ConsoleKey</span>.LeftArrow) posX--;
+                <span class="cf">if</span> (tecla.Key == <span class="ty">ConsoleKey</span>.RightArrow &amp;&amp; posX &lt; <span class="ty">Console</span>.WindowWidth - <span class="nu">1</span>) posX++;
+                <span class="cf">if</span> (tecla.Key == <span class="ty">ConsoleKey</span>.LeftArrow &amp;&amp; posX &gt; <span class="nu">0</span>) posX--;
                 <span class="cf">if</span> (tecla.Key == <span class="ty">ConsoleKey</span>.Escape) terminado = <span class="kw">true</span>;
             }
             simboloActual++;
@@ -792,45 +393,49 @@ lu ma mi ju vi sá do
     <p>Conviene incluir siempre una pequeña pausa con <code>Thread.Sleep</code> dentro del bucle para regular la velocidad de la animación y evitar un consumo innecesario de CPU.</p>
     <p>Los 16 colores disponibles en <code>ConsoleColor</code> son: <code>Black</code>, <code>DarkBlue</code>, <code>DarkGreen</code>, <code>DarkCyan</code>, <code>DarkRed</code>, <code>DarkMagenta</code>, <code>DarkYellow</code>, <code>Gray</code>, <code>DarkGray</code>, <code>Blue</code>, <code>Green</code>, <code>Cyan</code>, <code>Red</code>, <code>Magenta</code>, <code>Yellow</code> y <code>White</code>.</p>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-9-2-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.2.1)</span>
-        <div class="exercise-body">Crea un programa que muestre una «pelota» (la letra <code>O</code>) rebotando en los bordes de la pantalla. Para que no se mueva demasiado rápido, haz una pausa de 50 milisegundos entre un fotograma de la animación y otro.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que muestre una «pelota» (la letra <code>O</code>) rebotando en los bordes de la pantalla. Para que no se mueva demasiado rápido, haz una pausa de 50 milisegundos entre un fotograma de la animación y otro.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.2.2)</span>
-        <div class="exercise-body">Crea una versión de la «base de datos de ficheros» (ejemplo 04_06a) que use colores para distinguir los mensajes del programa de las respuestas del usuario y que no necesite pulsar Intro tras escoger cada opción.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una versión de la «base de datos de ficheros» (ejemplo 04_06a) que use colores para distinguir los mensajes del programa de las respuestas del usuario y que no necesite pulsar Intro tras escoger cada opción.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.2.3)</span>
-        <div class="exercise-body">Crea un programa que permita «dibujar» en consola, moviendo el cursor con las flechas del teclado y pulsando la barra espaciadora para dibujar un punto o borrarlo.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que permita «dibujar» en consola, moviendo el cursor con las flechas del teclado y pulsando la barra espaciadora para dibujar un punto o borrarlo.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.2.4)</span>
-        <div class="exercise-body">Crea una versión del programa de dibujar en consola (9.2.3) que permita escribir más caracteres (por ejemplo, las letras), mostrar ayuda pulsando <code>F1</code>, guardar el contenido de la pantalla en un fichero de texto con <code>F2</code> o recuperarlo con <code>F3</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una versión del programa de dibujar en consola (9.2.3) que permita escribir más caracteres (por ejemplo, las letras), mostrar ayuda pulsando <code>F1</code>, guardar el contenido de la pantalla en un fichero de texto con <code>F2</code> o recuperarlo con <code>F3</code> <em>(las opciones F2/F3 requieren ficheros — Tema 8)</em>.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.2.5)</span>
-        <div class="exercise-body">Crea una versión mejorada del programa 9.1.2 (reloj actualizado cada segundo) para que lo dibuje siempre en la esquina superior derecha de la pantalla.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una versión mejorada del programa 9.1.2 (reloj actualizado cada segundo) para que lo dibuje siempre en la esquina superior derecha de la pantalla.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.2.6)</span>
-        <div class="exercise-body">Crea un programa que «dibuje» un círculo en consola usando las ecuaciones <code>x = xCentro + radio * cos(ángulo)</code> e <code>y = yCentro + radio * sen(ángulo)</code>. Si tu área es de 24&times;79, el centro sería (12, 40).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que «dibuje» un círculo en consola usando las ecuaciones <code>x = xCentro + radio * cos(ángulo)</code> e <code>y = yCentro + radio * sen(ángulo)</code>. Si tu área es de 79 columnas &times; 24 filas, el centro en <code>SetCursorPosition(x, y)</code> sería <code>(40, 12)</code>.</div>
       </div>
+    </div>
+
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <p class="mb-0"><strong>De la consola a las ventanas gráficas:</strong> cuando quieras dar el salto a aplicaciones de escritorio con botones, formularios y eventos en Visual Studio, continúa con el complemento de este tema: <a href="./windows_forms/windows_forms.html">Windows Forms — Tutorial introductorio</a>.</p>
     </div>
   </section>
 
   <!-- ==================== 9.3 ==================== -->
-  <section class="topic-section" id="sec-9-3">
-    <h2 class="section-h2"><span class="sec-num">9.3.</span> Números aleatorios</h2>
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-9-3">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">9.3.</span> Números aleatorios</h2>
     <p>En juegos, simulaciones o generación de datos de prueba es muy frecuente necesitar valores al azar. En C# se utiliza la clase <code>Random</code>: se crea una única instancia (o se usa directamente <code>Random.Shared</code>, disponible desde .NET 6) y se llama a <code>Next</code> cada vez que se necesita un número:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Generación de números aleatorios con Random</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Forma tradicional: crear un único objeto Random y reutilizarlo</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Forma tradicional: crear un único objeto Random y reutilizarlo</span>
 <span class="ty">Random</span> generador = <span class="kw">new</span> <span class="ty">Random</span>();
 <span class="kw">int</span> aleatorio = generador.Next(<span class="nu">1</span>, <span class="nu">101</span>); <span class="cm">// Entre 1 y 100 (101 no incluido)</span>
 
@@ -838,17 +443,17 @@ lu ma mi ju vi sá do
 <span class="kw">int</span> otroAleatorio = <span class="ty">Random</span>.Shared.Next(<span class="nu">1</span>, <span class="nu">101</span>);</code></pre>
     </div>
 
-    <div class="callout-important">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
       <p><strong>Evita crear <code>new Random()</code> dentro de un bucle:</strong> en versiones antiguas de .NET dos instancias creadas en el mismo instante recibían la misma semilla y generaban números idénticos. Crea un único <code>Random</code> fuera del bucle o utiliza directamente <code>Random.Shared</code>, que además es seguro en entornos multihilo.</p>
     </div>
 
     <p>También disponemos de <code>NextDouble()</code> para generar un número real <code>double</code> entre <code>0.0</code> (incluido) y <code>1.0</code> (no incluido):</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_03a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_03a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_03a.cs</span>
 <span class="cm">// Números al azar</span>
 
 <span class="kw">using</span> System;
@@ -869,46 +474,46 @@ lu ma mi ju vi sá do
 }</code></pre>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-9-3-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.3.1)</span>
-        <div class="exercise-body">Crea un programa que imite el lanzamiento de un dado, generando un número al azar entre 1 y 6.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que imite el lanzamiento de un dado, generando un número al azar entre 1 y 6.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.3.2)</span>
-        <div class="exercise-body">Crea un programa que genere un número al azar entre 1 y 100. El usuario tendrá 6 oportunidades para acertarlo.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que genere un número al azar entre 1 y 100. El usuario tendrá 6 oportunidades para acertarlo.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.3.3)</span>
-        <div class="exercise-body">Mejora el programa del ahorcado (4.4.9.3) para que la palabra a adivinar no sea tecleada por un segundo usuario, sino que se escoja al azar de un array de palabras prefijadas (por ejemplo, nombres de ciudades).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Mejora el programa del ahorcado (4.4.9.3) para que la palabra a adivinar no sea tecleada por un segundo usuario, sino que se escoja al azar de un array de palabras prefijadas (por ejemplo, nombres de ciudades).</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.3.4)</span>
-        <div class="exercise-body">Crea un programa que genere un array relleno con 100 números enteros al azar entre &minus;10000 y 10000. Luego deberá calcular y mostrar su media.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que genere un array relleno con 100 números enteros al azar entre &minus;10000 y 10000. Luego deberá calcular y mostrar su media.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.3.5)</span>
-        <div class="exercise-body">Crea un programa que «dibuje» asteriscos en 100 posiciones al azar de la pantalla. Puedes apoyarte en un array de dos dimensiones (24&times;79) que primero rellenes y luego muestres, o emplear directamente <code>Console.SetCursorPosition</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que «dibuje» asteriscos en 100 posiciones al azar de la pantalla. Puedes apoyarte en un array de dos dimensiones (24&times;79) que primero rellenes y luego muestres, o emplear directamente <code>Console.SetCursorPosition</code>.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.3.6)</span>
-        <div class="exercise-body">Crea un programa que genere un array de 100 números reales al azar entre &minus;1000 y 1000 con dos cifras decimales (por ejemplo, &minus;123,45). Luego deberá ordenar los datos y mostrarlos.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que genere un array de 100 números reales al azar entre &minus;1000 y 1000 con dos cifras decimales (por ejemplo, &minus;123,45). Luego deberá ordenar los datos y mostrarlos.</div>
       </div>
     </div>
   </section>
 
   <!-- ==================== 9.4 ==================== -->
-  <section class="topic-section" id="sec-9-4">
-    <h2 class="section-h2"><span class="sec-num">9.4.</span> Lectura de directorios</h2>
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-9-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">9.4.</span> Lectura de directorios</h2>
     <p>Para gestionar y explorar el contenido de carpetas disponemos de las clases <code>Directory</code> (métodos estáticos) y <code>DirectoryInfo</code> (instancia con metadatos), junto con <code>FileInfo</code> y <code>Path</code>, todas en <code>System.IO</code>.</p>
     <p><code>Directory</code> ofrece métodos como <code>CreateDirectory</code>, <code>Delete</code>, <code>Move</code>, <code>Exists</code>, <code>GetFiles</code> y <code>GetDirectories</code>. Para construir rutas compatibles tanto con Windows (<code>\</code>) como con Linux/macOS (<code>/</code>), es recomendable usar <code>Path.Combine</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_04a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_04a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_04a.cs</span>
 <span class="cm">// Crear un directorio de forma multiplataforma</span>
 
 <span class="kw">using</span> System.IO;
@@ -924,12 +529,12 @@ lu ma mi ju vi sá do
 }</code></pre>
     </div>
     <p>Con <code>Directory.GetDirectories</code> y <code>Directory.GetFiles</code> podemos listar las subcarpetas y ficheros de cualquier directorio:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_04b.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_04b.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_04b.cs</span>
 <span class="cm">// Lista de ficheros y subcarpetas en un directorio</span>
 
 <span class="kw">using</span> System;
@@ -952,12 +557,12 @@ lu ma mi ju vi sá do
 }</code></pre>
     </div>
     <p>También podemos pasar un segundo parámetro con un patrón de búsqueda (por ejemplo, <code>"*.cs"</code> o <code>"*.txt"</code>) para filtrar los nombres:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_04c.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_04c.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_04c.cs</span>
 <span class="cm">// Filtrar ficheros por patrón en la carpeta actual</span>
 
 <span class="kw">using</span> System;
@@ -974,12 +579,12 @@ lu ma mi ju vi sá do
 }</code></pre>
     </div>
     <p>Si necesitamos detalles adicionales de cada archivo (tamaño en bytes, fecha de creación o última modificación, extensión, atributos...), usamos <code>DirectoryInfo</code> y <code>FileInfo</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_04d.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_04d.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_04d.cs</span>
 <span class="cm">// Lista detallada de ficheros en un directorio</span>
 
 <span class="kw">using</span> System;
@@ -1003,67 +608,67 @@ lu ma mi ju vi sá do
     }
 }</code></pre>
     </div>
-    <div class="sample-output">Program.cs, de tamaño 1420 bytes, creado 15/04/2026 10:15:30</div>
+    <div class="sample-output rounded-3 p-3 my-3">Program.cs, de tamaño 1420 bytes, creado 15/04/2026 10:15:30</div>
     <p>Para comprobar los <strong>atributos</strong> de un fichero (oculto, solo lectura, etc.) podemos consultar la propiedad <code>Attributes</code> frente a la enumeración <code>FileAttributes</code> usando <code>HasFlag</code> o el operador de bits <code>&amp;</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Comprobación de atributos de un fichero</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Forma recomendada (más legible)</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Forma recomendada (más legible)</span>
 <span class="kw">bool</span> oculto = infoUnFich.Attributes.HasFlag(<span class="ty">FileAttributes</span>.Hidden);
 
 <span class="cm">// Equivalente usando el operador de bits &quot;&amp;&quot;</span>
 <span class="kw">bool</span> ocultoBits =
     (infoUnFich.Attributes &amp; <span class="ty">FileAttributes</span>.Hidden) == <span class="ty">FileAttributes</span>.Hidden;</code></pre>
     </div>
-    <div class="callout-important">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
       <p><strong>Permisos:</strong> al recorrer carpetas del sistema (como <code>C:\</code> o <code>/root</code>), es habitual encontrarse con directorios sin permisos de lectura que lanzan <code>UnauthorizedAccessException</code>. Conviene envolver estas operaciones en bloques <code>try / catch</code>.</p>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-9-4-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.4.1)</span>
-        <div class="exercise-body">Crea un programa que muestre en pantalla el contenido de un fichero de texto cuyo nombre escoja el usuario. Si el usuario no sabe el nombre, podrá pulsar Intro vacío y se le mostrará la lista de ficheros existentes en el directorio actual, para luego volver a preguntarle.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que muestre en pantalla el contenido de un fichero de texto cuyo nombre escoja el usuario. Si el usuario no sabe el nombre, podrá pulsar Intro vacío y se le mostrará la lista de ficheros existentes en el directorio actual, para luego volver a preguntarle. <em>(Requiere lectura de ficheros — Tema 8.)</em></div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.4.2)</span>
-        <div class="exercise-body">Crea un programa que genere un nuevo fichero de texto uniendo el contenido de todos los ficheros <code>.txt</code> existentes en la carpeta actual.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que genere un nuevo fichero de texto uniendo el contenido de todos los ficheros <code>.txt</code> existentes en la carpeta actual. <em>(Requiere manejo de ficheros — Tema 8.)</em></div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.4.3)</span>
-        <div class="exercise-body">Crea un programa que permita «pasear» por la carpeta actual al estilo del clásico <em>Comandante Norton</em>: mostrará la lista de ficheros y subdirectorios y permitirá moverse arriba y abajo con las flechas del cursor, resaltando el elemento seleccionado en un color distinto.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que permita «pasear» por la carpeta actual al estilo del clásico <em>Comandante Norton</em>: mostrará la lista de ficheros y subdirectorios y permitirá moverse arriba y abajo con las flechas del cursor, resaltando el elemento seleccionado en un color distinto.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.4.4)</span>
-        <div class="exercise-body">Mejora el ejercicio 9.4.3 para que muestre los directorios en primer lugar y los ficheros a continuación, y permita entrar en un directorio al pulsar Intro sobre él (actualizando la lista con su contenido).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Mejora el ejercicio 9.4.3 para que muestre los directorios en primer lugar y los ficheros a continuación, y permita entrar en un directorio al pulsar Intro sobre él (actualizando la lista con su contenido).</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.4.5)</span>
-        <div class="exercise-body">Mejora el ejercicio 9.4.4 para que contenga dos paneles, uno al lado del otro, cada uno mostrando el contenido de un directorio distinto. Al pulsar <code>Tab</code> cambiará el panel activo.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Mejora el ejercicio 9.4.4 para que contenga dos paneles, uno al lado del otro, cada uno mostrando el contenido de un directorio distinto. Al pulsar <code>Tab</code> cambiará el panel activo.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.4.6)</span>
-        <div class="exercise-body">Mejora el ejercicio 9.4.5 para poder seleccionar ficheros pulsando <code>Espacio</code> o <code>Insert</code> (mostrándolos en un color distinto y pudiendo deseleccionarlos con la misma tecla). Si se pulsa <code>F5</code>, los ficheros seleccionados en el panel activo se copiarán a la carpeta del otro panel.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Mejora el ejercicio 9.4.5 para poder seleccionar ficheros pulsando <code>Espacio</code> o <code>Insert</code> (mostrándolos en un color distinto y pudiendo deseleccionarlos con la misma tecla). Si se pulsa <code>F5</code>, los ficheros seleccionados en el panel activo se copiarán a la carpeta del otro panel.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.4.7)</span>
-        <div class="exercise-body">Mejora el ejercicio 9.4.6 para que, mientras se están copiando los ficheros, muestre una barra de progreso de color amarillo indicando el porcentaje completado.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Mejora el ejercicio 9.4.6 para que, mientras se están copiando los ficheros, muestre una barra de progreso de color amarillo indicando el porcentaje completado.</div>
       </div>
     </div>
   </section>
 
   <!-- ==================== 9.5 ==================== -->
-  <section class="topic-section" id="sec-9-5">
-    <h2 class="section-h2"><span class="sec-num">9.5.</span> Llamadas al sistema</h2>
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-9-5">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">9.5.</span> Llamadas al sistema</h2>
     <p>Cuando necesitamos invocar un programa externo o una utilidad del sistema operativo desde C#, creamos un nuevo proceso mediante <code>Process.Start</code> (en <code>System.Diagnostics</code>). Por defecto, el programa externo se ejecuta en paralelo y nuestro programa continúa; si deseamos esperar a que termine (por ejemplo, para consultar su código de salida <code>ExitCode</code>), llamamos a <code>WaitForExit()</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_05a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_05a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_05a.cs</span>
 <span class="cm">// Lanzar otro proceso y esperar a que termine</span>
 
 <span class="kw">using</span> System;
@@ -1087,21 +692,21 @@ lu ma mi ju vi sá do
 }</code></pre>
     </div>
     <p>Podemos pasar argumentos al ejecutable usando una sobrecarga de <code>Process.Start</code> y establecer un tiempo máximo de espera (en milisegundos) en <code>WaitForExit</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Pasar argumentos y limitar el tiempo de espera</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="kw">using</span> <span class="ty">Process</span> proc = <span class="ty">Process</span>.Start(<span class="st">&quot;notepad.exe&quot;</span>, <span class="st">&quot;fichero.txt&quot;</span>);
+      <pre class="mb-0 p-3"><code><span class="kw">using</span> <span class="ty">Process</span> proc = <span class="ty">Process</span>.Start(<span class="st">&quot;notepad.exe&quot;</span>, <span class="st">&quot;fichero.txt&quot;</span>);
 proc?.WaitForExit(<span class="nu">5000</span>); <span class="cm">// Espera como máximo 5 segundos (5000 ms)</span></code></pre>
     </div>
     <p>Si queremos afinar el lanzamiento (argumentos, carpeta de trabajo, ventana minimizada u oculta, o abrir documentos con su aplicación asociada), utilizamos la clase <code>ProcessStartInfo</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_05b.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_05b.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_05b.cs</span>
 <span class="cm">// Configurar el lanzamiento con ProcessStartInfo</span>
 
 <span class="kw">using</span> System;
@@ -1127,49 +732,49 @@ proc?.WaitForExit(<span class="nu">5000</span>); <span class="cm">// Espera como
     }
 }</code></pre>
     </div>
-    <div class="callout-important">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
       <p><strong>Importante en .NET moderno:</strong> en .NET Core / .NET 6+, <code>ProcessStartInfo.UseShellExecute</code> vale <code>false</code> por defecto (al contrario que en .NET Framework). Si quieres abrir un documento/URL con la aplicación por defecto del sistema o aplicar <code>WindowStyle</code>, debes establecer <code>UseShellExecute = true</code>. Además, <code>Process</code> implementa <code>IDisposable</code>, por lo que conviene liberarlo con <code>using</code>.</p>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-9-5-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.5.1)</span>
-        <div class="exercise-body">Crea un programa que muestre un menú que permita lanzar aplicaciones que uses con frecuencia pulsando una sola tecla (por ejemplo, del 0 al 9).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que muestre un menú que permita lanzar aplicaciones que uses con frecuencia pulsando una sola tecla (por ejemplo, del 0 al 9).</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.5.2)</span>
-        <div class="exercise-body">Haz un programa que mida el tiempo que tarda en ejecutarse un proceso indicado como parámetro en la línea de comandos.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Haz un programa que mida el tiempo que tarda en ejecutarse un proceso indicado como parámetro en la línea de comandos.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.5.3)</span>
-        <div class="exercise-body">Crea un programa que lance un compresor de línea de comandos (como <code>7z</code> o <code>zip</code>) para comprimir un fichero escogido por el usuario usando la contraseña <code>"1234"</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que lance un compresor de línea de comandos (como <code>7z</code> o <code>zip</code>) para comprimir un fichero escogido por el usuario usando la contraseña <code>"1234"</code>.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.5.4)</span>
-        <div class="exercise-body">Crea un programa que trate de descomprimir el fichero del ejercicio anterior probando todas las contraseñas numéricas de 4 cifras (<code>"0000"</code> a <code>"9999"</code>). Sabrás que has acertado cuando <code>proc.ExitCode == 0</code> (en los intentos fallidos devolverá un código distinto de cero). Conviene ejecutar el descompresor sin ventana visible para no bloquear el escritorio.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que trate de descomprimir el fichero del ejercicio anterior probando todas las contraseñas numéricas de 4 cifras (<code>"0000"</code> a <code>"9999"</code>). Sabrás que has acertado cuando <code>proc.ExitCode == 0</code> (en los intentos fallidos devolverá un código distinto de cero). Conviene ejecutar el descompresor sin ventana visible para no bloquear el escritorio.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.5.5)</span>
-        <div class="exercise-body">Mejora el ejercicio 9.4.3 (versión básica del programa tipo Comandante Norton) para que, al pulsar Intro sobre un fichero, lance la aplicación asociada o el proceso correspondiente.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Mejora el ejercicio 9.4.3 (versión básica del programa tipo Comandante Norton) para que, al pulsar Intro sobre un fichero, lance la aplicación asociada o el proceso correspondiente.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.5.6)</span>
-        <div class="exercise-body">Aplica esta misma mejora al ejercicio 9.4.5 (versión de dos paneles).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Aplica esta misma mejora al ejercicio 9.4.5 (versión de dos paneles).</div>
       </div>
     </div>
   </section>
 
   <!-- ==================== 9.6 ==================== -->
-  <section class="topic-section" id="sec-9-6">
-    <h2 class="section-h2"><span class="sec-num">9.6.</span> Datos sobre el entorno</h2>
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-9-6">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">9.6.</span> Datos sobre el entorno</h2>
     <p>La clase <code>Environment</code> (en <code>System</code>) permite consultar información sobre el sistema y la ejecución actual: directorio de trabajo, nombre de máquina y usuario, versión del sistema operativo y de .NET, unidades lógicas, carpetas especiales o el salto de línea propio de la plataforma (<code>Environment.NewLine</code>). Desde .NET 5, la clase <code>OperatingSystem</code> facilita además detectar el sistema operativo (<code>IsWindows()</code>, <code>IsLinux()</code>, <code>IsMacOS()</code>).</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_06a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_06a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_06a.cs</span>
 <span class="cm">// Información sobre el sistema y el entorno</span>
 
 <span class="kw">using</span> System;
@@ -1178,7 +783,6 @@ proc?.WaitForExit(<span class="nu">5000</span>); <span class="cm">// Espera como
 {
     <span class="kw">static</span> <span class="kw">void</span> Main()
     {
-        <span class="kw">string</span> avanceLinea = <span class="ty">Environment</span>.NewLine;
         <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Directorio actual: {0}&quot;</span>, <span class="ty">Environment</span>.CurrentDirectory);
         <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Nombre de la máquina: {0}&quot;</span>, <span class="ty">Environment</span>.MachineName);
         <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Nombre de usuario: {0}&quot;</span>, <span class="ty">Environment</span>.UserName);
@@ -1198,31 +802,31 @@ proc?.WaitForExit(<span class="nu">5000</span>); <span class="cm">// Espera como
     }
 }</code></pre>
     </div>
-    <div class="callout-important">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
       <p><strong>Nota sobre <code>Environment.ExitCode</code>:</strong> esta propiedad representa el código de salida que devolverá <strong>nuestro propio proceso</strong> al sistema operativo cuando finalice (por defecto <code>0</code>, indicando éxito; cualquier otro valor suele indicar error). También ten en cuenta que <code>SpecialFolder.System</code> está pensado para Windows (en Linux devuelve una cadena vacía), mientras que <code>SpecialFolder.UserProfile</code> o <code>SpecialFolder.MyDocuments</code> funcionan en todos los sistemas.</p>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-9-6-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.6.1)</span>
-        <div class="exercise-body">Haz un programa que muestre el espacio disponible y total en GB de todas las unidades de disco del equipo. Para ello utiliza <code>DriveInfo.GetDrives()</code> (en <code>System.IO</code>) y sus propiedades <code>Name</code>, <code>IsReady</code> (importante en unidades extraíbles), <code>AvailableFreeSpace</code> y <code>TotalSize</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Haz un programa que muestre el espacio disponible y total en GB de todas las unidades de disco del equipo. Para ello utiliza <code>DriveInfo.GetDrives()</code> (en <code>System.IO</code>) y sus propiedades <code>Name</code>, <code>IsReady</code> (importante en unidades extraíbles), <code>AvailableFreeSpace</code> y <code>TotalSize</code>.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.6.2)</span>
-        <div class="exercise-body">Mejora tu versión más completa del programa «tipo Comandante Norton» para permitir cambiar de unidad de disco (<code>Alt+F1</code> para el panel izquierdo, <code>Alt+F2</code> para el derecho) y añade una combinación de teclas que muestre información del sistema similar al ejemplo 09_06a.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Mejora tu versión más completa del programa «tipo Comandante Norton» para permitir cambiar de unidad de disco (<code>Alt+F1</code> para el panel izquierdo, <code>Alt+F2</code> para el derecho) y añade una combinación de teclas que muestre información del sistema similar al ejemplo 09_06a.</div>
       </div>
     </div>
   </section>
 
   <!-- ==================== 9.7 ==================== -->
-  <section class="topic-section" id="sec-9-7">
-    <h2 class="section-h2"><span class="sec-num">9.7.</span> Introducción a las expresiones regulares</h2>
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-9-7">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">9.7.</span> Introducción a las expresiones regulares</h2>
     <p>Las <strong>expresiones regulares</strong> (clase <code>Regex</code>, en el espacio de nombres <code>System.Text.RegularExpressions</code>) permiten validar, buscar o sustituir patrones de texto mucho más flexibles que un simple <code>Contains</code>: comprobar si una cadena contiene únicamente cifras, si sigue el formato de un DNI, un código postal o un correo electrónico.</p>
     <p>Los bloques fundamentales para empezar a construir patrones son:</p>
 
-    <div class="table-wrap">
-      <table class="data-table">
+    <div class="table-wrap table-responsive my-3">
+      <table class="data-table table table-bordered table-hover align-middle mb-0">
         <thead>
           <tr>
             <th>Patrón</th>
@@ -1260,17 +864,17 @@ proc?.WaitForExit(<span class="nu">5000</span>); <span class="cm">// Espera como
       </table>
     </div>
 
-    <div class="callout-important">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
       <p><strong>Cuidado con la cadena vacía y las coincidencias parciales:</strong> un patrón sin anclas como <code>[0-9]+</code> acepta <code>"abc123xyz"</code> porque encuentra cifras dentro. Y un patrón con <code>*</code> (como <code>^[0-9]*$</code>) o negado (<code>!Regex.IsMatch(s, "[^0-9]")</code>) acepta la cadena vacía <code>""</code>. Usa siempre anclas <code>^...$</code> junto con <code>+</code> o <code>{n}</code> cuando quieras validar una cadena completa no vacía.</p>
     </div>
 
     <p>Veamos un ejemplo completo usando los métodos estáticos <code>Regex.IsMatch</code> y <code>Regex.Replace</code> (es buena práctica prefijar el patrón con <code>@</code> para evitar tener que duplicar las barras invertidas <code>\</code>):</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_07a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_07a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_07a.cs</span>
 <span class="cm">// Validación de cadenas con expresiones regulares (Regex)</span>
 
 <span class="kw">using</span> System;
@@ -1318,7 +922,7 @@ proc?.WaitForExit(<span class="nu">5000</span>); <span class="cm">// Espera como
     }
 }</code></pre>
     </div>
-    <div class="sample-output">hola -> entero: False
+    <div class="sample-output rounded-3 p-3 my-3">hola -> entero: False
 1942 -> entero: True
 vacía -> entero: False
 23,45 -> entero: False
@@ -1329,32 +933,32 @@ hola1 -> alfanumérico: True
 Teléfono: ***-***-***</div>
     <p>Las expresiones regulares son una herramienta muy potente con muchas más posibilidades (grupos de captura, <code>Regex.Matches</code>, <code>Regex.Split</code>...). Puedes ampliar información en la <a class="ext-link" href="https://learn.microsoft.com/es-es/dotnet/standard/base-types/regular-expression-language-quick-reference" target="_blank" rel="noopener noreferrer">referencia rápida de expresiones regulares en Microsoft Learn</a>.</p>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-9-7-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.7.1)</span>
-        <div class="exercise-body">Crea una función que valide códigos postales españoles (5 cifras numéricas, la primera de 0 a 5 y el resto de 0 a 9): devolverá <code>true</code> si la cadena recibida como parámetro es un código postal válido.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función que valide códigos postales españoles (5 cifras numéricas, la primera de 0 a 5 y el resto de 0 a 9): devolverá <code>true</code> si la cadena recibida como parámetro es un código postal válido.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.7.2)</span>
-        <div class="exercise-body">Crea una función que compruebe si una cadena tiene formato básico de correo electrónico válido: una <code>@</code> precedida por al menos una letra, seguida por letras o números, un punto y más letras o números.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función que compruebe si una cadena tiene formato básico de correo electrónico válido: una <code>@</code> precedida por al menos una letra, seguida por letras o números, un punto y más letras o números.</div>
       </div>
     </div>
   </section>
 
   <!-- ==================== 9.8 (AMPLIACIÓN) ==================== -->
-  <section class="topic-section" id="sec-9-8">
-    <h2 class="section-h2"><span class="sec-num">9.8.</span> Algunos servicios de red <span class="badge-optional">Ampliación</span></h2>
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-9-8">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">9.8.</span> Algunos servicios de red <span class="badge-optional badge rounded-pill text-bg-warning ms-2 align-middle">Ampliación</span></h2>
     <p>Muchos servicios accesibles por Internet o en una red local pueden manejarse en C# de forma muy parecida a leer o escribir en un fichero. En este apartado se asumen conceptos básicos de redes (dirección IP, <code>localhost</code> / <code>127.0.0.1</code>, puerto y diferencia entre TCP y UDP).</p>
 
-    <h3 class="section-h3">Descargar contenido web con <code>HttpClient</code></h3>
+    <h3 class="section-h3 h4 fw-bold">Descargar contenido web con <code>HttpClient</code></h3>
     <p>En .NET moderno la clase recomendada para realizar peticiones HTTP/HTTPS es <strong><code>HttpClient</code></strong> (en <code>System.Net.Http</code>), que sustituye al antiguo <code>WebClient</code> (marcado como obsoleto desde .NET 6). Podemos leer el HTML de una web línea a línea apoyándonos en un <code>StreamReader</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_08a.cs — HttpClient</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_08a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_08a.cs</span>
 <span class="cm">// Descarga y análisis de una página web con HttpClient (.NET moderno)</span>
 
 <span class="kw">using</span> System;
@@ -1389,18 +993,18 @@ Teléfono: ***-***-***</div>
     }
 }</code></pre>
     </div>
-    <div class="sample-output">28:       &lt;li&gt;&lt;a href="pascal/index.php"&gt;Pascal/Delphi&lt;/a&gt;&lt;/li&gt;
+    <div class="sample-output rounded-3 p-3 my-3">28:       &lt;li&gt;&lt;a href="pascal/index.php"&gt;Pascal/Delphi&lt;/a&gt;&lt;/li&gt;
 54:   | &lt;a href="pascal/index.php"&gt;Pascal / Delphi&lt;/a&gt;
 204:     &lt;li&gt;&lt;a href="pascal/index.php"&gt;Pascal/Delphi&lt;/a&gt;&lt;/li&gt;</div>
 
-    <h3 class="section-h3">Comunicación directa por TCP (<code>TcpClient</code> y <code>TcpListener</code>)</h3>
+    <h3 class="section-h3 h4 fw-bold">Comunicación directa por TCP (<code>TcpClient</code> y <code>TcpListener</code>)</h3>
     <p>También podemos comunicar dos programas a través de la red mediante el protocolo TCP: emplearemos <code>TcpClient</code> para enviar y <code>TcpListener</code> para esperar conexiones entrantes, intercambiando los datos como un flujo binario (<code>NetworkStream</code>) codificado en <code>UTF-8</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_09_08b.cs — TcpClient / TcpListener</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_09_08b.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_09_08b.cs</span>
 <span class="cm">// Envío y recepción de frases por red mediante TCP (UTF-8 e IPv4 loopback)</span>
 
 <span class="kw">using</span> System;
@@ -1463,7 +1067,7 @@ Teléfono: ***-***-***</div>
 }</code></pre>
     </div>
     <p>Para probar el programa en un mismo equipo, lanzamos primero una instancia eligiendo la opción <code>1</code> (recibir) y después una segunda instancia eligiendo la opción <code>2</code> (enviar):</p>
-    <div class="sample-output"># Sesión 1 (servidor)
+    <div class="sample-output rounded-3 p-3 my-3"># Sesión 1 (servidor)
 Pulse 1 para recibir o 2 para enviar
 1
 Esperando...
@@ -1476,40 +1080,40 @@ Pulse 1 para recibir o 2 para enviar
 Enviando... Enviado</div>
     <p>Esta misma base sirve para comunicar dos ordenadores distintos (sustituyendo <code>127.0.0.1</code> por la IP del equipo destino), por ejemplo en un chat o en un juego multijugador sencillo. A un nivel más bajo también existen las clases <code>Socket</code> y <code>UdpClient</code> (para comunicaciones sin conexión mediante UDP).</p>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-9-8-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.8.1)</span>
-        <div class="exercise-body">Crea un juego de «3 en raya» en red para dos jugadores, en el que cada jugador escoja un movimiento en turnos alternos viendo ambos el mismo estado del tablero.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un juego de «3 en raya» en red para dos jugadores, en el que cada jugador escoja un movimiento en turnos alternos viendo ambos el mismo estado del tablero.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.8.2)</span>
-        <div class="exercise-body">Crea un programa básico de chat en el que dos usuarios puedan comunicarse sin necesidad de seguir turnos estrictos.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa básico de chat en el que dos usuarios puedan comunicarse sin necesidad de seguir turnos estrictos.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.8.3)</span>
-        <div class="exercise-body">Crea un programa que monitorice cambios en una página web comparando el contenido actual con una copia guardada en fichero, avisando al usuario si ha habido cambios.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que monitorice cambios en una página web comparando el contenido actual con una copia guardada en fichero, avisando al usuario si ha habido cambios.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.8.4)</span>
-        <div class="exercise-body">Crea un programa que descargue todo un sitio web partiendo de una URL indicada por el usuario, analizando sus enlaces internos y descargando de forma recursiva las páginas del mismo dominio (sin seguir enlaces externos).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que descargue todo un sitio web partiendo de una URL indicada por el usuario, analizando sus enlaces internos y descargando de forma recursiva las páginas del mismo dominio (sin seguir enlaces externos).</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.8.5)</span>
-        <div class="exercise-body">Crea un juego de «barquitos» en red para dos jugadores sobre un tablero de 8&times;8 (4 barcos de longitud 1, 3 de longitud 2, 2 de longitud 3 y 1 de longitud 4, en horizontal o vertical). Por turnos cada jugador dispara a una casilla (p. ej., <code>B5</code>) recibiendo «impacto» o «agua», hasta hundir toda la flota rival.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un juego de «barquitos» en red para dos jugadores sobre un tablero de 8&times;8 (4 barcos de longitud 1, 3 de longitud 2, 2 de longitud 3 y 1 de longitud 4, en horizontal o vertical). Por turnos cada jugador dispara a una casilla (p. ej., <code>B5</code>) recibiendo «impacto» o «agua», hasta hundir toda la flota rival.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.8.6)</span>
-        <div class="exercise-body">Mejora el juego de «barquitos» (9.8.5) para que el aviso de impacto distinga entre «tocado» y «hundido».</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Mejora el juego de «barquitos» (9.8.5) para que el aviso de impacto distinga entre «tocado» y «hundido».</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(9.8.7)</span>
-        <div class="exercise-body">Mejora el juego de «barquitos» (9.8.6) para permitir aplazar la partida guardando el estado en fichero y reanudarla en la siguiente sesión.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Mejora el juego de «barquitos» (9.8.6) para permitir aplazar la partida guardando el estado en fichero y reanudarla en la siguiente sesión.</div>
       </div>
     </div>
   </section>
 
-  <footer>
+  <footer class="text-center text-body-secondary small mt-5 pt-3 border-top">
     Introducción a la programación con C#, por Nacho Cabanes &middot; Tema 9: Algunas bibliotecas adicionales de uso frecuente
   </footer>
 </div>
@@ -1525,8 +1129,8 @@ Enviando... Enviado</div>
   }
 </script>
 
-
 <!-- site-nav-scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../assets/site-data.js"></script>
 <script src="../assets/nav.js"></script>
 <!-- /site-nav-scripts -->

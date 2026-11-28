@@ -4,436 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tema 7 — Gestión dinámica de memoria (C#)</title>
-  <style>
-    :root {
-      --primary: #4f46e5;
-      --primary-dark: #312e81;
-      --primary-light: #eef2ff;
-      --secondary: #0ea5e9;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --code-bg: #0f172a;
-      --code-header: #1e293b;
-      --accent: #f59e0b;
-      --accent-light: #fffbeb;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.7;
-      padding: 2rem 1rem;
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    header.hero {
-      background: linear-gradient(135deg, #312e81, #4f46e5 60%, #0ea5e9);
-      color: #ffffff;
-      padding: 2.75rem 2rem;
-      border-radius: 1rem;
-      box-shadow: 0 12px 24px -6px rgba(49, 46, 129, 0.25);
-      margin-bottom: 2rem;
-      text-align: center;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 0.25rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    header.hero h1 {
-      font-size: 2.25rem;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 0.4rem;
-    }
-
-    header.hero .hero-subtitle {
-      font-size: 1.15rem;
-      font-weight: 500;
-      color: #e0e7ff;
-    }
-
-    nav.toc {
-      background: var(--card-bg);
-      border-radius: 0.75rem;
-      padding: 1.75rem 2rem;
-      margin-bottom: 2rem;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
-
-    nav.toc h2 {
-      font-size: 1.3rem;
-      color: var(--primary-dark);
-      margin-bottom: 1rem;
-      border-bottom: 2px solid var(--primary-light);
-      padding-bottom: 0.5rem;
-    }
-
-    nav.toc ul {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 0.3rem 1.25rem;
-      padding-left: 0;
-      margin: 0;
-    }
-
-    nav.toc li.toc-l3 a {
-      padding-left: 1.4rem;
-      font-size: 0.9rem;
-      color: #475569;
-    }
-
-    nav.toc a {
-      color: var(--text-main);
-      text-decoration: none;
-      padding: 0.26rem 0.5rem;
-      border-radius: 0.35rem;
-      display: block;
-      transition: background-color 0.15s, color 0.15s;
-      font-size: 0.94rem;
-    }
-
-    nav.toc a:hover {
-      background-color: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .sec-num {
-      color: var(--primary);
-      font-weight: 700;
-      margin-right: 0.3rem;
-    }
-
-    section.topic-section {
-      background: var(--card-bg);
-      border-radius: 0.75rem;
-      padding: 2rem 2.25rem;
-      margin-bottom: 1.75rem;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
-
-    h2.section-h2 {
-      font-size: 1.45rem;
-      color: var(--primary-dark);
-      border-bottom: 3px solid var(--primary);
-      padding-bottom: 0.45rem;
-      margin-bottom: 1.25rem;
-    }
-
-    h3.section-h3 {
-      font-size: 1.2rem;
-      color: #1e1b4b;
-      margin-top: 1.6rem;
-      margin-bottom: 0.8rem;
-      padding: 0.4rem 0.8rem;
-      background: var(--primary-light);
-      border-left: 4px solid var(--primary);
-      border-radius: 0 0.4rem 0.4rem 0;
-    }
-
-    h4.section-h4 {
-      font-size: 1.05rem;
-      color: #0f172a;
-      margin-top: 1.25rem;
-      margin-bottom: 0.6rem;
-      padding-left: 0.65rem;
-      border-left: 4px solid var(--secondary);
-    }
-
-    p {
-      margin-bottom: 0.9rem;
-      text-align: justify;
-    }
-
-    ul, ol {
-      margin: 0.55rem 0 1rem 1.6rem;
-    }
-
-    li {
-      margin-bottom: 0.45rem;
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      background: #f1f5f9;
-      color: #0f172a;
-      padding: 0.12rem 0.4rem;
-      border-radius: 0.3rem;
-      font-size: 0.89em;
-      border: 1px solid #e2e8f0;
-    }
-
-    .code-block {
-      margin: 1rem 0 1.35rem;
-      border-radius: 0.6rem;
-      overflow: hidden;
-      border: 1px solid #334155;
-      box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.15);
-    }
-
-    .code-header {
-      background: var(--code-header);
-      color: #cbd5e1;
-      padding: 0.45rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      border-bottom: 1px solid #334155;
-    }
-
-    .copy-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 0.35rem;
-      padding: 0.2rem 0.65rem;
-      font-size: 0.78rem;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .copy-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    pre {
-      background: var(--code-bg);
-      color: #e2e8f0;
-      padding: 1.1rem 1.25rem;
-      overflow-x: auto;
-      font-size: 0.85rem;
-      line-height: 1.55;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Cascadia Mono", monospace;
-      margin: 0;
-    }
-
-    pre code {
-      background: transparent;
-      color: inherit;
-      padding: 0;
-      border: none;
-      font-size: inherit;
-    }
-
-    .kw { color: #60a5fa; font-weight: 500; }
-    .cf { color: #c084fc; }
-    .ty { color: #2dd4bf; }
-    .st { color: #fca5a5; }
-    .cm { color: #86efac; font-style: italic; }
-    .nu { color: #f9a8d4; }
-
-    .sample-output {
-      background: #1e293b;
-      color: #f1f5f9;
-      padding: 0.85rem 1.1rem;
-      border-radius: 0.5rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.86rem;
-      margin: 0.75rem 0 1.2rem;
-      overflow-x: auto;
-      white-space: pre;
-      line-height: 1.55;
-    }
-
-    .callout-important {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-left: 4px solid var(--secondary);
-      border-radius: 0.5rem;
-      padding: 0.95rem 1.25rem;
-      margin: 1rem 0 1.25rem;
-    }
-
-    .callout-important p:last-child,
-    .callout-important ul:last-child {
-      margin-bottom: 0;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      margin: 1rem 0 1.4rem;
-    }
-
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      font-size: 0.92rem;
-    }
-
-    table.data-table th,
-    table.data-table td {
-      border: 1px solid var(--border);
-      padding: 0.6rem 0.85rem;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    table.data-table th {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-size: 0.9rem;
-    }
-
-    table.data-table tbody tr:nth-child(even) {
-      background: #f8fafc;
-    }
-
-    .badge-optional {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #4338ca;
-      background: #e0e7ff;
-      border: 1px solid #c7d2fe;
-      padding: 0.12rem 0.55rem;
-      border-radius: 999px;
-      vertical-align: middle;
-      margin-left: 0.5rem;
-    }
-
-    .exercise-box {
-      background: var(--accent-light);
-      border: 1px solid #fde68a;
-      border-left: 5px solid var(--accent);
-      border-radius: 0.65rem;
-      padding: 1.2rem 1.4rem;
-      margin: 1.4rem 0 0.6rem;
-    }
-
-    .exercise-box-title {
-      font-weight: 800;
-      color: #92400e;
-      font-size: 1.05rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .exercise-item {
-      display: flex;
-      gap: 0.65rem;
-      align-items: baseline;
-      padding: 0.65rem 0.85rem;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid #fde68a;
-      border-radius: 0.45rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .exercise-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .exercise-id {
-      font-weight: 700;
-      color: #b45309;
-      background: #fef3c7;
-      padding: 0.1rem 0.45rem;
-      border-radius: 0.25rem;
-      font-size: 0.86rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .exercise-body {
-      flex: 1;
-      text-align: justify;
-    }
-
-    .exercise-body ul {
-      margin-top: 0.45rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .exercise-body p {
-      margin-top: 0.45rem;
-      margin-bottom: 0.35rem;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.875rem;
-      margin-top: 2.5rem;
-      padding-bottom: 1rem;
-    }
-
-    @media (max-width: 760px) {
-      section.topic-section {
-        padding: 1.35rem 1.1rem;
-      }
-      header.hero h1 {
-        font-size: 1.75rem;
-      }
-      .exercise-item {
-        flex-direction: column;
-        gap: 0.35rem;
-      }
-    }
-
-    @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
-      }
-      section.topic-section, nav.toc {
-        box-shadow: none;
-        border: 1px solid #cbd5e1;
-      }
-      .copy-btn {
-        display: none;
-      }
-    }
-  </style>
-
   <!-- site-nav-assets -->
-  <link rel="stylesheet" href="../assets/nav.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
   <!-- /site-nav-assets -->
 </head>
 <body data-page-id="tema-07" data-site-root="..">
 
 <div class="container">
-  <header class="hero">
-    <div class="hero-badge">Introducción a la programación con C# &middot; Nacho Cabanes</div>
+  <header class="hero text-white text-center p-4 p-md-5 rounded-4 shadow mb-4">
+    <div class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2 mb-3">Introducción a la programación con C# &middot; Nacho Cabanes</div>
     <h1>Tema 7: Gestión dinámica de memoria</h1>
-    <div class="hero-subtitle">Pilas, colas, listas, diccionarios, conjuntos y colecciones genéricas en C#</div>
+    <div class="hero-subtitle fs-5 fw-medium mb-2">Pilas, colas, listas, diccionarios, conjuntos y colecciones genéricas en C#</div>
+    <div class="d-flex justify-content-center gap-2 flex-wrap mt-3">
+      <a href="./07_estructuras_dinamicas_presentacion.html" class="btn btn-light btn-sm fw-semibold rounded-pill px-3 shadow-sm">
+        <i class="bi bi-easel2-fill me-1 text-primary" aria-hidden="true"></i>Ver diapositivas del tema
+      </a>
+    </div>
   </header>
 
-  <nav class="toc" aria-label="Índice de contenidos">
+  <nav class="toc card shadow-sm border rounded-3 p-3 p-md-4 mb-4" aria-label="Índice de contenidos">
     <h2>Índice de apartados</h2>
     <ul>
       <li><a href="#sec-7-1"><span class="sec-num">7.1.</span> ¿Por qué usar estructuras dinámicas?</a></li>
@@ -448,15 +39,15 @@
     </ul>
   </nav>
 
-  <section id="sec-7-1" class="topic-section">
-    <h2 class="section-h2"><span class="sec-num">7.1.</span> ¿Por qué usar estructuras dinámicas?</h2>
+  <section id="sec-7-1" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">7.1.</span> ¿Por qué usar estructuras dinámicas?</h2>
     <p>Hasta ahora teníamos una serie de variables que declarábamos al principio del programa o de cada función. Estas variables, que reciben el nombre de <strong>estáticas</strong>, tienen un tamaño asignado desde el momento en que se crea el programa. Es el caso de los tipos de datos nativos del sistema (<code>byte</code>, <code>int</code>, <code>double</code>, etc.), así como de algunos datos compuestos: los arrays y los <code>struct</code>.</p>
     <p>Este tipo de variables son sencillas de usar y rápidas... en caso de que sólo vayamos a manejar estructuras de datos que no cambien. A cambio, resultan poco eficientes si tenemos estructuras cuyo tamaño no sea siempre el mismo, por motivos que comentaremos a continuación.</p>
     <p>Por ejemplo, si queremos crear una agenda, necesitaremos crear un array e ir añadiendo nuevos datos. Si reservamos espacio para un máximo de 10 fichas, no podremos llegar a añadir la número 11. Varios ejemplos de soluciones típicas a este problema, pero que no resultan óptimas podrían ser:</p>
     <ul>
       <li>Sobredimensionar: preparar una agenda contando con 1000 fichas, aunque supongamos que no vamos a pasar de 200. Esto tiene varios inconvenientes: se desperdicia memoria, obliga a conocer bien los datos con los que vamos a trabajar, sigue pudiendo verse sobrepasado, etc.</li>
       <li>Crear un nuevo array cada poco: comenzar por reservar un array de 10 datos y, en el momento en el que haya que añadir el dato 11, crear un nuevo array de 11 datos, volcar en él todos los datos anteriores y el nuevo dato y finalmente destruir el array original de 10 datos. Con el dato 12 y cada nuevo elemento se repetiría el mismo proceso. Esto resulta muy lento, así que esta alternativa se debería evitar, salvo que se tenga la certeza de que se van a realizar muchas lecturas pero que será muy poco frecuente añadir nuevos datos.</li>
-      <li>Trabajar siempre con la información almacenada en el disco, leyendo cada ficha cuando sea necesario (en el próximo tema veremos cómo), pero esta alternativa es mucho más lenta: el acceso a un fichero en disco (incluso en un SSD moderno) sigue siendo órdenes de magnitud más lento que el acceso en memoria RAM.</li>
+      <li>Trabajar siempre con la información almacenada en el disco, leyendo cada ficha cuando sea necesario (en el Tema 8 veremos cómo), pero esta alternativa es mucho más lenta: el acceso a un fichero en disco (incluso en un SSD moderno) sigue siendo órdenes de magnitud más lento que el acceso en memoria RAM.</li>
     </ul>
     <p>La alternativa real es crear estructuras <strong>dinámicas</strong>, que puedan ir creciendo o disminuyendo según nos interese. En los lenguajes de programación &quot;clásicos&quot;, como C y Pascal, este tipo de estructuras se tienen que crear de forma básicamente artesanal, mientras que en lenguajes modernos como C#, Java o las últimas versiones de C++, existen esqueletos ya creados que podemos utilizar con facilidad. A lo largo de este tema, nos centraremos en usar las facilidades de los lenguajes modernos, y apenas comentaremos un poco cómo sería la forma artesanal de crear estas estructuras con un lenguaje &quot;antiguo&quot;.</p>
     <p>Algunos ejemplos de estructuras de este tipo son:</p>
@@ -468,20 +59,20 @@
     <p>Y existen otras estructuras dinámicas más complejas y que nosotros no trataremos, como los <strong>árboles</strong>, en los que cada elemento puede tener varios sucesores (se parte de un elemento &quot;raíz&quot;, y la estructura se va ramificando), o los <strong>grafos</strong>, formados por una serie de nodos unidos por aristas.</p>
     <p>Todas estas estructuras tienen en común que, si se programan correctamente, pueden ir creciendo o decreciendo según haga falta, al contrario que un array, que tiene su tamaño (máximo) prefijado. Además, ciertas operaciones, como las inserciones en posiciones intermedias o los borrados, pueden ser más rápidas que en un array, porque no será necesario mover todos los datos que estaban almacenados a partir de esa posición.</p>
   </section>
-  <section id="sec-7-2" class="topic-section">
-    <h2 class="section-h2"><span class="sec-num">7.2.</span> Pilas en C#: <code>Stack&lt;T&gt;</code></h2>
+  <section id="sec-7-2" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">7.2.</span> Pilas en C#: <code>Stack&lt;T&gt;</code></h2>
     <p>Para crear una pila en C# moderno emplearemos la clase genérica <code>Stack&lt;T&gt;</code> (del espacio de nombres <code>System.Collections.Generic</code>), indicando entre ángulos el tipo de datos que va a almacenar (por ejemplo, <code>Stack&lt;string&gt;</code> o <code>Stack&lt;int&gt;</code>). Una pila permite introducir un nuevo elemento en la cima («apilar», <code>Push</code>) y extraer el elemento que hay en la cima («desapilar», <code>Pop</code>).</p>
     <p>Este tipo de estructuras se denota mediante las siglas <strong>LIFO</strong> (<em>Last In, First Out</em>: lo último en entrar es lo primero en salir).</p>
-    <div class="callout-important">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
       <strong>Colecciones genéricas (<code>System.Collections.Generic</code>):</strong> en C# actual se utilizan siempre colecciones genéricas tipadas (<code>Stack&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code>, <code>List&lt;T&gt;</code>, <code>Dictionary&lt;TKey, TValue&gt;</code>, <code>HashSet&lt;T&gt;</code>) porque garantizan seguridad de tipos en tiempo de compilación, evitan conversiones manuales (<em>typecasts</em>) y ofrecen mejor rendimiento que las colecciones antiguas no genéricas (<code>ArrayList</code>, <code>Hashtable</code>, etc.).
     </div>
     <p>Un primer ejemplo básico que crea una pila de textos, introduce tres palabras y las extrae sería:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_7_02a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="cm">// Ejemplo_7_02a.cs</span>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_7_02a.cs</span>
 <span class="cm">// Ejemplo de clase Stack&lt;T&gt; (Pila)</span>
 
 <span class="kw">using</span> System;
@@ -507,22 +98,22 @@
 }</code></pre>
     </div>
     <p>cuyo resultado sería:</p>
-    <div class="sample-output">yo
+    <div class="sample-output rounded-3 p-3 my-3">yo
 soy
 Hola,</div>
     <p>En las colecciones de .NET podemos saber cuántos elementos hay almacenados usando la propiedad <strong><code>.Count</code></strong> (en vez del <code>.Length</code> de los arrays). Así, una versión mejorada que permite introducir cualquier cantidad de textos en una pila sería:</p>
-    <div class="code-block">
-      <div class="code-header">
-        <span>Ejemplo_7_02c.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_7_02b.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="cm">// Ejemplo_7_02c.cs</span>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_7_02b.cs</span>
 <span class="cm">// Segundo ejemplo de clase &quot;Stack&quot; (Pila)</span>
 
 <span class="kw">using</span> System;
 <span class="kw">using</span> System.Collections.Generic;
 
-<span class="kw">class</span> Ejemplo_7_02c
+<span class="kw">class</span> Ejemplo_7_02b
 {
     <span class="kw">static</span> <span class="kw">void</span> Main()
     {
@@ -548,18 +139,18 @@ Hola,</div>
 }</code></pre>
     </div>
     <p>Como se ve en el ejemplo anterior, hemos mirado el &quot;.Count&quot; antes de entrar al bucle &quot;for&quot;, porque se trata de un valor que va cambiando a medida que se extraen datos de la pila. Por eso, será peligroso que .Count sea el límite de un bucle &quot;for&quot;, o, de lo contrario, es probable que recorramos menos posiciones que el total existente en la pila. Como alternativa, se puede usar un &quot;while&quot;, como muestra el siguiente ejemplo:</p>
-    <div class="code-block">
-      <div class="code-header">
-        <span>Ejemplo_7_02d.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_7_02c.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="cm">// Ejemplo_7_02d.cs</span>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_7_02c.cs</span>
 <span class="cm">// Tercer ejemplo de clase &quot;Stack&quot; (Pila)</span>
 
 <span class="kw">using</span> System;
 <span class="kw">using</span> System.Collections.Generic;
 
-<span class="kw">class</span> Ejemplo_7_02d
+<span class="kw">class</span> Ejemplo_7_02c
 {
     <span class="kw">static</span> <span class="kw">void</span> Main()
     {
@@ -591,35 +182,35 @@ Hola,</div>
       <li><code>Contains(valor)</code>: indica si un cierto elemento está en la pila.</li>
       <li><code>ToArray()</code>: devuelve toda la pila convertida a un array.</li>
     </ul>
-    <div class="callout-important">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
       <strong>Cuidado con pilas vacías:</strong> llamar a <code>Pop()</code> o <code>Peek()</code> sobre una pila vacía lanza <code>InvalidOperationException</code>. Comprueba siempre <code>miPila.Count &gt; 0</code> o utiliza <code>TryPop</code> / <code>TryPeek</code>.
     </div>
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-7-2-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.2.1)</span>
-        <div class="exercise-body">Crea un programa que pida al usuario 5 números enteros y luego los muestre en orden contrario, utilizando una pila.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida al usuario 5 números enteros y luego los muestre en orden contrario, utilizando una pila.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.2.2)</span>
-        <div class="exercise-body">Crea una clase que imite el comportamiento de una pila, pero usando internamente un array (si no lo consigues, no te preocupes; en un apartado posterior veremos una forma de hacerlo).<strong> </strong></div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una clase que imite el comportamiento de una pila, pero usando internamente un array (si no lo consigues, no te preocupes; en un apartado posterior veremos una forma de hacerlo).<strong> </strong></div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.2.3)</span>
-        <div class="exercise-body">La &quot;notación polaca inversa&quot; es una forma de expresar operaciones que consiste en indicar los operandos antes del correspondiente operador. Por ejemplo, en vez de &quot;3+4&quot; se escribiría &quot;3 4 +&quot;. Es una notación que no necesita paréntesis y que se puede resolver usando una pila: si se recibe un dato numérico, éste se guarda en la pila; si se recibe un operador, se obtienen los dos operandos que hay en la cima de la pila, se realiza la operación y se apila su resultado. El proceso termina cuando sólo hay un dato en la pila. Por ejemplo, &quot;3 4 +&quot; se convierte en: apilar 3, apilar 4, sacar dos datos y sumarlos, guardar 7, terminado. Impleméntalo y comprueba si el resultado de &quot;3 4 6 5 - + * 6 +&quot; es 21.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">La &quot;notación polaca inversa&quot; es una forma de expresar operaciones que consiste en indicar los operandos antes del correspondiente operador. Por ejemplo, en vez de &quot;3+4&quot; se escribiría &quot;3 4 +&quot;. Es una notación que no necesita paréntesis y que se puede resolver usando una pila: si se recibe un dato numérico, éste se guarda en la pila; si se recibe un operador, se obtienen los dos operandos que hay en la cima de la pila, se realiza la operación y se apila su resultado. El proceso termina cuando sólo hay un dato en la pila. Por ejemplo, &quot;3 4 +&quot; se convierte en: apilar 3, apilar 4, sacar dos datos y sumarlos, guardar 7, terminado. Impleméntalo y comprueba si el resultado de &quot;3 4 6 5 - + * 6 +&quot; es 21.</div>
       </div>
     </div>
   </section>
-  <section id="sec-7-3" class="topic-section">
-    <h2 class="section-h2"><span class="sec-num">7.3.</span> Colas en C#: <code>Queue&lt;T&gt;</code></h2>
+  <section id="sec-7-3" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">7.3.</span> Colas en C#: <code>Queue&lt;T&gt;</code></h2>
     <p>Podemos crear colas con la clase genérica <code>Queue&lt;T&gt;</code>. En una cola introducimos elementos por el final o cola (<code>Enqueue</code>, encolar) y los extraemos por el extremo opuesto, el frente o cabeza (<code>Dequeue</code>, desencolar). Este tipo de estructuras se denota mediante las siglas <strong>FIFO</strong> (<em>First In, First Out</em>: lo primero en entrar es lo primero en salir).</p>
     <p>Un ejemplo básico que crea una cola de textos, introduce tres palabras y luego las muestra sería:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_7_03a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="cm">// Ejemplo_7_03a.cs</span>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_7_03a.cs</span>
 <span class="cm">// Ejemplo de clase Queue&lt;T&gt; (Cola)</span>
 
 <span class="kw">using</span> System;
@@ -645,16 +236,16 @@ Hola,</div>
 }</code></pre>
     </div>
     <p>que mostraría:</p>
-    <div class="sample-output">Hola,
+    <div class="sample-output rounded-3 p-3 my-3">Hola,
 soy
 yo</div>
     <p>Al igual que en las pilas, podemos crear una cola para cualquier tipo de dato (por ejemplo <code>Queue&lt;int&gt;</code>) y usar <code>.Count</code> para pedir al usuario una cantidad indeterminada de datos numéricos:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_7_03b.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="cm">// Ejemplo_7_03b.cs</span>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_7_03b.cs</span>
 <span class="cm">// Segundo ejemplo de clase Queue&lt;T&gt; (Cola)</span>
 
 <span class="kw">using</span> System;
@@ -690,20 +281,20 @@ yo</div>
       <li><code>Contains(valor)</code>: indica si un cierto elemento está en la cola.</li>
       <li><code>ToArray()</code>: devuelve toda la cola convertida a un array.</li>
     </ul>
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-7-3-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.3.1)</span>
-        <div class="exercise-body">Crea un programa que pida al usuario 5 números reales de doble precisión, los guarde en una cola y luego los muestre en pantalla.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida al usuario 5 números reales de doble precisión, los guarde en una cola y luego los muestre en pantalla.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.3.2)</span>
-        <div class="exercise-body">Crea un programa que pida frases al usuario, hasta que introduzca una frase vacía. En ese momento, mostrará todas las frases que se habían introducido.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida frases al usuario, hasta que introduzca una frase vacía. En ese momento, mostrará todas las frases que se habían introducido.</div>
       </div>
     </div>
   </section>
-  <section id="sec-7-4" class="topic-section">
-    <h2 class="section-h2"><span class="sec-num">7.4.</span> Listas en C#: <code>List&lt;T&gt;</code></h2>
+  <section id="sec-7-4" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">7.4.</span> Listas en C#: <code>List&lt;T&gt;</code></h2>
     <p>Una lista es una estructura dinámica en la que se pueden añadir, consultar o eliminar elementos sin tantas restricciones. En C#, la colección más utilizada en el día a día es <code>List&lt;T&gt;</code> (por ejemplo, <code>List&lt;string&gt;</code>, <code>List&lt;int&gt;</code> o <code>List&lt;Persona&gt;</code>), que combina tamaño dinámico con acceso directo por índice mediante corchetes.</p>
     <p>En un <code>List&lt;T&gt;</code> podemos:</p>
     <ul>
@@ -715,12 +306,12 @@ yo</div>
       <li>Eliminar elementos con <code>Remove(dato)</code> o <code>RemoveAt(posición)</code>, invertirla con <code>Reverse()</code> y ordenarla con <code>Sort()</code> (para tipos compuestos propios como clases o <code>struct</code> deberemos implementar <code>IComparable&lt;T&gt;</code> o pasar una expresión lambda de comparación).</li>
     </ul>
     <p>Vamos a ver un ejemplo de la mayoría de sus posibilidades con <code>List&lt;string&gt;</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_7_04a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="cm">// Ejemplo_7_04a.cs</span>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_7_04a.cs</span>
 <span class="cm">// Ejemplo de List&lt;string&gt;</span>
 
 <span class="kw">using</span> System;
@@ -792,7 +383,7 @@ yo</div>
 }</code></pre>
     </div>
     <p>El resultado de este programa es:</p>
-    <div class="sample-output">Contenido actual:
+    <div class="sample-output rounded-3 p-3 my-3">Contenido actual:
 Hola,
 soy
 yo
@@ -815,13 +406,16 @@ Como estas?
 La frase &quot;Hasta Luego&quot;...
 No está</div>
     <p>El único detalle importante a recordar es que <code>BinarySearch</code> devuelve un número negativo en caso de que el dato no exista (y exige que la lista esté previamente ordenada).</p>
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <strong>Cuidado al eliminar elementos durante un recorrido:</strong> no puedes llamar a <code>Remove</code> o <code>RemoveAt</code> dentro de un bucle <code>foreach</code>, porque C# lanzará <code>InvalidOperationException</code> (<em>Collection was modified</em>). Para borrar varios elementos según una condición, recorre con un <code>for</code> hacia atrás (desde <code>Count - 1</code> hasta <code>0</code>) o usa directamente <code>miLista.RemoveAll(x =&gt; condición)</code>.
+    </div>
     <p>La verdadera potencia de <code>List&lt;T&gt;</code> aparece cuando almacenamos tipos compuestos, como <code>struct</code> o, sobre todo, objetos de nuestras propias clases. Por ejemplo, el siguiente programa muestra una lista de <code>struct</code> (junto con la sintaxis de inicialización de propiedades/campos entre llaves):</p>
-    <div class="code-block">
-      <div class="code-header">
-        <span>Ejemplo_7_04c.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_7_04b.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="cm">// Ejemplo_7_04c.cs</span>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_7_04b.cs</span>
 <span class="cm">// Ejemplo de Lista de structs</span>
 
 <span class="kw">using</span> System;
@@ -833,7 +427,7 @@ No está</div>
     <span class="kw">public</span> <span class="kw">string</span> Apellidos;
 }
 
-<span class="kw">class</span> Ejemplo_7_04c
+<span class="kw">class</span> Ejemplo_7_04b
 {
 
     <span class="kw">static</span> <span class="kw">void</span> Main()
@@ -850,12 +444,12 @@ No está</div>
 }</code></pre>
     </div>
     <p>Y una variante aún más avanzada, que emplee clases e implemente la interfaz <code>IComparable&lt;Persona&gt;</code> para permitir ordenar los datos, podría ser:</p>
-    <div class="code-block">
-      <div class="code-header">
-        <span>Ejemplo_7_04d.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_7_04c.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="cm">// Ejemplo_7_04d.cs</span>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_7_04c.cs</span>
 <span class="cm">// Ejemplo de Lista de &quot;objetos&quot;</span>
 
 <span class="kw">using</span> System;
@@ -877,7 +471,7 @@ No está</div>
     }
 }
 
-<span class="kw">class</span> Ejemplo_7_04d
+<span class="kw">class</span> Ejemplo_7_04c
 {
 
     <span class="kw">static</span> <span class="kw">void</span> Main()
@@ -896,12 +490,12 @@ No está</div>
 }</code></pre>
     </div>
     <p>Como alternativa, también se puede optar por no implementar la interfaz <code>IComparable&lt;T&gt;</code> y, en vez de eso, detallar el criterio de ordenación en formato de expresión <em>lambda</em> en la llamada a <code>.Sort()</code>, así:</p>
-    <div class="code-block">
-      <div class="code-header">
-        <span>Ejemplo_7_04e.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_7_04d.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="cm">// Ejemplo_7_04e.cs</span>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_7_04d.cs</span>
 <span class="cm">// Ejemplo de Lista de &quot;objetos&quot; y dos ordenaciones</span>
 
 <span class="kw">using</span> System;
@@ -918,7 +512,7 @@ No está</div>
     }
 }
 
-<span class="kw">class</span> Ejemplo_7_04e
+<span class="kw">class</span> Ejemplo_7_04d
 {
 
     <span class="kw">static</span> <span class="kw">void</span> Main()
@@ -941,39 +535,42 @@ No está</div>
     }
 }</code></pre>
     </div>
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <strong>Para profundizar con lambdas y LINQ:</strong> métodos como <code>Find</code>, <code>FindAll</code>, <code>RemoveAll</code>, <code>Sort</code> con lambdas y todas las consultas <strong>LINQ</strong> (<code>Where</code>, <code>Select</code>, <code>OrderBy</code>, <code>GroupBy</code>…) se desarrollan en el complemento de este tema: <a href="./programacion_funcional.html">Programación funcional en C# (Expresiones Lambda y LINQ)</a>.
+    </div>
+    <div id="ej-7-4-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.4.1)</span>
-        <div class="exercise-body">Crea un programa que pida frases al usuario (hasta que introduzca una línea vacía), las almacene en un <code>List&lt;string&gt;</code> y luego pregunte de forma repetitiva al usuario qué número de línea desea ver. Terminará cuando el usuario introduzca <code>"-1"</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida frases al usuario (hasta que introduzca una línea vacía), las almacene en un <code>List&lt;string&gt;</code> y luego pregunte de forma repetitiva al usuario qué número de línea desea ver. Terminará cuando el usuario introduzca <code>"-1"</code>.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.4.2)</span>
-        <div class="exercise-body">Crea un programa que pida frases al usuario (hasta que introduzca una línea vacía), las almacene en un <code>List&lt;string&gt;</code> y luego pregunte de forma repetitiva al usuario qué texto desea buscar y muestre las líneas que contienen ese texto. Terminará cuando el usuario introduzca una cadena vacía.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida frases al usuario (hasta que introduzca una línea vacía), las almacene en un <code>List&lt;string&gt;</code> y luego pregunte de forma repetitiva al usuario qué texto desea buscar y muestre las líneas que contienen ese texto. Terminará cuando el usuario introduzca una cadena vacía.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.4.3)</span>
-        <div class="exercise-body">Crea un programa que pida frases al usuario (hasta que introduzca una línea vacía), las almacene en un <code>List&lt;string&gt;</code>, lo ordene y lo muestre ordenado en pantalla.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida frases al usuario (hasta que introduzca una línea vacía), las almacene en un <code>List&lt;string&gt;</code>, lo ordene y lo muestre ordenado en pantalla.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.4.4)</span>
-        <div class="exercise-body">Crea un programa que pida frases al usuario (hasta que introduzca una línea vacía), las almacene en un <code>List&lt;string&gt;</code>, luego muestre en pantalla las líneas impares (primera, tercera, etc.) y finalmente muestre las líneas pares (segunda, cuarta, etc.).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida frases al usuario (hasta que introduzca una línea vacía), las almacene en un <code>List&lt;string&gt;</code>, luego muestre en pantalla las líneas impares (primera, tercera, etc.) y finalmente muestre las líneas pares (segunda, cuarta, etc.).</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.4.5)</span>
-        <div class="exercise-body">Crea una nueva versión de la base de datos de ficheros (nombre, tamaño, etc.) usando una lista genérica (<code>List&lt;Fichero&gt;</code>) en vez de un array convencional.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una nueva versión de la base de datos de ficheros (nombre, tamaño, etc.) usando una lista genérica (<code>List&lt;Fichero&gt;</code>) en vez de un array convencional.</div>
       </div>
     </div>
   </section>
-  <section id="sec-7-5" class="topic-section">
-    <h2 class="section-h2"><span class="sec-num">7.5.</span> Diccionarios (1: <code>SortedList&lt;TKey, TValue&gt;</code>)</h2>
+  <section id="sec-7-5" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">7.5.</span> Diccionarios (1: <code>SortedList&lt;TKey, TValue&gt;</code>)</h2>
     <p>En un <strong>diccionario</strong>, cada elemento está formado por una pareja de datos: una <strong>clave</strong> (única) y un <strong>valor</strong> (como en un diccionario tradicional: la palabra y su definición). Se pueden añadir elementos con <code>Add(clave, valor)</code> y acceder mediante corchetes:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo C#</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code>miDiccionario.Add(<span class="st">&quot;hola&quot;</span>, <span class="st">&quot;hello&quot;</span>);
+<pre class="mb-0 p-3"><code>miDiccionario.Add(<span class="st">&quot;hola&quot;</span>, <span class="st">&quot;hello&quot;</span>);
 <span class="ty">Console</span>.WriteLine(miDiccionario[<span class="st">&quot;hola&quot;</span>]);</code></pre>
     </div>
     <p>En C# disponemos de dos implementaciones principales de diccionario genérico:</p>
@@ -982,12 +579,12 @@ No está</div>
       <li><code>Dictionary&lt;TKey, TValue&gt;</code> (basado en tabla hash): busca la máxima velocidad de acceso (O(1)), pero ocupa más memoria y no mantiene los datos ordenados.</li>
     </ul>
     <p>Veamos un ejemplo completo de uso de <code>SortedList&lt;string, string&gt;</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_7_05a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="cm">// Ejemplo_7_05a.cs</span>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_7_05a.cs</span>
 <span class="cm">// Ejemplo de SortedList&lt;TKey, TValue&gt;: Diccionario esp-ing</span>
 
 <span class="kw">using</span> System;
@@ -1018,7 +615,7 @@ No está</div>
 }</code></pre>
     </div>
     <p>Su resultado sería:</p>
-    <div class="sample-output">Cantidad de palabras en el diccionario: 3
+    <div class="sample-output rounded-3 p-3 my-3">Cantidad de palabras en el diccionario: 3
 Lista de palabras y su significado:
 adiós = good bye
 hasta luego = see you later
@@ -1033,32 +630,32 @@ Traducción de &quot;hola&quot;: hello</div>
       <li><code>Remove(clave)</code>, <code>RemoveAt(posición)</code> y <code>Clear()</code>: eliminan un elemento concreto o vacían toda la colección.</li>
       <li><code>miDiccio[clave] = nuevoValor;</code>: actualiza el valor de una clave existente o la añade si no existía.</li>
     </ul>
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-7-5-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.5.1)</span>
-        <div class="exercise-body">Crea un programa que, cuando el usuario introduzca el nombre de un número del 1 al 10 en inglés (por ejemplo, &quot;two&quot;), diga su traducción en español (por ejemplo, &quot;dos&quot;).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que, cuando el usuario introduzca el nombre de un número del 1 al 10 en inglés (por ejemplo, &quot;two&quot;), diga su traducción en español (por ejemplo, &quot;dos&quot;).</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.5.2)</span>
-        <div class="exercise-body">Crea un programa que, cuando el usuario introduzca el nombre de un mes en español (por ejemplo, &quot;abril&quot;), muestre su traducción en inglés (por ejemplo, &quot;april&quot;).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que, cuando el usuario introduzca el nombre de un mes en español (por ejemplo, &quot;abril&quot;), muestre su traducción en inglés (por ejemplo, &quot;april&quot;).</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.5.3)</span>
-        <div class="exercise-body">Crea un traductor básico de C# a Pascal, que tenga las traducciones almacenadas en una <code>SortedList&lt;string, string&gt;</code> (por ejemplo, <code>"{"</code> se convertirá a <code>"begin"</code>, <code>"}"</code> se convertirá a <code>"end"</code>, <code>"WriteLine"</code> se convertirá a <code>"WriteLn"</code>, <code>"ReadLine"</code> se convertirá a <code>"ReadLn"</code>, <code>"void"</code> se convertirá a <code>"procedure"</code> y <code>"Console."</code> se convertirá a una cadena vacía). Úsalo para que el usuario teclee (o copie y pegue) un fuente en C# y mostrar su equivalente (que no será perfecto) en Pascal.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un traductor básico de C# a Pascal, que tenga las traducciones almacenadas en una <code>SortedList&lt;string, string&gt;</code> (por ejemplo, <code>"{"</code> se convertirá a <code>"begin"</code>, <code>"}"</code> se convertirá a <code>"end"</code>, <code>"WriteLine"</code> se convertirá a <code>"WriteLn"</code>, <code>"ReadLine"</code> se convertirá a <code>"ReadLn"</code>, <code>"void"</code> se convertirá a <code>"procedure"</code> y <code>"Console."</code> se convertirá a una cadena vacía). Úsalo para que el usuario teclee (o copie y pegue) un fuente en C# y mostrar su equivalente (que no será perfecto) en Pascal.</div>
       </div>
     </div>
   </section>
-  <section id="sec-7-6" class="topic-section">
-    <h2 class="section-h2"><span class="sec-num">7.6.</span> Diccionarios (2: <code>Dictionary&lt;TKey, TValue&gt;</code>)</h2>
+  <section id="sec-7-6" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">7.6.</span> Diccionarios (2: <code>Dictionary&lt;TKey, TValue&gt;</code>)</h2>
     <p><code>Dictionary&lt;TKey, TValue&gt;</code> almacena parejas clave-valor igual que <code>SortedList&lt;TKey, TValue&gt;</code>, pero internamente utiliza una <strong>tabla hash</strong> (función de dispersión). Eso significa que los datos no se guardan ordenados y ocupa algo más de memoria, pero a cambio el acceso a partir de la clave es <strong>muy rápido</strong> (tiempo constante O(1)), mucho más rápido que una búsqueda secuencial o binaria en una lista.</p>
     <p>Si accedemos mediante corchetes a una clave que no existe (<code>miDiccio["inexistente"]</code>), <code>Dictionary&lt;TKey, TValue&gt;</code> lanza una excepción <code>KeyNotFoundException</code> (y llamar a <code>Add</code> con una clave duplicada lanza <code>ArgumentException</code>). Para evitarlo podemos comprobar primero con <code>ContainsKey</code> o, mejor aún, utilizar <strong><code>TryGetValue(clave, out valor)</code></strong>, que realiza una sola búsqueda:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_7_06a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="cm">// Ejemplo_7_06a.cs</span>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_7_06a.cs</span>
 <span class="cm">// Ejemplo de Dictionary&lt;TKey, TValue&gt;: Diccionario de informática</span>
 
 <span class="kw">using</span> System;
@@ -1090,38 +687,38 @@ Traducción de &quot;hola&quot;: hello</div>
 }</code></pre>
     </div>
     <p>que escribiría en pantalla:</p>
-    <div class="sample-output">Cantidad de palabras en el diccionario: 3
+    <div class="sample-output rounded-3 p-3 my-3">Cantidad de palabras en el diccionario: 3
 El significado de PC es: personal computer</div>
     <p>Otras posibilidades son: borrar un elemento (<code>Remove(clave)</code>), vaciar el diccionario (<code>Clear()</code>), añadir sin error si ya existe (<code>TryAdd(clave, valor)</code>), o comprobar si contiene un valor (<code>ContainsValue(valor)</code>, mucho más lento que buscar por clave).</p>
     <p>Si conocemos de antemano el tamaño aproximado del diccionario, podemos indicar una capacidad inicial en el constructor para evitar redimensionados internos:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Capacidad inicial en Dictionary</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="ty">Dictionary</span>&lt;<span class="kw">string</span>, <span class="kw">string</span>&gt; miDiccio = <span class="kw">new</span> <span class="ty">Dictionary</span>&lt;<span class="kw">string</span>, <span class="kw">string</span>&gt;(<span class="nu">500</span>);</code></pre>
+<pre class="mb-0 p-3"><code><span class="ty">Dictionary</span>&lt;<span class="kw">string</span>, <span class="kw">string</span>&gt; miDiccio = <span class="kw">new</span> <span class="ty">Dictionary</span>&lt;<span class="kw">string</span>, <span class="kw">string</span>&gt;(<span class="nu">500</span>);</code></pre>
     </div>
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-7-6-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.6.1)</span>
-        <div class="exercise-body">Crea una versión alternativa del ejercicio 7.5.1, pero almacenando las traducciones en un <code>Dictionary&lt;string, string&gt;</code> y usando <code>TryGetValue</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una versión alternativa del ejercicio 7.5.1, pero almacenando las traducciones en un <code>Dictionary&lt;string, string&gt;</code> y usando <code>TryGetValue</code>.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.6.2)</span>
-        <div class="exercise-body">Crea una versión alternativa del ejercicio 7.5.2, pero almacenando las traducciones en un <code>Dictionary&lt;string, string&gt;</code> y usando <code>TryGetValue</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una versión alternativa del ejercicio 7.5.2, pero almacenando las traducciones en un <code>Dictionary&lt;string, string&gt;</code> y usando <code>TryGetValue</code>.</div>
       </div>
     </div>
   </section>
-  <section id="sec-7-7" class="topic-section">
-    <h2 class="section-h2"><span class="sec-num">7.7.</span> Recorrido y enumeradores <span class="badge-optional">Ampliación</span></h2>
+  <section id="sec-7-7" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">7.7.</span> Recorrido y enumeradores <span class="badge-optional badge rounded-pill text-bg-warning ms-2 align-middle">Ampliación</span></h2>
     <p>En C# moderno, la forma habitual y recomendada de recorrer cualquier colección (pilas, colas, listas, diccionarios o conjuntos) es el bucle <strong><code>foreach</code></strong>. Además, al recorrer con <code>foreach</code> una pila o una cola, los datos <strong>no se extraen</strong> de la estructura:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_7_07a.cs — foreach en Stack&lt;T&gt;</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="cm">// Ejemplo_7_07a.cs</span>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_7_07a.cs</span>
 <span class="cm">// Recorrido con foreach en una pila (sin extraer elementos)</span>
 
 <span class="kw">using</span> System;
@@ -1146,12 +743,12 @@ El significado de PC es: personal computer</div>
 }</code></pre>
     </div>
     <p>Para recorrer un <code>Dictionary&lt;TKey, TValue&gt;</code> (o un <code>SortedList&lt;TKey, TValue&gt;</code>), cada elemento es un <code>KeyValuePair&lt;TKey, TValue&gt;</code>, que también podemos desestructurar directamente con <code>var (clave, valor)</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_7_07b.cs — foreach en Dictionary&lt;TKey, TValue&gt;</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="cm">// Ejemplo_7_07b.cs</span>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_7_07b.cs</span>
 <span class="cm">// Recorrido con foreach en un Dictionary&lt;string, string&gt;</span>
 
 <span class="kw">using</span> System;
@@ -1177,33 +774,33 @@ El significado de PC es: personal computer</div>
 }</code></pre>
     </div>
     <p><strong>Cómo funciona <code>foreach</code> internamente (enumeradores):</strong> por debajo, el compilador traduce cada <code>foreach</code> usando un <strong>enumerador</strong> (<code>IEnumerator&lt;T&gt;</code>, equivalente a los <em>iteradores</em> en Java) obtenido con <code>GetEnumerator()</code>, con su propiedad <code>Current</code> y su método <code>MoveNext()</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Uso manual de IEnumerator&lt;T&gt; (referencia interna)</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="kw">using</span> (<span class="ty">IEnumerator</span>&lt;<span class="kw">string</span>&gt; miEnumerador = miPila.GetEnumerator())
+<pre class="mb-0 p-3"><code><span class="kw">using</span> (<span class="ty">IEnumerator</span>&lt;<span class="kw">string</span>&gt; miEnumerador = miPila.GetEnumerator())
 {
     <span class="cf">while</span> (miEnumerador.MoveNext())
         <span class="ty">Console</span>.WriteLine(miEnumerador.Current);
 }</code></pre>
     </div>
   </section>
-  <section id="sec-7-8" class="topic-section">
-    <h2 class="section-h2"><span class="sec-num">7.8.</span> Los conjuntos: <code>HashSet&lt;T&gt;</code> y <code>SortedSet&lt;T&gt;</code></h2>
+  <section id="sec-7-8" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">7.8.</span> Los conjuntos: <code>HashSet&lt;T&gt;</code> y <code>SortedSet&lt;T&gt;</code></h2>
     <p>En ocasiones interesa guardar una colección de datos <strong>sin duplicados</strong>. Las estructuras adecuadas en ese caso, optimizadas para comprobar pertenencia e insertar sin repetir elementos, son los <strong>conjuntos</strong>. En C# podemos elegir entre <code>SortedSet&lt;T&gt;</code> y <code>HashSet&lt;T&gt;</code>, con diferencias similares a las existentes entre <code>SortedList</code> y <code>Dictionary</code>: <code>SortedSet&lt;T&gt;</code> mantiene los datos ordenados, mientras que <code>HashSet&lt;T&gt;</code> es más rápido en búsquedas e inserciones (O(1)) sin garantizar orden.</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_7_08a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="cm">// Ejemplo_7_08a.cs</span>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_7_08a.cs</span>
 <span class="cm">// Ejemplo de HashSet&lt;T&gt;</span>
 
 <span class="kw">using</span> System;
 <span class="kw">using</span> System.Collections.Generic;
 
-<span class="kw">class</span> HashSet1
+<span class="kw">class</span> Ejemplo_7_08a
 {
     <span class="kw">static</span> <span class="kw">void</span> Main()
     {
@@ -1220,17 +817,24 @@ El significado de PC es: personal computer</div>
 }</code></pre>
     </div>
     <p>Además, los conjuntos incorporan operaciones matemáticas directas entre dos conjuntos: <code>UnionWith(otro)</code> (unión), <code>IntersectWith(otro)</code> (intersección) y <code>ExceptWith(otro)</code> (diferencia).</p>
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <strong>Nota con clases propias:</strong> con tipos básicos y <code>string</code>, <code>HashSet&lt;T&gt;</code> detecta duplicados por valor automáticamente. Si almacenas objetos de una clase propia (por ejemplo <code>HashSet&lt;Alumno&gt;</code>), por defecto comparará por <em>referencia en memoria</em> (dos <code>new Alumno(...)</code> con los mismos datos se considerarían distintos) salvo que sobrescribas <code>Equals</code> y <code>GetHashCode</code> (o uses un <code>record</code> en C# 9+).
+    </div>
+    <div id="ej-7-8-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.8.1)</span>
-        <div class="exercise-body">Crea un programa que pida al usuario 10 palabras. Después preguntarás una nueva palabra y dirás si está entre las 10 iniciales, empleando para ello un conjunto. La petición de palabras a buscar debe repetirse hasta que se introduzca una cadena vacía.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida al usuario 10 palabras. Después preguntarás una nueva palabra y dirás si está entre las 10 iniciales, empleando para ello un conjunto. La petición de palabras a buscar debe repetirse hasta que se introduzca una cadena vacía.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(7.8.2)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea dos <code>HashSet&lt;string&gt;</code> con los nombres de los alumnos matriculados en <em>Programación</em> y en <em>Bases de Datos</em>. Utilizando <code>UnionWith</code>, <code>IntersectWith</code> y <code>ExceptWith</code> (sobre copias para no perder los conjuntos originales), muestra: todos los alumnos distintos entre ambos módulos, los matriculados en ambos y los que solo cursan Programación.</div>
       </div>
     </div>
 
-    <h3 class="section-h3">Resumen comparativo de colecciones genéricas (<code>System.Collections.Generic</code>)</h3>
-    <div class="table-wrap">
-      <table class="data-table">
+    <h3 class="section-h3 h4 fw-bold">Resumen comparativo de colecciones genéricas (<code>System.Collections.Generic</code>)</h3>
+    <div class="table-wrap table-responsive my-3">
+      <table class="data-table table table-bordered table-hover align-middle mb-0">
         <thead>
           <tr>
             <th>Colección</th>
@@ -1294,8 +898,8 @@ El significado de PC es: personal computer</div>
       </table>
     </div>
   </section>
-  <section id="sec-7-9" class="topic-section">
-    <h2 class="section-h2"><span class="sec-num">7.9.</span> Ejemplo: Cómo &quot;imitar&quot; una pila usando arrays <span class="badge-optional">Ampliación</span></h2>
+  <section id="sec-7-9" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">7.9.</span> Ejemplo: Cómo &quot;imitar&quot; una pila usando arrays <span class="badge-optional badge rounded-pill text-bg-warning ms-2 align-middle">Ampliación</span></h2>
     <p>Las estructuras dinámicas se pueden imitar usando estructuras estáticas sobredimensionadas, y esto puede ser un ejercicio de programación interesante. Por ejemplo, podríamos imitar una pila dando los siguientes pasos:</p>
     <ul>
       <li>Utilizamos internamente un array más grande que la cantidad de datos que esperemos que vaya a almacenar la pila.</li>
@@ -1303,12 +907,12 @@ El significado de PC es: personal computer</div>
       <li>Creamos también una función &quot;Desapilar&quot;, que devuelve el dato que hay en la última posición, y que disminuye el contador que indica la posición, de modo que el siguiente dato que se obtuviera sería el que se introdujo con anterioridad a éste.</li>
     </ul>
     <p>El fuente podría ser así:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_7_09a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="cm">// Ejemplo_7_09a.cs</span>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_7_09a.cs</span>
 <span class="cm">// Ejemplo de clase &quot;Pila&quot; basada en un array</span>
 
 <span class="kw">using</span> System;
@@ -1369,32 +973,32 @@ El significado de PC es: personal computer</div>
 
 }  <span class="cm">// Fin de la clase</span></code></pre>
     </div>
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-7-9-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.9.1)</span>
-        <div class="exercise-body">Usando esta misma estructura de programa, crea una clase &quot;Cola&quot;, que permita introducir datos (números enteros) y obtenerlos en modo FIFO (el primer dato que se introduzca debe ser el primero que se obtenga). Debe tener un método &quot;Encolar&quot; y otro &quot;Desencolar&quot;.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Usando esta misma estructura de programa, crea una clase &quot;Cola&quot;, que permita introducir datos (números enteros) y obtenerlos en modo FIFO (el primer dato que se introduzca debe ser el primero que se obtenga). Debe tener un método &quot;Encolar&quot; y otro &quot;Desencolar&quot;.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.9.2)</span>
-        <div class="exercise-body">Crea una clase &quot;ListaOrdenada&quot; de &quot;strings&quot;, que almacene un único dato (no un par clave-valor como los <code>SortedList</code>). Debe utilizar internamente un array, contener un método &quot;Insertar&quot;, que añadirá un nuevo dato en orden en el array, un &quot;Obtener(n)&quot;, que obtenga un elemento de la lista (el número &quot;n&quot;) sin borrarlo de la lista, y un &quot;Borrar(n)&quot;, que elimine el n-ésimo elemento. Deberá almacenar &quot;strings&quot;.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una clase &quot;ListaOrdenada&quot; de &quot;strings&quot;, que almacene un único dato (no un par clave-valor como los <code>SortedList</code>). Debe utilizar internamente un array, contener un método &quot;Insertar&quot;, que añadirá un nuevo dato en orden en el array, un &quot;Obtener(n)&quot;, que obtenga un elemento de la lista (el número &quot;n&quot;) sin borrarlo de la lista, y un &quot;Borrar(n)&quot;, que elimine el n-ésimo elemento. Deberá almacenar &quot;strings&quot;.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.9.3)</span>
-        <div class="exercise-body">Crea una pila de <code>double</code>, usando internamente un <code>List&lt;double&gt;</code> en vez de un array.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una pila de <code>double</code>, usando internamente un <code>List&lt;double&gt;</code> en vez de un array.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.9.4)</span>
-        <div class="exercise-body">Crea una cola que almacene un bloque de datos (clase o <code>struct</code>, con los campos que tú elijas) usando un <code>List&lt;T&gt;</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una cola que almacene un bloque de datos (clase o <code>struct</code>, con los campos que tú elijas) usando un <code>List&lt;T&gt;</code>.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(7.9.5)</span>
-        <div class="exercise-body">Crea una lista ordenada de <code>string</code>, similar a la del ejercicio 7.9.2, pero usando internamente un <code>List&lt;string&gt;</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una lista ordenada de <code>string</code>, similar a la del ejercicio 7.9.2, pero usando internamente un <code>List&lt;string&gt;</code>.</div>
       </div>
     </div>
   </section>
 
-  <footer>
+  <footer class="text-center text-body-secondary small mt-5 pt-3 border-top">
     Introducción a la programación con C#, por Nacho Cabanes &middot; Tema 7: Gestión dinámica de memoria
   </footer>
 </div>
@@ -1410,8 +1014,8 @@ El significado de PC es: personal computer</div>
   }
 </script>
 
-
 <!-- site-nav-scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../assets/site-data.js"></script>
 <script src="../assets/nav.js"></script>
 <!-- /site-nav-scripts -->

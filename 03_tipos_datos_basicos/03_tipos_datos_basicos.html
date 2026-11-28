@@ -4,447 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tema 3 — Tipos de datos básicos (C#)</title>
-  <style>
-    :root {
-      --primary: #4f46e5;
-      --primary-dark: #312e81;
-      --primary-light: #eef2ff;
-      --secondary: #0ea5e9;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --code-bg: #0f172a;
-      --code-header: #1e293b;
-      --accent: #f59e0b;
-      --accent-light: #fffbeb;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.7;
-      padding: 2rem 1rem;
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    header.hero {
-      background: linear-gradient(135deg, #312e81, #4f46e5 60%, #0ea5e9);
-      color: #ffffff;
-      padding: 2.75rem 2rem;
-      border-radius: 1rem;
-      box-shadow: 0 12px 24px -6px rgba(49, 46, 129, 0.25);
-      margin-bottom: 2rem;
-      text-align: center;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 0.25rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    header.hero h1 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 0.4rem;
-    }
-
-    header.hero .hero-subtitle {
-      font-size: 1.12rem;
-      font-weight: 500;
-      color: #e0e7ff;
-    }
-
-    nav.toc {
-      background: var(--card-bg);
-      border-radius: 0.75rem;
-      padding: 1.75rem 2rem;
-      margin-bottom: 2rem;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
-
-    nav.toc h2 {
-      font-size: 1.3rem;
-      color: var(--primary-dark);
-      margin-bottom: 1rem;
-      border-bottom: 2px solid var(--primary-light);
-      padding-bottom: 0.5rem;
-    }
-
-    nav.toc ul {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 0.3rem 1.25rem;
-      padding-left: 0;
-      margin: 0;
-    }
-
-    nav.toc li.toc-l2 a {
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    nav.toc li.toc-l3 a {
-      padding-left: 1.25rem;
-      font-size: 0.9rem;
-      color: #475569;
-    }
-
-    nav.toc a {
-      color: var(--text-main);
-      text-decoration: none;
-      padding: 0.25rem 0.5rem;
-      border-radius: 0.35rem;
-      display: block;
-      transition: background-color 0.15s, color 0.15s;
-      font-size: 0.94rem;
-    }
-
-    nav.toc a:hover {
-      background-color: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .sec-num {
-      color: var(--primary);
-      font-weight: 700;
-      margin-right: 0.3rem;
-    }
-
-    section.topic-section {
-      background: var(--card-bg);
-      border-radius: 0.75rem;
-      padding: 2rem 2.25rem;
-      margin-bottom: 1.75rem;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
-
-    h2.section-h2 {
-      font-size: 1.45rem;
-      color: var(--primary-dark);
-      border-bottom: 3px solid var(--primary);
-      padding-bottom: 0.45rem;
-      margin-bottom: 1.25rem;
-    }
-
-    h3.section-h3 {
-      font-size: 1.18rem;
-      color: #1e1b4b;
-      margin-top: 1.75rem;
-      margin-bottom: 0.8rem;
-      padding: 0.38rem 0.78rem;
-      background: var(--primary-light);
-      border-left: 4px solid var(--primary);
-      border-radius: 0 0.4rem 0.4rem 0;
-    }
-
-    p {
-      margin-bottom: 0.9rem;
-      text-align: justify;
-    }
-
-    ul, ol {
-      margin: 0.55rem 0 1rem 1.6rem;
-    }
-
-    li {
-      margin-bottom: 0.45rem;
-    }
-
-    a.ext-link {
-      color: var(--primary);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    a.ext-link:hover {
-      color: var(--primary-dark);
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      background: #f1f5f9;
-      color: #0f172a;
-      padding: 0.12rem 0.4rem;
-      border-radius: 0.3rem;
-      font-size: 0.89em;
-      border: 1px solid #e2e8f0;
-    }
-
-    .code-block {
-      margin: 1rem 0 1.35rem;
-      border-radius: 0.6rem;
-      overflow: hidden;
-      border: 1px solid #334155;
-      box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.15);
-    }
-
-    .code-header {
-      background: var(--code-header);
-      color: #cbd5e1;
-      padding: 0.45rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      border-bottom: 1px solid #334155;
-    }
-
-    .copy-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 0.35rem;
-      padding: 0.2rem 0.65rem;
-      font-size: 0.78rem;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .copy-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    pre {
-      background: var(--code-bg);
-      color: #e2e8f0;
-      padding: 1.1rem 1.25rem;
-      overflow-x: auto;
-      font-size: 0.85rem;
-      line-height: 1.55;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Cascadia Mono", monospace;
-      margin: 0;
-    }
-
-    pre code {
-      background: transparent;
-      color: inherit;
-      padding: 0;
-      border: none;
-      font-size: inherit;
-    }
-
-    .kw { color: #60a5fa; font-weight: 500; }
-    .cf { color: #c084fc; }
-    .ty { color: #2dd4bf; }
-    .st { color: #fca5a5; }
-    .cm { color: #86efac; font-style: italic; }
-    .nu { color: #f9a8d4; }
-
-    .sample-output {
-      background: #1e293b;
-      color: #f1f5f9;
-      padding: 0.85rem 1.1rem;
-      border-radius: 0.5rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.86rem;
-      margin: 0.75rem 0 1.2rem;
-      overflow-x: auto;
-      white-space: pre;
-      line-height: 1.55;
-    }
-
-    .formula-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 0.45rem;
-      padding: 0.7rem 1.1rem;
-      margin: 0.75rem 0 1rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.92rem;
-      color: var(--primary-dark);
-      overflow-x: auto;
-      white-space: pre;
-      line-height: 1.6;
-    }
-
-    .callout-important {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-left: 4px solid var(--secondary);
-      border-radius: 0.5rem;
-      padding: 0.95rem 1.25rem;
-      margin: 1rem 0 1.25rem;
-    }
-
-    .callout-important p:last-child,
-    .callout-important ul:last-child {
-      margin-bottom: 0;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      margin: 1rem 0 1.4rem;
-    }
-
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      font-size: 0.93rem;
-    }
-
-    table.data-table th,
-    table.data-table td {
-      border: 1px solid var(--border);
-      padding: 0.6rem 0.9rem;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    table.data-table th {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-size: 0.92rem;
-    }
-
-    table.data-table tbody tr:nth-child(even) {
-      background: #f8fafc;
-    }
-
-    .exercise-box {
-      background: var(--accent-light);
-      border: 1px solid #fde68a;
-      border-left: 5px solid var(--accent);
-      border-radius: 0.65rem;
-      padding: 1.2rem 1.4rem;
-      margin: 1.4rem 0 0.6rem;
-    }
-
-    .exercise-box-title {
-      font-weight: 800;
-      color: #92400e;
-      font-size: 1.05rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .exercise-item {
-      display: flex;
-      gap: 0.65rem;
-      align-items: baseline;
-      padding: 0.65rem 0.85rem;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid #fde68a;
-      border-radius: 0.45rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .exercise-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .exercise-id {
-      font-weight: 700;
-      color: #b45309;
-      background: #fef3c7;
-      padding: 0.1rem 0.45rem;
-      border-radius: 0.25rem;
-      font-size: 0.86rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .exercise-body {
-      flex: 1;
-      text-align: justify;
-    }
-
-    .exercise-body ul {
-      margin-top: 0.4rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .exercise-body pre.sample-output {
-      margin-top: 0.55rem;
-      margin-bottom: 0.2rem;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.875rem;
-      margin-top: 2.5rem;
-      padding-bottom: 1rem;
-    }
-
-    @media (max-width: 760px) {
-      section.topic-section {
-        padding: 1.35rem 1.1rem;
-      }
-      header.hero h1 {
-        font-size: 1.75rem;
-      }
-      .exercise-item {
-        flex-direction: column;
-        gap: 0.35rem;
-      }
-    }
-
-    @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
-      }
-      section.topic-section, nav.toc {
-        box-shadow: none;
-        border: 1px solid #cbd5e1;
-      }
-      .copy-btn {
-        display: none;
-      }
-    }
-  </style>
-
   <!-- site-nav-assets -->
-  <link rel="stylesheet" href="../assets/nav.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
   <!-- /site-nav-assets -->
 </head>
 <body data-page-id="tema-03" data-site-root="..">
 
 <div class="container">
-  <header class="hero">
-    <div class="hero-badge">Introducción a la programación con C# &middot; Nacho Cabanes</div>
+  <header class="hero text-white text-center p-4 p-md-5 rounded-4 shadow mb-4">
+    <div class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2 mb-3">Introducción a la programación con C# &middot; Nacho Cabanes</div>
     <h1>Tema 3: Tipos de datos básicos</h1>
-    <div class="hero-subtitle">Enteros, operaciones con bits, reales, formato, cambios de base, Math, caracteres, secuencias de escape, cadenas, booleanos, constantes, enumeraciones y tipo implícito (var)</div>
+    <div class="hero-subtitle fs-5 fw-medium mb-2">Enteros, reales, formato, cambios de base, Math, caracteres, secuencias de escape, cadenas, booleanos, constantes, enumeraciones y tipo implícito (var)</div>
+    <div class="d-flex justify-content-center gap-2 flex-wrap mt-3">
+      <a href="./03_tipos_datos_basicos_presentacion.html" class="btn btn-light btn-sm fw-semibold rounded-pill px-3 shadow-sm">
+        <i class="bi bi-easel2-fill me-1 text-primary" aria-hidden="true"></i>Ver diapositivas del tema
+      </a>
+    </div>
   </header>
 
-  <nav class="toc" aria-label="Índice de contenidos">
+  <nav class="toc card shadow-sm border rounded-3 p-3 p-md-4 mb-4" aria-label="Índice de contenidos">
     <h2>Índice de apartados</h2>
     <ul>
       <li class="toc-l2"><a href="#sec-3-1"><span class="sec-num">3.1.</span> Tipo de datos entero</a></li>
       <li class="toc-l3"><a href="#sec-3-1-3"><span class="sec-num">3.1.3.</span> Incremento, decremento y abreviadas</a></li>
-      <li class="toc-l3"><a href="#sec-3-1-6"><span class="sec-num">3.1.6.</span> Operaciones con bits</a></li>
       <li class="toc-l2"><a href="#sec-3-2"><span class="sec-num">3.2.</span> Tipo de datos real</a></li>
       <li class="toc-l3"><a href="#sec-3-2-2"><span class="sec-num">3.2.2.</span> Simple, doble precisión y decimal</a></li>
       <li class="toc-l3"><a href="#sec-3-2-4"><span class="sec-num">3.2.4.</span> Conversión de tipos (typecast)</a></li>
@@ -461,15 +45,15 @@
   </nav>
 
   <!-- ==================== 3.1 ==================== -->
-  <section class="topic-section" id="sec-3-1">
-    <h2 class="section-h2"><span class="sec-num">3.1.</span> Tipo de datos entero</h2>
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-3-1">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">3.1.</span> Tipo de datos entero</h2>
     <p>Hasta ahora hemos trabajado con números enteros usando siempre el tipo <code>int</code>. Sin embargo, en los lenguajes derivados de C (como C#, C++ y Java) es importante conocer el <strong>tamaño</strong> en memoria y el <strong>signo</strong> (positivo o negativo) de los números que almacenamos.</p>
     <p>Un dato de tipo <code>int</code> ocupa <strong>4 bytes</strong> y puede almacenar números de hasta unas nueve cifras, tanto positivos como negativos. Por ello, no siempre es la opción óptima: si guardamos la edad de una persona (siempre positiva y de como mucho 3 cifras), podemos usar un tipo que consuma menos memoria; y, en el caso contrario, si un banco necesita manejar cifras mayores de 9 dígitos, un <code>int</code> se queda corto (además de necesitar decimales para valores monetarios, como veremos en el apartado 3.2).</p>
 
-    <h3 class="section-h3" id="sec-3-1-1">3.1.1. Tipos de datos para números enteros</h3>
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-1-1">3.1.1. Tipos de datos para números enteros</h3>
     <p>Los tipos de datos enteros disponibles en C#, junto con el espacio que ocupan en memoria y el rango de valores que admiten, son:</p>
-    <div class="table-wrap">
-      <table class="data-table">
+    <div class="table-wrap table-responsive my-3">
+      <table class="data-table table table-bordered table-hover align-middle mb-0">
         <thead>
           <tr>
             <th>Nombre</th>
@@ -521,16 +105,16 @@
         </tbody>
       </table>
     </div>
-    <div class="callout-important">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
       <p><strong>Detalle sobre signo y prefijos:</strong> la <code>u</code> que precede a algunos tipos indica <em>unsigned</em> (entero sin signo, solo valores positivos o cero, como <code>uint</code>); por el contrario, la <code>s</code> de <code>sbyte</code> indica <em>signed byte</em> (byte con signo). En los tipos con signo, el primer bit se reserva para el signo, por lo que el valor máximo positivo es la mitad que en su equivalente sin signo.</p>
     </div>
     <p>Según la tabla anterior, el tipo más razonable para guardar edades sería <code>byte</code> (valores entre 0 y 255, ocupando la cuarta parte que un <code>int</code>):</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_01_01a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_01_01a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_01_01a.cs</span>
 <span class="cm">// Tipos de números enteros</span>
 
 <span class="kw">using</span> System;
@@ -548,18 +132,18 @@
 }</code></pre>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicio propuesto</div>
-      <div class="exercise-item">
+    <div id="ej-3-1-1-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicio propuesto</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.1.1.1)</span>
-        <div class="exercise-body">Calcula el producto de 1.000.000 por 1.000.000 usando una variable llamada <code>producto</code> de tipo <code>long</code>. Prueba también a calcularlo usando una variable de tipo <code>int</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Calcula el producto de 1.000.000 por 1.000.000 usando una variable llamada <code>producto</code> de tipo <code>long</code>. Prueba también a calcularlo usando una variable de tipo <code>int</code>.</div>
       </div>
     </div>
 
-    <h3 class="section-h3" id="sec-3-1-2">3.1.2. Conversiones de cadena a entero</h3>
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-1-2">3.1.2. Conversiones de cadena a entero</h3>
     <p>Si queremos leer del usuario datos de estos otros tipos enteros, ya no nos servirá siempre <code>Convert.ToInt32</code> (entero con signo de 32 bits / 4 bytes). Cada tipo dispone de su propio método de conversión:</p>
-    <div class="table-wrap">
-      <table class="data-table">
+    <div class="table-wrap table-responsive my-3">
+      <table class="data-table table table-bordered table-hover align-middle mb-0">
         <thead>
           <tr>
             <th>Tamaño</th>
@@ -591,12 +175,12 @@
         </tbody>
       </table>
     </div>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_01_02a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_01_02a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_01_02a.cs</span>
 <span class="cm">// Conversiones para otros tipos de números enteros</span>
 
 <span class="kw">using</span> System;
@@ -618,32 +202,32 @@
 }</code></pre>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-3-1-2-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.1.2.1)</span>
-        <div class="exercise-body">Pregunta al usuario su edad, que se guardará en un <code>byte</code>. A continuación, le deberás decir que no aparenta tantos años (por ejemplo, <code>"No aparentas 20 años"</code>).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Pregunta al usuario su edad, que se guardará en un <code>byte</code>. A continuación, le deberás decir que no aparenta tantos años (por ejemplo, <code>"No aparentas 20 años"</code>).</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.1.2.2)</span>
-        <div class="exercise-body">Pide al usuario dos números de dos cifras (<code>byte</code>), calcula su multiplicación, que se deberá guardar en un <code>int</code>, y muestra el resultado en pantalla.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Pide al usuario dos números de dos cifras (<code>byte</code>), calcula su multiplicación, que se deberá guardar en un <code>int</code>, y muestra el resultado en pantalla.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.1.2.3)</span>
-        <div class="exercise-body">Pide al usuario dos números enteros largos (<code>long</code>) y muestra su suma, su resta y su producto.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Pide al usuario dos números enteros largos (<code>long</code>) y muestra su suma, su resta y su producto.</div>
       </div>
     </div>
 
-    <h3 class="section-h3" id="sec-3-1-3">3.1.3. Incremento y decremento</h3>
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-1-3">3.1.3. Incremento y decremento</h3>
     <p>Una operación muy frecuente (especialmente en bucles) es incrementar o decrementar una variable en una unidad (<code>a = a + 1;</code>). En C# y demás lenguajes derivados de C existe una notación más compacta:</p>
-    <div class="formula-box">a++;   es lo mismo que   a = a + 1;
+    <div class="formula-box bg-body-tertiary border-start border-4 border-primary rounded-3 p-3 my-3">a++;   es lo mismo que   a = a + 1;
 a--;   es lo mismo que   a = a - 1;</div>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_01_03a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_01_03a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_01_03a.cs</span>
 <span class="cm">// Incremento y decremento</span>
 
 <span class="kw">using</span> System;
@@ -669,12 +253,12 @@ a--;   es lo mismo que   a = a - 1;</div>
       <li><strong>Preincremento (<code>b = ++a;</code>):</strong> primero incrementa <code>a</code> y luego asigna ese nuevo valor a <code>b</code>. Si <code>a</code> valía 2, acabamos con <code>a = 3</code> y <code>b = 3</code>.</li>
     </ul>
     <p>De forma análoga distinguimos <strong>postdecremento</strong> (<code>a--</code>) y <strong>predecremento</strong> (<code>--a</code>):</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_01_03b.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_01_03b.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_01_03b.cs</span>
 <span class="cm">// Preincremento y postincremento</span>
 
 <span class="kw">using</span> System;
@@ -697,31 +281,31 @@ a--;   es lo mismo que   a = a - 1;</div>
 }</code></pre>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-3-1-3-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.1.3.1)</span>
-        <div class="exercise-body">Crea un programa que use tres variables enteras <code>x</code>, <code>y</code>, <code>z</code>. Sus valores iniciales serán <code>15</code>, <code>-10</code>, <code>2147483647</code>. Se deberá incrementar el valor de estas variables. ¿Qué valores esperas que se obtengan? Contrástalo con el resultado obtenido por el programa.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que use tres variables enteras <code>x</code>, <code>y</code>, <code>z</code>. Sus valores iniciales serán <code>15</code>, <code>-10</code>, <code>2147483647</code>. Se deberá incrementar el valor de estas variables. ¿Qué valores esperas que se obtengan? Contrástalo con el resultado obtenido por el programa.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.1.3.2)</span>
-        <div class="exercise-body">¿Cuál sería el resultado de las siguientes operaciones? <code>a=5; b=++a; c=a++; b=b*5; a=a*2;</code> Calcúlalo a mano y luego crea un programa que lo resuelva para comprobar si habías hallado la solución correcta.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">¿Cuál sería el resultado de las siguientes operaciones? <code>a=5; b=++a; c=a++; b=b*5; a=a*2;</code> Calcúlalo a mano y luego crea un programa que lo resuelva para comprobar si habías hallado la solución correcta.</div>
       </div>
     </div>
 
-    <h3 class="section-h3" id="sec-3-1-4">3.1.4. Operaciones abreviadas: <code>+=</code></h3>
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-1-4">3.1.4. Operaciones abreviadas: <code>+=</code></h3>
     <p>También disponemos de formas abreviadas para modificar una variable aplicando una operación aritmética sobre su propio valor:</p>
-    <div class="formula-box">a += b;   es lo mismo que   a = a + b;
+    <div class="formula-box bg-body-tertiary border-start border-4 border-primary rounded-3 p-3 my-3">a += b;   es lo mismo que   a = a + b;
 a -= b;   es lo mismo que   a = a - b;
 a *= b;   es lo mismo que   a = a * b;
 a /= b;   es lo mismo que   a = a / b;
 a %= b;   es lo mismo que   a = a % b;</div>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_01_04a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_01_04a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_01_04a.cs</span>
 <span class="cm">// Operaciones abreviadas</span>
 
 <span class="kw">using</span> System;
@@ -741,26 +325,26 @@ a %= b;   es lo mismo que   a = a % b;</div>
     </div>
     <p>Al igual que con <code>++</code> y <code>--</code>, estas operaciones abreviadas permiten al compilador generar código máquina más eficiente.</p>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-3-1-4-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.1.4.1)</span>
-        <div class="exercise-body">Crea un programa que use tres variables <code>x</code>, <code>y</code>, <code>z</code> con valores iniciales <code>15</code>, <code>-10</code>, <code>214</code>. Deberás incrementar el valor de estas variables en 12 usando el formato abreviado. ¿Qué valores esperas que se obtengan? Contrástalo con el resultado obtenido por el programa.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que use tres variables <code>x</code>, <code>y</code>, <code>z</code> con valores iniciales <code>15</code>, <code>-10</code>, <code>214</code>. Deberás incrementar el valor de estas variables en 12 usando el formato abreviado. ¿Qué valores esperas que se obtengan? Contrástalo con el resultado obtenido por el programa.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.1.4.2)</span>
-        <div class="exercise-body">¿Cuál sería el resultado de las siguientes operaciones? <code>a=5; b=a+2; b-=3; c=-3; c*=2; ++c; a*=b;</code> Crea un programa que te lo muestre.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">¿Cuál sería el resultado de las siguientes operaciones? <code>a=5; b=a+2; b-=3; c=-3; c*=2; ++c; a*=b;</code> Crea un programa que te lo muestre.</div>
       </div>
     </div>
 
-    <h3 class="section-h3" id="sec-3-1-5">3.1.5. Asignaciones múltiples</h3>
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-1-5">3.1.5. Asignaciones múltiples</h3>
     <p>En C# es posible encadenar varias asignaciones en una misma sentencia para dar un mismo valor a varias variables a la vez: <code>a = b = c = 1;</code></p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_01_05a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_01_05a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_01_05a.cs</span>
 <span class="cm">// Asignaciones múltiples</span>
 
 <span class="kw">using</span> System;
@@ -778,135 +362,26 @@ a %= b;   es lo mismo que   a = a % b;</div>
     }
 }</code></pre>
     </div>
-
-    <h3 class="section-h3" id="sec-3-1-6">3.1.6. Operaciones con bits</h3>
-    <p>C# permite realizar operaciones directamente sobre los bits de uno o dos números enteros (AND, OR, XOR, complemento y desplazamientos):</p>
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Operación</th>
-            <th>Resultado</th>
-            <th>En C#</th>
-            <th>Ejemplo (en binario)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Complemento (NOT)</td>
-            <td>Cambia 0 por 1 y viceversa</td>
-            <td><code>~</code></td>
-            <td><code>~1100 = 0011</code></td>
-          </tr>
-          <tr>
-            <td>Producto lógico (AND)</td>
-            <td>1 solo si los 2 bits son 1</td>
-            <td><code>&amp;</code></td>
-            <td><code>1101 &amp; 1011 = 1001</code></td>
-          </tr>
-          <tr>
-            <td>Suma lógica (OR)</td>
-            <td>1 si al menos uno de los bits es 1</td>
-            <td><code>|</code></td>
-            <td><code>1101 | 1011 = 1111</code></td>
-          </tr>
-          <tr>
-            <td>Suma exclusiva (XOR)</td>
-            <td>1 solo si los 2 bits son distintos</td>
-            <td><code>^</code></td>
-            <td><code>1101 ^ 1011 = 0110</code></td>
-          </tr>
-          <tr>
-            <td>Desplazamiento a la izquierda</td>
-            <td>Desplaza bits y rellena con ceros</td>
-            <td><code>&lt;&lt;</code></td>
-            <td><code>1101 &lt;&lt; 2 = 110100</code></td>
-          </tr>
-          <tr>
-            <td>Desplazamiento a la derecha</td>
-            <td>Desplaza bits y rellena con ceros</td>
-            <td><code>&gt;&gt;</code></td>
-            <td><code>1101 &gt;&gt; 2 = 0011</code></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="code-block">
-      <div class="code-header">
-        <span>Ejemplo_03_01_06a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
-      </div>
-      <pre><code><span class="cm">// Ejemplo_03_01_06a.cs</span>
-<span class="cm">// Operaciones a nivel de bits</span>
-
-<span class="kw">using</span> System;
-
-<span class="kw">class</span> <span class="ty">Bits</span>
-{
-    <span class="kw">static</span> <span class="kw">void</span> Main()
-    {
-        <span class="kw">int</span> a = <span class="nu">67</span>;
-        <span class="kw">int</span> b = <span class="nu">33</span>;
-
-        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;La variable a vale {0}&quot;</span>, a);
-        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;y b vale {0}&quot;</span>, b);
-        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;  El complemento de a es: {0}&quot;</span>, ~a);
-        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;  El producto lógico de a y b es: {0}&quot;</span>, a &amp; b);
-        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;  Su suma lógica es: {0}&quot;</span>, a | b);
-        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;  Su suma lógica exclusiva es: {0}&quot;</span>, a ^ b);
-        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;  Desplacemos a a la izquierda: {0}&quot;</span>, a &lt;&lt; <span class="nu">1</span>);
-        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;  Desplacemos a a la derecha: {0}&quot;</span>, a &gt;&gt; <span class="nu">1</span>);
-    }
-}</code></pre>
-    </div>
-    <div class="sample-output">La variable a vale 67
-y b vale 33
-  El complemento de a es: -68
-  El producto lógico de a y b es: 1
-  Su suma lógica es: 99
-  Su suma lógica exclusiva es: 98
-  Desplacemos a a la izquierda: 134
-  Desplacemos a a la derecha: 33</div>
-    <p>Si convertimos ambos números a binario podemos seguir cada resultado paso a paso:</p>
-    <div class="formula-box">67 = 0100 0011
-33 = 0010 0001
-
-~a     (complemento: cambiar 0 por 1 y viceversa): 1011 1100 = -68
-a &amp; b  (producto lógico: 1*1=1, 1*0=0, 0*0=0):     0000 0001 = 1
-a | b  (suma lógica: 1+1=1, 1+0=1, 0+0=0):         0110 0011 = 99
-a ^ b  (XOR: 1^1=0, 1^0=1, 0^0=0):                 0110 0010 = 98
-a &lt;&lt; 1 (desplazar 1 a la izquierda = × 2):         1000 0110 = 134
-a &gt;&gt; 1 (desplazar 1 a la derecha   = ÷ 2):         0010 0001 = 33</div>
-    <p>Estas operaciones tienen numerosas aplicaciones prácticas: desplazar a la izquierda multiplica rápidamente por potencias de dos; desplazar a la derecha divide por potencias de dos; el <strong>XOR</strong> permite un cifrado sencillo y reversible; el <strong>AND</strong> sirve para forzar bits a 0 (como al comprobar máscaras de red); y el <strong>OR</strong> permite forzar determinados bits a 1.</p>
-    <p>Al igual que en las operaciones aritméticas, existen formas abreviadas a nivel de bits: <code>x &lt;&lt;= 2;</code>, <code>x &amp;= 2;</code>, <code>x |= 2;</code>, <code>x ^= 2;</code>, etc.</p>
-
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicio propuesto</div>
-      <div class="exercise-item">
-        <span class="exercise-id">(3.1.6.1)</span>
-        <div class="exercise-body">Crea un programa que pida un número del 0 al 255 y muestre el resultado de hacer un XOR con un cierto dato prefijado (también en ese rango). Comprueba que la operación es reversible (por ejemplo, <code>131 ^ 5 = 134</code>, y <code>134 ^ 5 = 131</code>).</div>
-      </div>
-    </div>
   </section>
 
   <!-- ==================== 3.2 ==================== -->
-  <section class="topic-section" id="sec-3-2">
-    <h2 class="section-h2"><span class="sec-num">3.2.</span> Tipo de datos real</h2>
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-3-2">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">3.2.</span> Tipo de datos real</h2>
     <p>Cuando necesitamos almacenar números con cifras decimales no nos sirve <code>int</code>; debemos utilizar tipos de datos preparados para números <strong>reales</strong>. Al igual que ocurre con los enteros, C# ofrece varios tipos según la precisión que necesitemos.</p>
 
-    <h3 class="section-h3" id="sec-3-2-1">3.2.1. Coma fija y coma flotante</h3>
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-2-1">3.2.1. Coma fija y coma flotante</h3>
     <p>Existen dos formas habituales de representar números reales en un sistema informático:</p>
     <ul>
       <li><strong>Coma fija:</strong> tanto el número máximo de cifras enteras como el de cifras decimales están fijados de antemano. Por ejemplo, con 3 cifras enteras y 4 decimales, <code>3,75</code> se guardaría como <code>003,7500</code> y <code>970,4361</code> cabría sin problemas, pero <code>5,678642</code> se truncaría a <code>5,6786</code> y <code>1020</code> no podría representarse. Apenas se emplea en sistemas modernos.</li>
       <li><strong>Coma flotante:</strong> el número de cifras enteras y decimales es variable; lo que está acotado es la cantidad de <strong>cifras significativas</strong>. Por ejemplo, con 5 cifras significativas se pueden almacenar <code>13405000000</code> o <code>0,0000007349</code>, pero <code>12,0000034</code> se redondearía a un valor cercano.</li>
     </ul>
     <p>En C#, los números en coma flotante básicos corresponden al tipo <code>float</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_02_01a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_02_01a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_02_01a.cs</span>
 <span class="cm">// Números reales (1: float)</span>
 
 <span class="kw">using</span> System;
@@ -931,19 +406,19 @@ a &gt;&gt; 1 (desplazar 1 a la derecha   = ÷ 2):         0010 0001 = 33</div>
     }
 }</code></pre>
     </div>
-    <div class="sample-output">Vamos a dividir 2 entre 3 usando enteros
+    <div class="sample-output rounded-3 p-3 my-3">Vamos a dividir 2 entre 3 usando enteros
 El resultado es 0
 Vamos a dividir 2 entre 3 usando reales
 El resultado es 0,6666667</div>
     <p>Si un literal real contiene decimales y queremos almacenarlo en una variable <code>float</code>, debemos añadirle el sufijo <code>f</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Sufijo f en literales float</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="kw">float</span> f1 = <span class="nu">2.5f</span>, f2 = <span class="nu">3.06f</span>;</code></pre>
+      <pre class="mb-0 p-3"><code><span class="kw">float</span> f1 = <span class="nu">2.5f</span>, f2 = <span class="nu">3.06f</span>;</code></pre>
     </div>
-    <div class="callout-important">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
       <p><strong>Dos detalles muy importantes con números reales:</strong></p>
       <ul>
         <li><strong>División entre enteros asignada a un <code>float</code>:</strong> en <code>divisionI = i1 / i2;</code>, aunque <code>divisionI</code> sea <code>float</code>, la división se efectúa entre dos <code>int</code> y produce el entero <code>0</code> antes de guardarse. Para obtener decimales, al menos uno de los operandos debe ser real.</li>
@@ -951,22 +426,22 @@ El resultado es 0,6666667</div>
       </ul>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-3-2-1-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.1.1)</span>
-        <div class="exercise-body">Crea un programa que muestre el resultado de dividir 3 entre 4, primero usando números enteros y luego usando números de coma flotante.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que muestre el resultado de dividir 3 entre 4, primero usando números enteros y luego usando números de coma flotante.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.1.2)</span>
-        <div class="exercise-body">¿Cuál sería el resultado de las siguientes operaciones usando números reales? <code>a=5; a/=2; a+=1; a*=3; --a;</code></div>
+        <div class="exercise-body flex-grow-1 min-w-0">¿Cuál sería el resultado de las siguientes operaciones usando números reales? <code>a=5; a/=2; a+=1; a*=3; --a;</code></div>
       </div>
     </div>
 
-    <h3 class="section-h3" id="sec-3-2-2">3.2.2. Simple y doble precisión</h3>
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-2-2">3.2.2. Simple y doble precisión</h3>
     <p>Según las cifras significativas que necesitemos, C# ofrece <code>float</code> (<strong>simple precisión</strong>, hasta 7 cifras), <code>double</code> (<strong>doble precisión</strong>, 15-16 cifras) y <code>decimal</code> (alta precisión, 28-29 cifras, muy útil en cálculos financieros aunque menos común en otros lenguajes):</p>
-    <div class="table-wrap">
-      <table class="data-table">
+    <div class="table-wrap table-responsive my-3">
+      <table class="data-table table table-bordered table-hover align-middle mb-0">
         <thead>
           <tr>
             <th>Propiedad</th>
@@ -1003,13 +478,13 @@ El resultado es 0,6666667</div>
         </tbody>
       </table>
     </div>
-    <p>Repitiendo la división con <code>double</code> obtenemos el doble de precisión, y además los literales decimales son <code>double</code> por defecto (no requieren el sufijo <code>f</code>):</p>
-    <div class="code-block">
-      <div class="code-header">
+    <p>Repitiendo la división con <code>double</code> obtenemos el doble de precisión, y además los literales decimales son <code>double</code> por defecto (no requieren sufijo). En cambio, para literales de tipo <code>float</code> se añade el sufijo <code>f</code> (<code>2.5f</code>) y para literales de tipo <code>decimal</code> el sufijo <code>m</code> (por ejemplo, <code>decimal precio = 19.99m;</code>):</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_02_02a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_02_02a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_02_02a.cs</span>
 <span class="cm">// Números reales (2: double)</span>
 
 <span class="kw">using</span> System;
@@ -1027,15 +502,15 @@ El resultado es 0,6666667</div>
     }
 }</code></pre>
     </div>
-    <div class="sample-output">Vamos a dividir 2 entre 3
+    <div class="sample-output rounded-3 p-3 my-3">Vamos a dividir 2 entre 3
 El resultado es 0,666666666666667</div>
     <p>En el siguiente ejemplo comparamos la precisión de <code>float</code> y <code>double</code> al calcular la longitud de una circunferencia (<code>2 * PI * radio</code>):</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_02_02b.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_02_02b.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_02_02b.cs</span>
 <span class="cm">// Números reales: valor inicial de un float y de un double</span>
 
 <span class="kw">using</span> System;
@@ -1057,33 +532,33 @@ El resultado es 0,666666666666667</div>
     }
 }</code></pre>
     </div>
-    <div class="sample-output">Introduce el radio
+    <div class="sample-output rounded-3 p-3 my-3">Introduce el radio
 5
 La longitud de la circunferencia (float) es
 31,41593
 La longitud de la circunferencia (double) es
 31,4159265358979</div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-3-2-2-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.2.1)</span>
-        <div class="exercise-body">Crea un programa que muestre el resultado de dividir 13 entre 6 usando números enteros, luego usando números de coma flotante de simple precisión y luego con números de doble precisión.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que muestre el resultado de dividir 13 entre 6 usando números enteros, luego usando números de coma flotante de simple precisión y luego con números de doble precisión.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.2.2)</span>
-        <div class="exercise-body">Calcula el área de un círculo dado su radio, que será un número entero (<code>área = pi * radio al cuadrado</code>). Usa datos de doble precisión.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Calcula el área de un círculo dado su radio, que será un número entero (<code>área = pi * radio al cuadrado</code>). Usa datos de doble precisión.</div>
       </div>
     </div>
 
-    <h3 class="section-h3" id="sec-3-2-3">3.2.3. Pedir números reales al usuario</h3>
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-2-3">3.2.3. Pedir números reales al usuario</h3>
     <p>Para convertir el texto leído con <code>Console.ReadLine()</code> a un tipo real utilizamos <code>Convert.ToSingle</code> (para <code>float</code>), <code>Convert.ToDouble</code> (para <code>double</code>) o <code>Convert.ToDecimal</code> (para <code>decimal</code>):</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_02_03a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_02_03a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_02_03a.cs</span>
 <span class="cm">// Números reales: pedir al usuario</span>
 
 <span class="kw">using</span> System;
@@ -1107,42 +582,42 @@ La longitud de la circunferencia (double) es
     }
 }</code></pre>
     </div>
-    <div class="callout-important">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
       <p><strong>Cuidado con el separador decimal:</strong> en el código fuente C# los decimales se escriben siempre con <strong>punto</strong> (<code>123.456</code>). Sin embargo, al ejecutar el programa y pedir datos al usuario, <code>Convert</code> usa la configuración regional del sistema operativo: en un sistema en español, el separador decimal es la <strong>coma</strong> y el punto se interpreta como separador de millares (o se ignora):</p>
     </div>
-    <div class="sample-output">Introduce el primer número
+    <div class="sample-output rounded-3 p-3 my-3">Introduce el primer número
 23,6
 Introduce el segundo número
 34.2
 La suma de 23,6 y 342 es 365,6</div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-3-2-3-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.3.1)</span>
-        <div class="exercise-body">Calcula el volumen de una esfera dado su radio, que será un número de doble precisión (<code>volumen = pi * radio al cubo * 4/3</code>).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Calcula el volumen de una esfera dado su radio, que será un número de doble precisión (<code>volumen = pi * radio al cubo * 4/3</code>).</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.3.2)</span>
-        <div class="exercise-body">Crea un programa que pida al usuario una distancia (en metros) y el tiempo necesario para recorrerla (como tres números: horas, minutos, segundos), y muestre la velocidad en metros por segundo, en kilómetros por hora y en millas por hora (pista: 1 milla = 1.609 metros).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida al usuario una distancia (en metros) y el tiempo necesario para recorrerla (como tres números: horas, minutos, segundos), y muestre la velocidad en metros por segundo, en kilómetros por hora y en millas por hora (pista: 1 milla = 1.609 metros).</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.3.3)</span>
-        <div class="exercise-body">Halla las soluciones de una ecuación de segundo grado del tipo <code>y = Ax&sup2; + Bx + C</code>. <em>(Pista: la raíz cuadrada de un número <code>x</code> se calcula con <code>Math.Sqrt(x)</code>.)</em></div>
+        <div class="exercise-body flex-grow-1 min-w-0">Halla las soluciones de una ecuación de segundo grado del tipo <code>y = Ax&sup2; + Bx + C</code>. <em>(Pista: la raíz cuadrada de un número <code>x</code> se calcula con <code>Math.Sqrt(x)</code>.)</em></div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.3.4)</span>
-        <div class="exercise-body">Si se ingresan <code>E</code> euros en el banco a un cierto interés <code>I</code> durante <code>N</code> años, el dinero obtenido viene dado por la fórmula del interés compuesto: <code>Resultado = e &middot; (1 + i)<sup>n</sup></code>. Aplícalo para calcular en cuánto se convierten 1.000 euros al cabo de 10 años al 3% de interés anual.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Si se ingresan <code>E</code> euros en el banco a un cierto interés <code>I</code> durante <code>N</code> años, el dinero obtenido viene dado por la fórmula del interés compuesto: <code>Resultado = e &middot; (1 + i)<sup>n</sup></code>. Aplícalo para calcular en cuánto se convierten 1.000 euros al cabo de 10 años al 3% de interés anual.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.3.5)</span>
-        <div class="exercise-body">Crea un programa que muestre los primeros 20 valores de la función <code>y = x&sup2; &minus; 1</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que muestre los primeros 20 valores de la función <code>y = x&sup2; &minus; 1</code>.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.3.6)</span>
-        <div class="exercise-body">
+        <div class="exercise-body flex-grow-1 min-w-0">
           Crea un programa que «dibuje» la gráfica de <code>y = (x &minus; 5)&sup2;</code> para valores de <code>x</code> entre 1 y 10. Deberá hacerlo dibujando varios espacios en pantalla y luego un asterisco, dependiendo la cantidad de espacios del valor obtenido para <code>y</code> (gráfica «girada» con <code>y</code> creciendo hacia la derecha):
-          <pre class="sample-output">                *
+          <pre class="sample-output rounded-3 p-3 my-3">                *
          *
     *
  *
@@ -1154,24 +629,24 @@ La suma de 23,6 y 342 es 365,6</div>
                          *</pre>
         </div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.3.7)</span>
-        <div class="exercise-body">Escribe un programa que calcule una aproximación de PI mediante la expresión: <code>pi/4 = 1/1 &minus; 1/3 + 1/5 &minus; 1/7 + 1/9 &minus; 1/11 + 1/13 ...</code> El usuario deberá indicar la cantidad de términos a utilizar y el programa mostrará todos los resultados hasta esa cantidad de términos. Haz todas las operaciones con <code>double</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Escribe un programa que calcule una aproximación de PI mediante la expresión: <code>pi/4 = 1/1 &minus; 1/3 + 1/5 &minus; 1/7 + 1/9 &minus; 1/11 + 1/13 ...</code> El usuario deberá indicar la cantidad de términos a utilizar y el programa mostrará todos los resultados hasta esa cantidad de términos. Haz todas las operaciones con <code>double</code>.</div>
       </div>
     </div>
 
-    <h3 class="section-h3" id="sec-3-2-4">3.2.4. Conversión de tipos (typecast)</h3>
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-2-4">3.2.4. Conversión de tipos (typecast)</h3>
     <p>Cuando queremos convertir un valor numérico de un tipo a otro (por ejemplo, quedarnos con la parte entera de un número real), tenemos dos alternativas:</p>
     <ul>
-      <li>Usar <code>Convert</code>, como en <code>x = Convert.ToInt32(y);</code></li>
-      <li>Hacer un <strong>forzado de tipos (typecast)</strong>, más rápido pero válido únicamente entre tipos compatibles (por ejemplo, entre distintos tipos numéricos). Se indica anteponiendo entre paréntesis el tipo destino: <code>x = (int) y;</code> (al convertir de real a entero trunca la parte decimal).</li>
+      <li>Usar <code>Convert</code>, como en <code>x = Convert.ToInt32(y);</code> — <strong>redondea</strong> al entero más próximo (por ejemplo, <code>Convert.ToInt32(3.9)</code> devuelve <code>4</code>).</li>
+      <li>Hacer un <strong>forzado de tipos (typecast)</strong>, más rápido pero válido únicamente entre tipos compatibles (por ejemplo, entre distintos tipos numéricos). Se indica anteponiendo entre paréntesis el tipo destino: <code>x = (int) y;</code> — al convertir de real a entero <strong>trunca</strong> la parte decimal sin redondear (<code>(int) 3.9</code> devuelve <code>3</code>).</li>
     </ul>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_02_04a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_02_04a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_02_04a.cs</span>
 <span class="cm">// Números reales: typecast</span>
 
 <span class="kw">using</span> System;
@@ -1203,7 +678,7 @@ La suma de 23,6 y 342 es 365,6</div>
     }
 }</code></pre>
     </div>
-    <div class="sample-output">Introduce el radio
+    <div class="sample-output rounded-3 p-3 my-3">Introduce el radio
 2,3456789
 La longitud de la circunferencia es
 14,7383356099727
@@ -1212,32 +687,33 @@ Y con simple precisión
 Y como número entero
 14</div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-3-2-4-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.4.1)</span>
-        <div class="exercise-body">Crea un programa que calcule la raíz cuadrada del número que introduzca el usuario. La raíz se deberá calcular como <code>double</code>, pero el resultado se mostrará como <code>float</code>. <em>(Recuerda: <code>Math.Sqrt(x)</code>.)</em></div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que calcule la raíz cuadrada del número que introduzca el usuario. La raíz se deberá calcular como <code>double</code>, pero el resultado se mostrará como <code>float</code>. <em>(Recuerda: <code>Math.Sqrt(x)</code>.)</em></div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.4.2)</span>
-        <div class="exercise-body">Crea una nueva versión del programa que calcula una aproximación de PI mediante la expresión <code>pi/4 = 1/1 &minus; 1/3 + 1/5 &minus; 1/7 + 1/9 &minus; 1/11 + 1/13 (...)</code> con tantos términos como indique el usuario. Haz todas las operaciones con <code>double</code>, pero muestra el resultado como <code>float</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una nueva versión del programa que calcula una aproximación de PI mediante la expresión <code>pi/4 = 1/1 &minus; 1/3 + 1/5 &minus; 1/7 + 1/9 &minus; 1/11 + 1/13 (...)</code> con tantos términos como indique el usuario. Haz todas las operaciones con <code>double</code>, pero muestra el resultado como <code>float</code>.</div>
       </div>
     </div>
 
-    <h3 class="section-h3" id="sec-3-2-5">3.2.5. Formatear números</h3>
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-2-5">3.2.5. Formatear números</h3>
     <p>A menudo queremos controlar cuántos decimales se muestran en pantalla (por ejemplo, dos decimales para importes monetarios o un decimal para notas). Podemos hacerlo convirtiendo el número a cadena con <code>.ToString(...)</code> e indicando una cadena de formato, como <code>suma.ToString("0.00")</code>:</p>
     <ul>
       <li><code>0</code>: posición obligatoria de dígito; muestra un <code>0</code> si no hay cifra en esa posición.</li>
       <li><code>#</code>: posición opcional de dígito; no muestra nada si no hay cifra significativa en esa posición.</li>
       <li><code>.</code>: indica dónde irá el separador decimal (que se mostrará como coma o punto según el sistema).</li>
-      <li><code>N2</code>, <code>N5</code>, etc.: formatos numéricos abreviados (<code>N2</code> indica «con dos cifras decimales» y <code>N5</code> «con cinco cifras decimales»).</li>
+      <li><code>N2</code>, <code>N5</code>, etc.: formato numérico abreviado con separador de millares y <em>n</em> decimales (<code>1234.5</code> con <code>N2</code> &rarr; <code>1.234,50</code>).</li>
+      <li><code>F2</code>, <code>F5</code>, etc.: formato de punto fijo con <em>n</em> decimales <strong>sin</strong> separador de millares (<code>1234.5</code> con <code>F2</code> &rarr; <code>1234,50</code>).</li>
     </ul>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_02_05a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_02_05a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_02_05a.cs</span>
 <span class="cm">// Formato de números reales</span>
 
 <span class="kw">using</span> System;
@@ -1257,7 +733,7 @@ Y como número entero
     }
 }</code></pre>
     </div>
-    <div class="sample-output">12,3
+    <div class="sample-output rounded-3 p-3 my-3">12,3
 12,340
 12,3
 12,340
@@ -1269,34 +745,34 @@ Y como número entero
       <li>Si indicamos menos cifras antes de la coma decimal de las que tiene el número, igualmente se muestran todas sus cifras enteras.</li>
     </ul>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-3-2-5-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.5.1)</span>
-        <div class="exercise-body">El usuario podrá teclear dos números de hasta 12 cifras significativas. El programa deberá mostrar el resultado de dividir el primer número entre el segundo utilizando tres cifras decimales.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">El usuario podrá teclear dos números de hasta 12 cifras significativas. El programa deberá mostrar el resultado de dividir el primer número entre el segundo utilizando tres cifras decimales.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.5.2)</span>
-        <div class="exercise-body">Crea un programa que use tres variables reales <code>x</code>, <code>y</code>, <code>z</code> de simple precisión. Pide sus valores al usuario y muestra el valor de <code>x&sup2; + y &minus; z</code> con exactamente dos cifras decimales.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que use tres variables reales <code>x</code>, <code>y</code>, <code>z</code> de simple precisión. Pide sus valores al usuario y muestra el valor de <code>x&sup2; + y &minus; z</code> con exactamente dos cifras decimales.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.5.3)</span>
-        <div class="exercise-body">Calcula el perímetro, área y diagonal de un rectángulo a partir de su ancho y alto (perímetro = suma de los cuatro lados; área = base &times; altura; diagonal = hipotenusa usando el teorema de Pitágoras). Muestra todos ellos con una cifra decimal.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Calcula el perímetro, área y diagonal de un rectángulo a partir de su ancho y alto (perímetro = suma de los cuatro lados; área = base &times; altura; diagonal = hipotenusa usando el teorema de Pitágoras). Muestra todos ellos con una cifra decimal.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.5.4)</span>
-        <div class="exercise-body">Calcula la superficie y el volumen de una esfera a partir de su radio (<code>superficie = 4 * pi * radio&sup2;</code>; <code>volumen = 4/3 * pi * radio&sup3;</code>). Usa datos <code>double</code> y muestra los resultados con 5 cifras decimales.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Calcula la superficie y el volumen de una esfera a partir de su radio (<code>superficie = 4 * pi * radio&sup2;</code>; <code>volumen = 4/3 * pi * radio&sup3;</code>). Usa datos <code>double</code> y muestra los resultados con 5 cifras decimales. <em>(Cuidado: escribe <code>4.0 / 3</code> para evitar la división entera.)</em></div>
       </div>
     </div>
 
-    <h3 class="section-h3" id="sec-3-2-6">3.2.6. Cambios de base</h3>
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-2-6">3.2.6. Cambios de base</h3>
     <p>En informática son muy habituales la <strong>base 2</strong> (binario) y la <strong>base 16</strong> (hexadecimal), además de la base 8 (octal). Podemos convertir un número decimal a otra base usando <code>Convert.ToString(numero, base)</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_02_06a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_02_06a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_02_06a.cs</span>
 <span class="cm">// De decimal a hexadecimal y binario</span>
 
 <span class="kw">using</span> System;
@@ -1312,33 +788,33 @@ Y como número entero
     }
 }</code></pre>
     </div>
-    <div class="sample-output">f7
+    <div class="sample-output rounded-3 p-3 my-3">f7
 11110111</div>
     <p>Para hexadecimal también existe la forma abreviada <code>numero.ToString("x")</code> (en minúsculas) o <code>numero.ToString("X")</code> (en mayúsculas). No hay una abreviatura equivalente para binario.</p>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-3-2-6-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.6.1)</span>
-        <div class="exercise-body">Crea un programa que pida números (en base 10) al usuario y muestre su equivalente en sistema binario y en hexadecimal. Debe repetirse hasta que el usuario introduzca el número 0.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida números (en base 10) al usuario y muestre su equivalente en sistema binario y en hexadecimal. Debe repetirse hasta que el usuario introduzca el número 0.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.6.2)</span>
-        <div class="exercise-body">Crea un programa que pida al usuario la cantidad de rojo (por ejemplo, 255), verde (por ejemplo, 160) y azul (por ejemplo, 0) de un color, y muestre ese color RGB en notación hexadecimal (por ejemplo, <code>FFA000</code>).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida al usuario la cantidad de rojo (por ejemplo, 255), verde (por ejemplo, 160) y azul (por ejemplo, 0) de un color, y muestre ese color RGB en notación hexadecimal (por ejemplo, <code>FFA000</code>).</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.6.3)</span>
-        <div class="exercise-body">Crea un programa para mostrar los números del 0 al 255 en hexadecimal, en 16 filas de 16 columnas cada una (la primera fila contendrá del 0 al 15 decimal, la segunda del 16 al 31, y así sucesivamente).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa para mostrar los números del 0 al 255 en hexadecimal, en 16 filas de 16 columnas cada una (la primera fila contendrá del 0 al 15 decimal, la segunda del 16 al 31, y así sucesivamente).</div>
       </div>
     </div>
 
-    <p style="margin-top: 1.25rem;">Para convertir en sentido contrario (de hexadecimal, octal o binario a decimal) usamos <code>Convert.ToInt32(cadena, base)</code>. Además, un literal hexadecimal puede escribirse en el código precedido de <code>0x</code> (como <code>0x23</code> = 16&times;2 + 3 = 35). A diferencia de C y C++, un número que empiece por <code>0</code> (sin <code>x</code>) en C# <strong>no es octal</strong>, sino decimal:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <p class="mt-3">Para convertir en sentido contrario (de hexadecimal, octal o binario a decimal) usamos <code>Convert.ToInt32(cadena, base)</code>. Además, un literal hexadecimal puede escribirse en el código precedido de <code>0x</code> (como <code>0x23</code> = 16&times;2 + 3 = 35). A diferencia de C y C++, un número que empiece por <code>0</code> (sin <code>x</code>) en C# <strong>no es octal</strong>, sino decimal:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_02_06b.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_02_06b.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_02_06b.cs</span>
 <span class="cm">// De hexadecimal y binario a decimal</span>
 
 <span class="kw">using</span> System;
@@ -1360,30 +836,30 @@ Y como número entero
     }
 }</code></pre>
     </div>
-    <div class="sample-output">19 26 13 12 201</div>
-    <p>A partir de <strong>C# 7</strong> también es posible escribir literales binarios con el prefijo <code>0b</code> y utilizar el guion bajo (<code>_</code>) como separador visual de dígitos (por ejemplo, para millares o grupos de 4 bits):</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="sample-output rounded-3 p-3 my-3">19 26 13 12 201</div>
+    <p>A partir de <strong>C# 7</strong> también es posible escribir literales binarios con el prefijo <code>0b</code> y utilizar el guion bajo (<code>_</code>) como separador visual de dígitos (por ejemplo, para millares o grupos de 4 bits). <em>(Nota 1ª Evaluación: requiere C# 7+ / Visual Studio; no compila con el compilador clásico <code>csc.exe</code> de Geany en Windows.)</em></p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Literales binarios y separadores de dígitos (C# 7+)</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="kw">int</span> n6 = <span class="nu">0b10011101</span>;
+      <pre class="mb-0 p-3"><code><span class="kw">int</span> n6 = <span class="nu">0b10011101</span>;
 <span class="kw">int</span> cincoMillones = <span class="nu">5_000_000</span>;
 <span class="kw">int</span> combinado = <span class="nu">0b1001_1101</span>;</code></pre>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicio propuesto</div>
-      <div class="exercise-item">
+    <div id="ej-3-2-6-4" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicio propuesto</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.6.4)</span>
-        <div class="exercise-body">Crea un programa que pida números binarios al usuario y muestre su equivalente en sistema hexadecimal y en decimal. Debe repetirse hasta que el usuario introduzca la palabra <code>"fin"</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida números binarios al usuario y muestre su equivalente en sistema hexadecimal y en decimal. Debe repetirse hasta que el usuario introduzca la palabra <code>"fin"</code>.</div>
       </div>
     </div>
 
-    <h3 class="section-h3" id="sec-3-2-7">3.2.7. Funciones matemáticas</h3>
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-2-7">3.2.7. Funciones matemáticas</h3>
     <p>C# proporciona numerosas funciones matemáticas predefinidas dentro de la clase <code>Math</code> (precedidas siempre por <code>Math.</code>). Casi todas trabajan con datos de tipo <code>double</code>:</p>
-    <div class="table-wrap">
-      <table class="data-table">
+    <div class="table-wrap table-responsive my-3">
+      <table class="data-table table table-bordered table-hover align-middle mb-0">
         <thead>
           <tr>
             <th>Función</th>
@@ -1457,12 +933,12 @@ Y como número entero
       </table>
     </div>
     <p>Entre las más habituales en cualquier programa destacan <code>Math.Sqrt(4)</code> (raíz cuadrada), <code>Math.Pow(2, 3)</code> (2 elevado al cubo) y <code>Math.Abs(x)</code> (valor absoluto). En las funciones trigonométricas, el ángulo debe indicarse en <strong>radianes</strong> (equivalencia: <code>180 grados = PI radianes</code>):</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_02_07a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_02_07a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_02_07a.cs</span>
 <span class="cm">// Ejemplo de funciones trigonométricas</span>
 
 <span class="kw">using</span> System;
@@ -1480,39 +956,39 @@ Y como número entero
 }</code></pre>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-3-2-7-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.7.1)</span>
-        <div class="exercise-body">Crea un programa que halle y muestre la raíz cuadrada del número que introduzca el usuario. Se repetirá hasta que introduzca 0.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que halle y muestre la raíz cuadrada del número que introduzca el usuario. Se repetirá hasta que introduzca 0.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.7.2)</span>
-        <div class="exercise-body">Diseña un programa que calcule cualquier raíz (de cualquier orden) de un número. El usuario indicará el número (por ejemplo, 2) y el índice de la raíz (por ejemplo, 3 para la raíz cúbica). <em>(Pista: hallar la raíz cúbica de 2 es lo mismo que elevar 2 a 1/3.)</em></div>
+        <div class="exercise-body flex-grow-1 min-w-0">Diseña un programa que calcule cualquier raíz (de cualquier orden) de un número. El usuario indicará el número (por ejemplo, 2) y el índice de la raíz (por ejemplo, 3 para la raíz cúbica). <em>(Pista: hallar la raíz cúbica de 2 es lo mismo que elevar 2 a 1/3.)</em></div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.7.3)</span>
-        <div class="exercise-body">Crea un programa que calcule la distancia entre dos puntos <code>(x1, y1)</code> y <code>(x2, y2)</code> usando la expresión <code>d = raíz[ (x1 &minus; x2)&sup2; + (y1 &minus; y2)&sup2; ]</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que calcule la distancia entre dos puntos <code>(x1, y1)</code> y <code>(x2, y2)</code> usando la expresión <code>d = raíz[ (x1 &minus; x2)&sup2; + (y1 &minus; y2)&sup2; ]</code>.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.2.7.4)</span>
-        <div class="exercise-body">Crea un programa que pida al usuario un ángulo (en grados) y muestre su seno, coseno y tangente. Recuerda que las funciones trigonométricas esperan el ángulo en radianes (180 grados = PI radianes).</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida al usuario un ángulo (en grados) y muestre su seno, coseno y tangente. Recuerda que las funciones trigonométricas esperan el ángulo en radianes (180 grados = PI radianes).</div>
       </div>
     </div>
   </section>
 
   <!-- ==================== 3.3 ==================== -->
-  <section class="topic-section" id="sec-3-3">
-    <h2 class="section-h2"><span class="sec-num">3.3.</span> Tipo de datos carácter</h2>
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-3-3">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">3.3.</span> Tipo de datos carácter</h2>
 
-    <h3 class="section-h3" id="sec-3-3-1">3.3.1. Leer y mostrar caracteres</h3>
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-3-1">3.3.1. Leer y mostrar caracteres</h3>
     <p>En C# disponemos del tipo <code>char</code> para almacenar un único carácter. Los valores literales se indican entre <strong>comillas simples</strong> (<code>letra = 'a';</code>), y para leer un carácter desde teclado convertimos la línea introducida mediante <code>Convert.ToChar(Console.ReadLine())</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_03_01a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_03_01a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_03_01a.cs</span>
 <span class="cm">// Tipo de datos &quot;char&quot;</span>
 
 <span class="kw">using</span> System;
@@ -1533,31 +1009,31 @@ Y como número entero
 }</code></pre>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-3-3-1-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.3.1.1)</span>
-        <div class="exercise-body">Crea un programa que pida una letra al usuario y diga si se trata de una vocal.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida una letra al usuario y diga si se trata de una vocal.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.3.1.2)</span>
-        <div class="exercise-body">Crea un programa que muestre letras alternas (una sí y una no) entre la que teclee el usuario y la <code>'z'</code>. Por ejemplo, si el usuario introduce una <code>'a'</code>, se escribirá <code>"aceg..."</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que muestre letras alternas (una sí y una no) entre la que teclee el usuario y la <code>'z'</code>. Por ejemplo, si el usuario introduce una <code>'a'</code>, se escribirá <code>"aceg..."</code>.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.3.1.3)</span>
-        <div class="exercise-body">
+        <div class="exercise-body flex-grow-1 min-w-0">
           Crea un programa que pida al usuario el ancho (por ejemplo, 4), el alto (por ejemplo, 3) y una letra (por ejemplo, <code>X</code>), y escriba un rectángulo formado por esa cantidad de letras:
-          <pre class="sample-output">XXXX
+          <pre class="sample-output rounded-3 p-3 my-3">XXXX
 XXXX
 XXXX</pre>
         </div>
       </div>
     </div>
 
-    <h3 class="section-h3" id="sec-3-3-2">3.3.2. Secuencias de escape: <code>\n</code> y otras</h3>
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-3-2">3.3.2. Secuencias de escape: <code>\n</code> y otras</h3>
     <p>Para incluir caracteres especiales dentro de una cadena o carácter (como comillas dobles, comillas simples, la propia barra invertida o un salto de línea) se emplean <strong>secuencias de escape</strong>, precedidas por una barra invertida (<code>\</code>). <em>(Para saltos de línea suele ser preferible usar <code>WriteLine</code> en vez de <code>\n</code> para evitar diferencias entre sistemas operativos.)</em></p>
-    <div class="table-wrap">
-      <table class="data-table">
+    <div class="table-wrap table-responsive my-3">
+      <table class="data-table table table-bordered table-hover align-middle mb-0">
         <thead>
           <tr>
             <th>Secuencia</th>
@@ -1579,12 +1055,12 @@ XXXX</pre>
         </tbody>
       </table>
     </div>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_03_02a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_03_02a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_03_02a.cs</span>
 <span class="cm">// Secuencias de escape</span>
 
 <span class="kw">using</span> System;
@@ -1603,7 +1079,7 @@ XXXX</pre>
     }
 }</code></pre>
     </div>
-    <div class="sample-output">Esta es una frase
+    <div class="sample-output rounded-3 p-3 my-3">Esta es una frase
 
 
 y esta es otra, separada dos lineas
@@ -1614,27 +1090,27 @@ Juguemos mas:
 otro salto
 Comillas dobles: ", simples ', y barra \</div>
     <p>Cuando trabajamos con rutas de Windows (<code>c:\\datos\\ejemplos\\curso\\ejemplo1</code>) puede resultar incómodo duplicar todas las barras invertidas. Como alternativa podemos anteponer una <strong>arroba (<code>@</code>)</strong> antes de las comillas (<em>cadena textual o verbatim</em>); en ese formato, si queremos incluir comillas dobles dentro del texto, simplemente las duplicamos:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Cadenas literales con @</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code>ruta = <span class="st">@&quot;c:\datos\ejemplos\curso\ejemplo1&quot;</span>;
+      <pre class="mb-0 p-3"><code>ruta = <span class="st">@&quot;c:\datos\ejemplos\curso\ejemplo1&quot;</span>;
 orden = <span class="st">@&quot;copy &quot;&quot;documento de ejemplo&quot;&quot; f:&quot;</span>;</code></pre>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicio propuesto</div>
-      <div class="exercise-item">
+    <div id="ej-3-3-2-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicio propuesto</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.3.2.1)</span>
-        <div class="exercise-body">Crea un programa que pida al usuario que teclee cuatro letras y las muestre en pantalla juntas, pero en orden inverso y entre comillas dobles. Por ejemplo, si las letras que se teclean son <code>a</code>, <code>l</code>, <code>o</code>, <code>h</code>, escribiría <code>"hola"</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida al usuario que teclee cuatro letras y las muestre en pantalla juntas, pero en orden inverso y entre comillas dobles. Por ejemplo, si las letras que se teclean son <code>a</code>, <code>l</code>, <code>o</code>, <code>h</code>, escribiría <code>"hola"</code>.</div>
       </div>
     </div>
   </section>
 
   <!-- ==================== 3.4 ==================== -->
-  <section class="topic-section" id="sec-3-4">
-    <h2 class="section-h2"><span class="sec-num">3.4.</span> Toma de contacto con las cadenas de texto</h2>
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-3-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">3.4.</span> Toma de contacto con las cadenas de texto</h2>
     <p>Al contrario que en lenguajes más antiguos como C, las cadenas de texto en C# son muy sencillas de manejar. En un primer acercamiento conviene recordar cuatro reglas:</p>
     <ul>
       <li>Se declaran con <code>string</code>.</li>
@@ -1642,12 +1118,12 @@ orden = <span class="st">@&quot;copy &quot;&quot;documento de ejemplo&quot;&quot
       <li>Al leer con <code>Console.ReadLine()</code> no hace falta realizar ninguna conversión.</li>
       <li>Podemos comparar su contenido directamente usando <code>==</code> (igualdad) o <code>!=</code> (desigualdad).</li>
     </ul>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_04a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_04a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_04a.cs</span>
 <span class="cm">// Uso básico de &quot;string&quot;</span>
 
 <span class="kw">using</span> System;
@@ -1672,30 +1148,30 @@ orden = <span class="st">@&quot;copy &quot;&quot;documento de ejemplo&quot;&quot
     </div>
     <p>Sobre las cadenas se pueden realizar muchas más operaciones (cambiar a mayúsculas/minúsculas, eliminar espacios, buscar o reemplazar subcadenas, dividir en trozos, etc.), que veremos en profundidad en el <a class="ext-link" href="../04_arrays/04_arrays.html#sec-4-4">Tema 4 (Cadenas de caracteres)</a>.</p>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-3-4-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.4.1)</span>
-        <div class="exercise-body">Crea un programa que pida al usuario su nombre y le diga <code>"Hola"</code> si se llama <code>"Juan"</code>, o bien le diga <code>"No te conozco"</code> si teclea otro nombre.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida al usuario su nombre y le diga <code>"Hola"</code> si se llama <code>"Juan"</code>, o bien le diga <code>"No te conozco"</code> si teclea otro nombre.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.4.2)</span>
-        <div class="exercise-body">Crea un programa que pida al usuario un nombre y una contraseña. La contraseña se debe introducir dos veces; si no coinciden, se avisará al usuario y se volverán a pedir ambas contraseñas tantas veces como sea necesario hasta que coincidan.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida al usuario un nombre y una contraseña. La contraseña se debe introducir dos veces; si no coinciden, se avisará al usuario y se volverán a pedir ambas contraseñas tantas veces como sea necesario hasta que coincidan.</div>
       </div>
     </div>
   </section>
 
   <!-- ==================== 3.5 ==================== -->
-  <section class="topic-section" id="sec-3-5">
-    <h2 class="section-h2"><span class="sec-num">3.5.</span> Los valores «booleanos»</h2>
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-3-5">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">3.5.</span> Los valores «booleanos»</h2>
     <p>En C# disponemos del tipo de datos <strong>booleano</strong> (<code>bool</code>), que solo puede tomar dos valores: verdadero (<code>true</code>) o falso (<code>false</code>). Permite expresar de forma clara y legible condiciones complejas: en lugar de repetir <code>if ((vidas == 0) || (tiempo == 0) || ((enemigos == 0) &amp;&amp; (nivel == ultimoNivel)))</code> podemos escribir simplemente <code>if (partidaTerminada)</code>.</p>
     <p>Además, a una variable <code>bool</code> se le puede asignar directamente el resultado de una comparación, sin necesidad de un <code>if</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Asignación directa de comparaciones a variables bool</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="kw">bool</span> encontrado = <span class="kw">true</span>;
+      <pre class="mb-0 p-3"><code><span class="kw">bool</span> encontrado = <span class="kw">true</span>;
 
 <span class="cm">// Con if:</span>
 <span class="kw">bool</span> partidaTerminada = <span class="kw">false</span>;
@@ -1712,12 +1188,12 @@ partidaTerminada = vidas == <span class="nu">0</span>;
 partidaTerminada = (enemigos == <span class="nu">0</span>) &amp;&amp; (nivel == ultimoNivel);</code></pre>
     </div>
     <p>Las variables booleanas son también la alternativa más limpia y natural al uso de <code>break</code> para controlar la salida de bucles. Veamos un ejemplo completo:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_05a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_05a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_05a.cs</span>
 <span class="cm">// Variables bool</span>
 
 <span class="kw">using</span> System;
@@ -1746,45 +1222,45 @@ partidaTerminada = (enemigos == <span class="nu">0</span>) &amp;&amp; (nivel == 
 }</code></pre>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicios propuestos</div>
-      <div class="exercise-item">
+    <div id="ej-3-5-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.5.1)</span>
-        <div class="exercise-body">Crea un programa que use el operador condicional (<code>? :</code>) para dar a una variable booleana llamada <code>iguales</code> el valor <code>true</code> si los dos números tecleados por el usuario son iguales, o <code>false</code> si son distintos.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que use el operador condicional (<code>? :</code>) para dar a una variable booleana llamada <code>iguales</code> el valor <code>true</code> si los dos números tecleados por el usuario son iguales, o <code>false</code> si son distintos.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.5.2)</span>
-        <div class="exercise-body">Crea una versión alternativa del ejercicio 3.5.1 que use <code>if</code> en vez del operador condicional.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una versión alternativa del ejercicio 3.5.1 que use <code>if</code> en vez del operador condicional.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.5.3)</span>
-        <div class="exercise-body">Crea una versión alternativa del ejercicio 3.5.1 que asigne directamente el valor al booleano a partir de una comparación.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una versión alternativa del ejercicio 3.5.1 que asigne directamente el valor al booleano a partir de una comparación.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.5.4)</span>
-        <div class="exercise-body">Crea un programa que use el operador condicional para dar a una variable booleana llamada <code>ambosPares</code> el valor <code>true</code> si dos números introducidos por el usuario son pares, o <code>false</code> si alguno es impar.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que use el operador condicional para dar a una variable booleana llamada <code>ambosPares</code> el valor <code>true</code> si dos números introducidos por el usuario son pares, o <code>false</code> si alguno es impar.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.5.5)</span>
-        <div class="exercise-body">Crea una versión alternativa del ejercicio 3.5.4 que use <code>if</code> en vez del operador condicional.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una versión alternativa del ejercicio 3.5.4 que use <code>if</code> en vez del operador condicional.</div>
       </div>
-      <div class="exercise-item">
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.5.6)</span>
-        <div class="exercise-body">Crea una versión alternativa del ejercicio 3.5.5 que asigne directamente el valor al booleano a partir de una comparación.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una versión alternativa del ejercicio 3.5.5 que asigne directamente el valor al booleano a partir de una comparación.</div>
       </div>
     </div>
   </section>
 
   <!-- ==================== 3.6 ==================== -->
-  <section class="topic-section" id="sec-3-6">
-    <h2 class="section-h2"><span class="sec-num">3.6.</span> Constantes y enumeraciones</h2>
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-3-6">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">3.6.</span> Constantes y enumeraciones</h2>
     <p>Cuando manejamos valores que no deben cambiar durante la ejecución (como el número &pi; o un factor de conversión), por legibilidad y mantenimiento conviene darles un nombre y declararlos con la palabra clave <code>const</code>, de forma que el compilador impida modificarlos por error. Por convenio, sus nombres se escriben completamente en <strong>MAYÚSCULAS</strong>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_06a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_06a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_06a.cs</span>
 <span class="cm">// Constantes: longitud de una circunferencia</span>
 
 <span class="kw">using</span> System;
@@ -1804,32 +1280,32 @@ partidaTerminada = (enemigos == <span class="nu">0</span>) &amp;&amp; (nivel == 
     </div>
     <p><em>(Recuerda que el valor de &pi; ya viene predefinido en C# como <code>Math.PI</code>.)</em></p>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicio propuesto</div>
-      <div class="exercise-item">
+    <div id="ej-3-6-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicio propuesto</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.6.1)</span>
-        <div class="exercise-body">Crea un programa que permita convertir de millas a metros. El valor necesario para la conversión debe estar almacenado en una constante.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que permita convertir de millas a metros. El valor necesario para la conversión debe estar almacenado en una constante.</div>
       </div>
     </div>
 
-    <p style="margin-top: 1.25rem;">Cuando necesitamos agrupar varias constantes enteras (especialmente consecutivas), en lugar de declararlas una a una con <code>const int</code> podemos usar una <strong>enumeración</strong> (<code>enum</code>). Por defecto la primera constante vale <code>0</code> y las siguientes se incrementan de uno en uno, aunque podemos asignar manualmente el valor a cualquiera de ellas:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <p class="mt-3">Cuando necesitamos agrupar varias constantes enteras (especialmente consecutivas), en lugar de declararlas una a una con <code>const int</code> podemos usar una <strong>enumeración</strong> (<code>enum</code>). Por defecto la primera constante vale <code>0</code> y las siguientes se incrementan de uno en uno, aunque podemos asignar manualmente el valor a cualquiera de ellas:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Declaración de enumeraciones</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Valores automáticos: LUNES=0, MARTES=1, MIERCOLES=2, ..., DOMINGO=6</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Valores automáticos: LUNES=0, MARTES=1, MIERCOLES=2, ..., DOMINGO=6</span>
 <span class="kw">enum</span> <span class="ty">diasSemana</span> { LUNES, MARTES, MIERCOLES, JUEVES, VIERNES, SABADO, DOMINGO };
 
 <span class="cm">// Valores personalizados: LUNES=1, MARTES=2, MIERCOLES=3, JUEVES=6, VIERNES=7, SABADO=10, DOMINGO=11</span>
 <span class="kw">enum</span> <span class="ty">diasSemanaPersonalizados</span> { LUNES = <span class="nu">1</span>, MARTES, MIERCOLES, JUEVES = <span class="nu">6</span>, VIERNES, SABADO = <span class="nu">10</span>, DOMINGO };</code></pre>
     </div>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_06b.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_06b.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_06b.cs</span>
 <span class="cm">// Ejemplo de enumeraciones</span>
 
 <span class="kw">using</span> System;
@@ -1841,10 +1317,11 @@ partidaTerminada = (enemigos == <span class="nu">0</span>) &amp;&amp; (nivel == 
 
     <span class="kw">static</span> <span class="kw">void</span> Main()
     {
+        <span class="ty">diasSemana</span> hoy = <span class="ty">diasSemana</span>.MIERCOLES;
+
         <span class="ty">Console</span>.Write(<span class="st">&quot;En la enumeracion, el miércoles tiene el valor: {0} &quot;</span>,
-            <span class="ty">diasSemana</span>.MIERCOLES);
-        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;que equivale a: {0}&quot;</span>,
-            (<span class="kw">int</span>) <span class="ty">diasSemana</span>.MIERCOLES);
+            hoy);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;que equivale a: {0}&quot;</span>, (<span class="kw">int</span>) hoy);
 
         <span class="kw">const</span> <span class="kw">int</span> LUNES = <span class="nu">0</span>, MARTES = <span class="nu">1</span>, MIERCOLES = <span class="nu">2</span>, JUEVES = <span class="nu">3</span>,
             VIERNES = <span class="nu">4</span>, SABADO = <span class="nu">5</span>, DOMINGO = <span class="nu">6</span>;
@@ -1854,34 +1331,34 @@ partidaTerminada = (enemigos == <span class="nu">0</span>) &amp;&amp; (nivel == 
     }
 }</code></pre>
     </div>
-    <div class="sample-output">En la enumeracion, el miércoles tiene el valor: MIERCOLES que equivale a: 2
+    <div class="sample-output rounded-3 p-3 my-3">En la enumeracion, el miércoles tiene el valor: MIERCOLES que equivale a: 2
 En las constantes, tiene el valor: 2</div>
-    <div class="callout-important">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
       <ul>
         <li><strong>Nota 1:</strong> a diferencia de C y C++ (donde basta escribir <code>MIERCOLES</code>), en C# siempre hay que anteponer el nombre de la enumeración: <code>diasSemana.MIERCOLES</code>.</li>
         <li><strong>Nota 2:</strong> las enumeraciones deben declararse <strong>fuera de <code>Main</code></strong> (a nivel de clase o de espacio de nombres).</li>
       </ul>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicio propuesto</div>
-      <div class="exercise-item">
+    <div id="ej-3-6-2" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicio propuesto</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.6.2)</span>
-        <div class="exercise-body">Crea una enumeración para los meses del año, desde <code>ENERO</code> (con valor 1) hasta <code>DICIEMBRE</code> (con valor 12). Muestra el valor numérico correspondiente a <code>OCTUBRE</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una enumeración para los meses del año, desde <code>ENERO</code> (con valor 1) hasta <code>DICIEMBRE</code> (con valor 12). Muestra el valor numérico correspondiente a <code>OCTUBRE</code>.</div>
       </div>
     </div>
   </section>
 
   <!-- ==================== 3.7 ==================== -->
-  <section class="topic-section" id="sec-3-7">
-    <h2 class="section-h2"><span class="sec-num">3.7.</span> Variables con tipo implícito</h2>
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-3-7">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">3.7.</span> Variables con tipo implícito</h2>
     <p>A partir de C# 3.0 existe la posibilidad de no indicar explícitamente el tipo de una variable local, dejando que sea el compilador quien lo deduzca a partir de su valor inicial mediante la palabra clave <code>var</code>:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo_03_07a.cs</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-      <pre><code><span class="cm">// Ejemplo_03_07a.cs</span>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_03_07a.cs</span>
 <span class="cm">// Ejemplo de uso de &quot;var&quot;</span>
 
 <span class="kw">using</span> System;
@@ -1913,20 +1390,20 @@ En las constantes, tiene el valor: 2</div>
 }</code></pre>
     </div>
     <p>Como se aprecia en el ejemplo, si en algún momento necesitamos conocer el tipo exacto inferido para una variable, podemos consultarlo mediante <code>GetType()</code>.</p>
-    <div class="callout-important">
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
       <p><strong>Nota importante:</strong> aunque es útil conocer <code>var</code>, su uso no estará permitido en la mayoría de ejercicios de clase, ya que saber elegir el tipo exacto de cada variable forma parte del aprendizaje. Solo debe emplearse cuando se indique de forma explícita.</p>
     </div>
 
-    <div class="exercise-box">
-      <div class="exercise-box-title">Ejercicio propuesto</div>
-      <div class="exercise-item">
+    <div id="ej-3-7-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicio propuesto</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
         <span class="exercise-id">(3.7.1)</span>
-        <div class="exercise-body">Crea un programa que pida al usuario una cantidad de kilómetros y muestre su equivalencia en millas. El valor de conversión debe estar en una variable definida con <code>var</code>.</div>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida al usuario una cantidad de kilómetros y muestre su equivalencia en millas. El valor de conversión debe estar en una variable definida con <code>var</code>.</div>
       </div>
     </div>
   </section>
 
-  <footer>
+  <footer class="text-center text-body-secondary small mt-5 pt-3 border-top">
     Introducción a la programación con C#, por Nacho Cabanes &middot; Tema 3: Tipos de datos básicos
   </footer>
 </div>
@@ -1942,8 +1419,8 @@ En las constantes, tiene el valor: 2</div>
   }
 </script>
 
-
 <!-- site-nav-scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../assets/site-data.js"></script>
 <script src="../assets/nav.js"></script>
 <!-- /site-nav-scripts -->

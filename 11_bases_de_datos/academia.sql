@@ -89,7 +89,7 @@ INSERT INTO `cursos` (`codigo`, `titulo`, `n_plazas`, `precio`, `lugar_realizaci
 --
 
 CREATE TABLE `matriculas` (
-  `dni` varchar(8) NOT NULL DEFAULT '',
+  `dni` varchar(9) NOT NULL DEFAULT '',
   `codigo` int(11) NOT NULL DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
@@ -129,7 +129,8 @@ ALTER TABLE `cursos`
 -- Indices de la tabla `matriculas`
 --
 ALTER TABLE `matriculas`
-  ADD PRIMARY KEY (`dni`,`codigo`);
+  ADD PRIMARY KEY (`dni`,`codigo`),
+  ADD KEY `fk_matriculas_cursos` (`codigo`);
 
 --
 -- AUTO_INCREMENT de las tablas volcadas
@@ -140,6 +141,17 @@ ALTER TABLE `matriculas`
 --
 ALTER TABLE `cursos`
   MODIFY `codigo` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+
+--
+-- Restricciones para tablas volcadas
+--
+
+--
+-- Filtros para la tabla `matriculas`
+--
+ALTER TABLE `matriculas`
+  ADD CONSTRAINT `fk_matriculas_alumnos` FOREIGN KEY (`dni`) REFERENCES `alumnos` (`dni`) ON UPDATE CASCADE ON DELETE RESTRICT,
+  ADD CONSTRAINT `fk_matriculas_cursos` FOREIGN KEY (`codigo`) REFERENCES `cursos` (`codigo`) ON UPDATE CASCADE ON DELETE RESTRICT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

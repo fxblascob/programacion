@@ -4,434 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tema 10 — Serialización y Persistencia de Objetos (C#)</title>
-  <style>
-    :root {
-      --primary: #4f46e5;
-      --primary-dark: #312e81;
-      --primary-light: #eef2ff;
-      --secondary: #0ea5e9;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --code-bg: #0f172a;
-      --code-header: #1e293b;
-      --accent: #f59e0b;
-      --accent-light: #fffbeb;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.7;
-      padding: 2rem 1rem;
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    /* Portada */
-    header.hero {
-      background: linear-gradient(135deg, #312e81, #4f46e5 60%, #0ea5e9);
-      color: #ffffff;
-      padding: 2.75rem 2rem;
-      border-radius: 1rem;
-      box-shadow: 0 12px 24px -6px rgba(49, 46, 129, 0.25);
-      margin-bottom: 2rem;
-      text-align: center;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 0.25rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    header.hero h1 {
-      font-size: 2.25rem;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 0.4rem;
-    }
-
-    header.hero .hero-subtitle {
-      font-size: 1.3rem;
-      font-weight: 500;
-      color: #e0e7ff;
-    }
-
-    /* Sumario / TOC */
-    nav.toc {
-      background: var(--card-bg);
-      border-radius: 0.75rem;
-      padding: 1.75rem 2rem;
-      margin-bottom: 2rem;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
-
-    nav.toc h2 {
-      font-size: 1.3rem;
-      color: var(--primary-dark);
-      margin-bottom: 1rem;
-      border-bottom: 2px solid var(--primary-light);
-      padding-bottom: 0.5rem;
-    }
-
-    nav.toc ul {
-      list-style: none;
-      padding-left: 0;
-    }
-
-    nav.toc ul ul {
-      padding-left: 1.35rem;
-      border-left: 2px solid var(--primary-light);
-      margin: 0.2rem 0 0.4rem 0.45rem;
-    }
-
-    nav.toc li {
-      margin: 0.2rem 0;
-    }
-
-    nav.toc a {
-      color: var(--text-main);
-      text-decoration: none;
-      padding: 0.22rem 0.5rem;
-      border-radius: 0.35rem;
-      display: inline-block;
-      transition: background-color 0.15s, color 0.15s;
-      font-size: 0.95rem;
-    }
-
-    nav.toc > ul > li > a {
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    nav.toc a:hover {
-      background-color: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .sec-num {
-      color: var(--primary);
-      font-weight: 700;
-      margin-right: 0.35rem;
-    }
-
-    /* Secciones */
-    section.topic-section {
-      background: var(--card-bg);
-      border-radius: 0.75rem;
-      padding: 2rem 2.25rem;
-      margin-bottom: 2rem;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
-
-    h2.section-h1 {
-      font-size: 1.65rem;
-      color: var(--primary-dark);
-      border-bottom: 3px solid var(--primary);
-      padding-bottom: 0.5rem;
-      margin-bottom: 1.4rem;
-    }
-
-    h3.section-h2 {
-      font-size: 1.32rem;
-      color: #1e1b4b;
-      margin-top: 2rem;
-      margin-bottom: 0.9rem;
-      padding: 0.45rem 0.85rem;
-      background: var(--primary-light);
-      border-left: 4px solid var(--primary);
-      border-radius: 0 0.4rem 0.4rem 0;
-    }
-
-    h4.section-h3 {
-      font-size: 1.12rem;
-      color: #0f172a;
-      margin-top: 1.5rem;
-      margin-bottom: 0.75rem;
-      padding-left: 0.65rem;
-      border-left: 4px solid var(--secondary);
-    }
-
-    p {
-      margin-bottom: 0.9rem;
-      text-align: justify;
-    }
-
-    ul, ol {
-      margin: 0.55rem 0 1rem 1.6rem;
-    }
-
-    li {
-      margin-bottom: 0.4rem;
-    }
-
-    li > ul, li > ol {
-      margin-top: 0.35rem;
-      margin-bottom: 0.35rem;
-    }
-
-    /* Código inline */
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      background: #f1f5f9;
-      color: #0f172a;
-      padding: 0.12rem 0.4rem;
-      border-radius: 0.3rem;
-      font-size: 0.89em;
-      border: 1px solid #e2e8f0;
-    }
-
-    /* Bloques de código */
-    .code-block {
-      margin: 1rem 0 1.4rem;
-      border-radius: 0.6rem;
-      overflow: hidden;
-      border: 1px solid #334155;
-      box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.15);
-    }
-
-    .code-header {
-      background: var(--code-header);
-      color: #cbd5e1;
-      padding: 0.45rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      border-bottom: 1px solid #334155;
-    }
-
-    .copy-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 0.35rem;
-      padding: 0.2rem 0.65rem;
-      font-size: 0.78rem;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .copy-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    pre {
-      background: var(--code-bg);
-      color: #e2e8f0;
-      padding: 1.1rem 1.25rem;
-      overflow-x: auto;
-      font-size: 0.86rem;
-      line-height: 1.55;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Cascadia Mono", monospace;
-      margin: 0;
-    }
-
-    pre code {
-      background: transparent;
-      color: inherit;
-      padding: 0;
-      border: none;
-      font-size: inherit;
-    }
-
-    /* Resaltado de sintaxis C# */
-    .kw { color: #60a5fa; font-weight: 500; }
-    .cf { color: #c084fc; }
-    .ty { color: #2dd4bf; }
-    .mt { color: #fcd34d; }
-    .st { color: #fca5a5; }
-    .cm { color: #86efac; font-style: italic; }
-    .at { color: #fdba74; }
-
-    /* Cuadro de aviso importante */
-    .callout-important {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-left: 4px solid var(--secondary);
-      border-radius: 0.5rem;
-      padding: 0.9rem 1.2rem;
-      margin: 1rem 0 1.25rem;
-      font-weight: 500;
-    }
-
-    /* Tarjetas de ejercicios propuestos */
-    .exercise-box {
-      background: var(--accent-light);
-      border: 1px solid #fde68a;
-      border-left: 5px solid var(--accent);
-      border-radius: 0.65rem;
-      padding: 1.25rem 1.5rem;
-      margin: 1.5rem 0;
-    }
-
-    .exercise-box h4.section-h3 {
-      margin-top: 0;
-      border-left: none;
-      padding-left: 0;
-      color: #92400e;
-      font-size: 1.15rem;
-    }
-
-    .exercise-box .sec-num {
-      color: #b45309;
-    }
-
-    .exercise-box p:last-child,
-    .exercise-box ul:last-child,
-    .exercise-box ol:last-child {
-      margin-bottom: 0;
-    }
-
-    .sample-output {
-      background: #1e293b;
-      color: #f1f5f9;
-      padding: 0.75rem 1rem;
-      border-radius: 0.45rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.86rem;
-      margin: 0.6rem 0;
-      overflow-x: auto;
-      line-height: 1.55;
-    }
-
-    /* Imágenes */
-    figure.doc-figure {
-      margin: 1.2rem auto;
-      text-align: center;
-      background: #fafafa;
-      border: 1px solid var(--border);
-      border-radius: 0.6rem;
-      padding: 0.9rem;
-      max-width: 440px;
-    }
-
-    figure.doc-figure img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 0.35rem;
-      display: block;
-      margin: 0 auto;
-      border: 1px solid #e2e8f0;
-      cursor: zoom-in;
-    }
-
-    figure.doc-figure figcaption {
-      margin-top: 0.6rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    /* Lightbox */
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.88);
-      z-index: 1000;
-      padding: 1.5rem;
-      align-items: center;
-      justify-content: center;
-      cursor: zoom-out;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox img {
-      max-width: 94vw;
-      max-height: 90vh;
-      border-radius: 0.5rem;
-      background: #ffffff;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    }
-
-    .lightbox-hint {
-      position: fixed;
-      bottom: 1rem;
-      color: #e2e8f0;
-      font-size: 0.85rem;
-      background: rgba(0, 0, 0, 0.6);
-      padding: 0.3rem 0.8rem;
-      border-radius: 999px;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.875rem;
-      margin-top: 2.5rem;
-      padding-bottom: 1rem;
-    }
-
-    @media (max-width: 760px) {
-      section.topic-section {
-        padding: 1.35rem 1.1rem;
-      }
-      header.hero h1 {
-        font-size: 1.75rem;
-      }
-    }
-
-    @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
-      }
-      section.topic-section, nav.toc {
-        box-shadow: none;
-        border: 1px solid #cbd5e1;
-      }
-      .copy-btn {
-        display: none;
-      }
-    }
-  </style>
-
   <!-- site-nav-assets -->
-  <link rel="stylesheet" href="../assets/nav.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
   <!-- /site-nav-assets -->
 </head>
 <body data-page-id="tema-10" data-site-root="..">
 
 <div class="container">
   <!-- PORTADA -->
-  <header class="hero">
-    <div class="hero-badge">1º DAM &middot; Programación en C#</div>
+  <header class="hero text-white text-center p-4 p-md-5 rounded-4 shadow mb-4">
+    <div class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2 mb-3">1º DAM &middot; Programación en C#</div>
     <h1>Tema 10: Serialización</h1>
-    <div class="hero-subtitle">Persistencia de objetos en texto plano, XML y JSON</div>
+    <div class="hero-subtitle fs-5 fw-medium mb-2">Persistencia de objetos en texto plano, XML y JSON</div>
+    <div class="d-flex justify-content-center gap-2 flex-wrap mt-3">
+      <a href="./tema10_serializacion_presentacion.html" class="btn btn-light btn-sm fw-semibold rounded-pill px-3 shadow-sm">
+        <i class="bi bi-easel2-fill me-1 text-primary" aria-hidden="true"></i>Ver diapositivas del tema
+      </a>
+    </div>
   </header>
 
   <!-- SUMARIO -->
-  <nav class="toc" aria-label="Sumario">
+  <nav class="toc card shadow-sm border rounded-3 p-3 p-md-4 mb-4" aria-label="Sumario">
     <h2>Sumario</h2>
     <ul>
       <li>
@@ -469,11 +64,11 @@
   </nav>
 
   <!-- SECCIÓN 10: PERSISTENCIA DE OBJETOS -->
-  <section id="sec-10" class="topic-section">
-    <h2 class="section-h1"><span class="sec-num">10</span> Persistencia de objetos</h2>
+  <section id="sec-10" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h1 h2 fw-bold"><span class="sec-num">10</span> Persistencia de objetos</h2>
 
     <!-- 10.1 -->
-    <h3 id="sec-10-1" class="section-h2"><span class="sec-num">10.1</span> ¿Por qué la persistencia?</h3>
+    <h3 id="sec-10-1" class="section-h2 h3 fw-bold"><span class="sec-num">10.1</span> ¿Por qué la persistencia?</h3>
     <p>
       Para que la información utilizada por un programa esté disponible para una ejecución posterior, utilizamos la <strong>persistencia</strong>.
     </p>
@@ -482,7 +77,7 @@
     </p>
 
     <!-- 10.2 -->
-    <h3 id="sec-10-2" class="section-h2"><span class="sec-num">10.2</span> Serialización / Deserialización</h3>
+    <h3 id="sec-10-2" class="section-h2 h3 fw-bold"><span class="sec-num">10.2</span> Serialización / Deserialización</h3>
     <p>
       La <strong>serialización</strong> consiste en un proceso de codificación de un objeto en un medio de almacenamiento como puede ser un archivo, ya sea en un formato de texto humanamente legible (como XML o JSON) o en formato binario.
     </p>
@@ -497,7 +92,7 @@
     </ul>
 
     <!-- 10.3 -->
-    <h3 id="sec-10-3" class="section-h2"><span class="sec-num">10.3</span> Serializar a un fichero de texto de forma «manual»</h3>
+    <h3 id="sec-10-3" class="section-h2 h3 fw-bold"><span class="sec-num">10.3</span> Serializar a un fichero de texto de forma «manual»</h3>
     <p>
       La serialización manual implica convertir los datos de un objeto en una representación de texto que pueda ser almacenada o transmitida y posteriormente reconstruida en su estado original.
     </p>
@@ -506,13 +101,13 @@
     </p>
 
     <!-- 10.3.1 -->
-    <div id="sec-10-3-1" class="exercise-box">
-      <h4 class="section-h3"><span class="sec-num">10.3.1</span> Ejercicio: Serializar «a mano»</h4>
+    <div id="sec-10-3-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <h4 class="section-h3 h4 fw-bold"><span class="sec-num">10.3.1</span> Ejercicio: Serializar «a mano»</h4>
       <p><strong>Objetivo:</strong> Implementar una jerarquía de clases y guardar/recuperar objetos en un archivo de texto.</p>
       <p><strong>Clases a implementar:</strong></p>
       <ul>
         <li><strong>Persona</strong> (clase base): atributos <code>nombre</code> y <code>edad</code></li>
-        <li><strong>Estudiante</strong> (derivada): atributo adicional <code>curso</code></li>
+        <li><strong>Alumno</strong> (derivada): atributo adicional <code>curso</code></li>
         <li><strong>Profesor</strong> (derivada): atributo adicional <code>asignatura</code></li>
       </ul>
       <p><strong>Requisitos:</strong></p>
@@ -520,7 +115,7 @@
         <li>Crear una lista genérica con objetos de los tres tipos.</li>
         <li>
           Guardar la lista en un archivo de texto con el formato:
-          <div class="sample-output">Alumno;Juan Sin Nombre;22;1DAMA
+          <div class="sample-output rounded-3 p-3 my-3">Alumno;Juan Sin Nombre;22;1DAMA
 Profesor;Pablo Coches;45;Programación
 Persona;Gran Colorado;65</div>
         </li>
@@ -531,21 +126,21 @@ Persona;Gran Colorado;65</div>
   </section>
 
   <!-- SECCIÓN 10.4: XML -->
-  <section id="sec-10-4" class="topic-section">
-    <h3 class="section-h2" style="margin-top: 0;"><span class="sec-num">10.4</span> Serializar a un fichero XML utilizando <code>System.Xml.Serialization</code></h3>
+  <section id="sec-10-4" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h3 class="section-h2 h3 fw-bold mt-0"><span class="sec-num">10.4</span> Serializar a un fichero XML utilizando <code>System.Xml.Serialization</code></h3>
 
     <!-- 10.4.1 -->
-    <h4 id="sec-10-4-1" class="section-h3"><span class="sec-num">10.4.1</span> Serializar sin clases derivadas</h4>
+    <h4 id="sec-10-4-1" class="section-h3 h4 fw-bold"><span class="sec-num">10.4.1</span> Serializar sin clases derivadas</h4>
     <p>
       A diferencia de la antigua serialización binaria (<code>BinaryFormatter</code>, hoy obsoleta y retirada en .NET por motivos de seguridad), no necesitamos marcar la clase con <code>[Serializable]</code> y podemos serializar arrays de objetos o listas con genéricos.
     </p>
     <p>Para crear un objeto serializador y serializar utilizamos:</p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Serialización XML (C#)</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="ty">XmlSerializer</span> serializer = <span class="kw">new</span> <span class="ty">XmlSerializer</span>(<span class="kw">typeof</span>(<span class="ty">List</span>&lt;<span class="ty">Persona</span>&gt;));
+<pre class="mb-0 p-3"><code><span class="ty">XmlSerializer</span> serializer = <span class="kw">new</span> <span class="ty">XmlSerializer</span>(<span class="kw">typeof</span>(<span class="ty">List</span>&lt;<span class="ty">Persona</span>&gt;));
 
 serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pre>
     </div>
@@ -553,24 +148,24 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
     <p>
       Para deserializar utilizamos el método <code>serializer.Deserialize()</code> pasándole el fichero a leer y devuelve, en este caso, una <code>List&lt;Persona&gt;</code>:
     </p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Deserialización XML (C#)</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="ty">List</span>&lt;<span class="ty">Persona</span>&gt; personas = (<span class="ty">List</span>&lt;<span class="ty">Persona</span>&gt;)serializer.<span class="mt">Deserialize</span>(stream);</code></pre>
+<pre class="mb-0 p-3"><code><span class="ty">List</span>&lt;<span class="ty">Persona</span>&gt; personas = (<span class="ty">List</span>&lt;<span class="ty">Persona</span>&gt;)serializer.<span class="mt">Deserialize</span>(stream);</code></pre>
     </div>
 
-    <div class="callout-important">
-      <strong>IMPORTANTE:</strong> Todas las clases deben ser públicas (<code>public</code>) y tener un constructor vacío.
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <strong>IMPORTANTE:</strong> Todas las clases deben ser públicas (<code>public</code>) y tener un constructor vacío. Además, al usar rutas relativas como <code>"personas.xml"</code>, el fichero se creará en el directorio de ejecución (<code>bin/Debug/net8.0/</code> en Visual Studio, o la carpeta actual si ejecutas con <code>dotnet run</code>).
     </div>
 
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo completo — XML sin clases derivadas (C#)</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="kw">using</span> System;
+<pre class="mb-0 p-3"><code><span class="kw">using</span> System;
 <span class="kw">using</span> System.Xml.Serialization;
 <span class="kw">using</span> System.IO;
 <span class="kw">using</span> System.Collections.Generic;
@@ -580,16 +175,16 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
     <span class="kw">class</span> <span class="ty">Program</span>
     {
         <span class="kw">private static</span> <span class="ty">List</span>&lt;<span class="ty">Persona</span>&gt; personas = <span class="kw">new</span> <span class="ty">List</span>&lt;<span class="ty">Persona</span>&gt;();
-        <span class="kw">private static string</span> fichero = <span class="st">"../../../personas.xml"</span>;
+        <span class="kw">private static string</span> fichero = <span class="st">"personas.xml"</span>;
 
         <span class="kw">static void</span> <span class="mt">Main</span>(<span class="kw">string</span>[] args)
         {
-            <span class="mt">poblar</span>();
+            <span class="mt">Poblar</span>();
             <span class="mt">Guardar</span>(fichero, personas);
             <span class="mt">Cargar</span>(fichero).<span class="mt">ForEach</span>(p =&gt; <span class="ty">Console</span>.<span class="mt">WriteLine</span>(p));
         }
 
-        <span class="kw">private static void</span> <span class="mt">poblar</span>()
+        <span class="kw">private static void</span> <span class="mt">Poblar</span>()
         {
             personas.<span class="mt">Add</span>(<span class="kw">new</span> <span class="ty">Persona</span>(<span class="st">"Juan"</span>, <span class="st">"Pérez"</span>));
             personas.<span class="mt">Add</span>(<span class="kw">new</span> <span class="ty">Persona</span>(<span class="st">"Pedro"</span>, <span class="st">"Domeq"</span>));
@@ -637,15 +232,15 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
     </div>
 
     <!-- 10.4.2 -->
-    <div id="sec-10-4-2" class="exercise-box">
-      <h4 class="section-h3"><span class="sec-num">10.4.2</span> Ejercicio propuesto</h4>
+    <div id="sec-10-4-2" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <h4 class="section-h3 h4 fw-bold"><span class="sec-num">10.4.2</span> Ejercicio propuesto</h4>
       <p>
         A partir del ejemplo anterior, añade un atributo <code>dni</code> a la clase <code>Persona</code> y haz las modificaciones necesarias para que funcione. Debes controlar también los posibles errores añadiendo <code>try-catch</code> donde sea necesario y crear un menú para <strong>añadir</strong>, <strong>listar</strong>, <strong>eliminar</strong> y <strong>guardar (serializar)</strong> personas.
       </p>
     </div>
 
     <!-- 10.4.3 -->
-    <h4 id="sec-10-4-3" class="section-h3"><span class="sec-num">10.4.3</span> Serializar con clases derivadas</h4>
+    <h4 id="sec-10-4-3" class="section-h3 h4 fw-bold"><span class="sec-num">10.4.3</span> Serializar con clases derivadas</h4>
     <p>
       Ahora veremos un ejemplo algo más complejo con una clase abstracta <code>Persona</code> y dos clases derivadas que heredan de esta: <code>Profesor</code> y <code>Alumno</code>, que añaden atributos propios.
     </p>
@@ -656,20 +251,20 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
       <li>Cuando llamamos al constructor para crear un objeto <code>XmlSerializer</code> le pasamos dos parámetros: el tipo base y un array con los tipos derivados.</li>
     </ol>
 
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Constructor XmlSerializer con tipos derivados (C#)</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code>Serializer = <span class="kw">new</span> <span class="ty">XmlSerializer</span>(<span class="kw">typeof</span>(<span class="ty">List</span>&lt;<span class="ty">Persona</span>&gt;), <span class="kw">new</span> <span class="ty">Type</span>[] { <span class="kw">typeof</span>(<span class="ty">Alumno</span>), <span class="kw">typeof</span>(<span class="ty">Profesor</span>) });</code></pre>
+<pre class="mb-0 p-3"><code>Serializer = <span class="kw">new</span> <span class="ty">XmlSerializer</span>(<span class="kw">typeof</span>(<span class="ty">List</span>&lt;<span class="ty">Persona</span>&gt;), <span class="kw">new</span> <span class="ty">Type</span>[] { <span class="kw">typeof</span>(<span class="ty">Alumno</span>), <span class="kw">typeof</span>(<span class="ty">Profesor</span>) });</code></pre>
     </div>
 
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo completo — XML con clases derivadas (C#)</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="kw">using</span> System;
+<pre class="mb-0 p-3"><code><span class="kw">using</span> System;
 <span class="kw">using</span> System.Xml.Serialization;
 <span class="kw">using</span> System.IO;
 <span class="kw">using</span> System.Collections.Generic;
@@ -679,7 +274,7 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
     <span class="kw">class</span> <span class="ty">Program</span>
     {
         <span class="kw">static</span> <span class="ty">List</span>&lt;<span class="ty">Persona</span>&gt; personas = <span class="kw">new</span> <span class="ty">List</span>&lt;<span class="ty">Persona</span>&gt;();
-        <span class="kw">static string</span> fichero = <span class="st">"../../../personas.xml"</span>;
+        <span class="kw">static string</span> fichero = <span class="st">"personas.xml"</span>;
 
         <span class="kw">static void</span> <span class="mt">Main</span>(<span class="kw">string</span>[] args)
         {
@@ -782,8 +377,8 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
     </div>
 
     <!-- 10.4.4 -->
-    <div id="sec-10-4-4" class="exercise-box">
-      <h4 class="section-h3"><span class="sec-num">10.4.4</span> Ejercicios propuestos</h4>
+    <div id="sec-10-4-4" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <h4 class="section-h3 h4 fw-bold"><span class="sec-num">10.4.4</span> Ejercicios propuestos</h4>
       <p>Partiendo del ejemplo anterior:</p>
       <ol>
         <li>Añade un atributo <code>dni</code> a la clase <code>Persona</code>.</li>
@@ -794,8 +389,8 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
   </section>
 
   <!-- SECCIÓN 10.5: JSON -->
-  <section id="sec-10-5" class="topic-section">
-    <h3 class="section-h2" style="margin-top: 0;"><span class="sec-num">10.5</span> Serializar a un fichero JSON</h3>
+  <section id="sec-10-5" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h3 class="section-h2 h3 fw-bold mt-0"><span class="sec-num">10.5</span> Serializar a un fichero JSON</h3>
     <p>
       En la actualidad, el formato XML está siendo en muchos casos desplazado como formato de intercambio de datos por el formato <strong>JSON</strong> (<em>JavaScript Object Notation</em>).
     </p>
@@ -810,13 +405,13 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
     </p>
 
     <!-- 10.5.1 -->
-    <h4 id="sec-10-5-1" class="section-h3"><span class="sec-num">10.5.1</span> Serialización sin clases derivadas</h4>
-    <div class="code-block">
-      <div class="code-header">
+    <h4 id="sec-10-5-1" class="section-h3 h4 fw-bold"><span class="sec-num">10.5.1</span> Serialización sin clases derivadas</h4>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Ejemplo completo — JSON sin clases derivadas (C#)</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="kw">using</span> System;
+<pre class="mb-0 p-3"><code><span class="kw">using</span> System;
 <span class="kw">using</span> System.Collections.Generic;
 <span class="kw">using</span> System.IO;
 <span class="kw">using</span> System.Text.Json;
@@ -824,7 +419,7 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
 <span class="kw">class</span> <span class="ty">Program</span>
 {
     <span class="kw">static</span> <span class="ty">List</span>&lt;<span class="ty">Persona</span>&gt; personas = <span class="kw">new</span> <span class="ty">List</span>&lt;<span class="ty">Persona</span>&gt;();
-    <span class="kw">static string</span> fichero = <span class="st">"../../../personas.json"</span>;
+    <span class="kw">static string</span> fichero = <span class="st">"personas.json"</span>;
 
     <span class="kw">static void</span> <span class="mt">Main</span>(<span class="kw">string</span>[] args)
     {
@@ -842,7 +437,8 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
 
     <span class="kw">public static void</span> <span class="mt">Guardar</span>(<span class="kw">string</span> fichero, <span class="ty">List</span>&lt;<span class="ty">Persona</span>&gt; objetos)
     {
-        <span class="kw">string</span> jsonString = <span class="ty">JsonSerializer</span>.<span class="mt">Serialize</span>(objetos);
+        <span class="ty">JsonSerializerOptions</span> options = <span class="kw">new</span> <span class="ty">JsonSerializerOptions</span> { WriteIndented = <span class="kw">true</span> };
+        <span class="kw">string</span> jsonString = <span class="ty">JsonSerializer</span>.<span class="mt">Serialize</span>(objetos, options);
         <span class="ty">File</span>.<span class="mt">WriteAllText</span>(fichero, jsonString);
     }
 
@@ -875,8 +471,8 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
     </div>
 
     <!-- 10.5.2 -->
-    <div id="sec-10-5-2" class="exercise-box">
-      <h4 class="section-h3"><span class="sec-num">10.5.2</span> Ejercicio propuesto</h4>
+    <div id="sec-10-5-2" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <h4 class="section-h3 h4 fw-bold"><span class="sec-num">10.5.2</span> Ejercicio propuesto</h4>
       <p>
         Crea un programa capaz de serializar/deserializar una lista de <strong>Animales</strong> controlando los posibles errores con <code>try-catch</code>.
       </p>
@@ -888,7 +484,7 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
             <li>Constructores por defecto y completo.</li>
             <li>
               Método <code>ToString()</code> que devuelve un <code>string</code> como por ejemplo:
-              <div class="sample-output">Animal – Tintín – perro - 10</div>
+              <div class="sample-output rounded-3 p-3 my-3">Animal – Tintín – perro - 10</div>
             </li>
             <li>Implementar <code>IComparable&lt;Animal&gt;</code> para ordenar por nombre y especie.</li>
           </ul>
@@ -908,16 +504,16 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
     </div>
 
     <!-- 10.5.3 -->
-    <h4 id="sec-10-5-3" class="section-h3"><span class="sec-num">10.5.3</span> Serialización con clases derivadas</h4>
+    <h4 id="sec-10-5-3" class="section-h3 h4 fw-bold"><span class="sec-num">10.5.3</span> Serialización con clases derivadas</h4>
     <p>
       Para trabajar con polimorfismo en JSON (.NET 7 o superior), debemos añadir <code>using System.Text.Json.Serialization;</code> y usar el atributo <code>[JsonDerivedType]</code> en la <strong>clase base</strong> (incluyendo la propia clase base si no es <code>abstract</code> y se van a instanciar objetos suyos):
     </p>
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Anotación polimórfica en la clase base (C#)</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="at">[JsonDerivedType(typeof(Persona), typeDiscriminator: nameof(Persona))]</span>
+<pre class="mb-0 p-3"><code><span class="at">[JsonDerivedType(typeof(Persona), typeDiscriminator: nameof(Persona))]</span>
 <span class="at">[JsonDerivedType(typeof(Alumno), typeDiscriminator: nameof(Alumno))]</span>
 <span class="at">[JsonDerivedType(typeof(Profesor), typeDiscriminator: nameof(Profesor))]</span>
 
@@ -931,19 +527,19 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
       En la práctica, esto consiste en la inserción de propiedades adicionales en el JSON que ayuden a identificar el tipo específico que fue serializado.
     </p>
 
-    <figure class="doc-figure">
-      <img src="tema10_serializacion_img/json_polimorfismo.png" alt="Ejemplo de archivo JSON con discriminador $type para Persona, Profesor y Alumno">
-      <figcaption>JSON generado con el discriminador de tipo <code>$type</code> para cada clase derivada.</figcaption>
+    <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="tema10_serializacion_img/json_polimorfismo.png" alt="Ejemplo de archivo JSON con discriminador $type para Persona, Profesor y Alumno">
+      <figcaption class="figure-caption mt-2 small">JSON generado con el discriminador de tipo <code>$type</code> para cada clase derivada.</figcaption>
     </figure>
 
     <p>Veamos un ejemplo con <code>Persona</code> (clase base), <code>Alumno</code> y <code>Profesor</code>:</p>
 
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Clases Persona, Alumno y Profesor (C#)</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="kw">using</span> System.Text.Json.Serialization;
+<pre class="mb-0 p-3"><code><span class="kw">using</span> System.Text.Json.Serialization;
 
 <span class="at">[JsonDerivedType(typeof(Persona), typeDiscriminator: nameof(Persona))]</span>
 <span class="at">[JsonDerivedType(typeof(Alumno), typeDiscriminator: nameof(Alumno))]</span>
@@ -1005,12 +601,12 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
 }</code></pre>
     </div>
 
-    <div class="code-block">
-      <div class="code-header">
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
         <span>Clase Program — Guardar y Cargar JSON polimórfico (C#)</span>
-        <button class="copy-btn" type="button" onclick="copyCode(this)">Copiar</button>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
       </div>
-<pre><code><span class="kw">using</span> System;
+<pre class="mb-0 p-3"><code><span class="kw">using</span> System;
 <span class="kw">using</span> System.Collections.Generic;
 <span class="kw">using</span> System.IO;
 <span class="kw">using</span> System.Text.Json;
@@ -1070,8 +666,8 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
     </div>
 
     <!-- 10.5.4 -->
-    <div id="sec-10-5-4" class="exercise-box">
-      <h4 class="section-h3"><span class="sec-num">10.5.4</span> Ejercicio propuesto</h4>
+    <div id="sec-10-5-4" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <h4 class="section-h3 h4 fw-bold"><span class="sec-num">10.5.4</span> Ejercicio propuesto</h4>
       <p>Crea un programa para serializar/deserializar animales con herencia:</p>
 
       <p><strong>Clase <code>Animal</code></strong> (base, clase abstracta):</p>
@@ -1108,7 +704,7 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
 
       <p><strong>Requisitos:</strong></p>
       <ol>
-        <li>Las anotaciones para las clases derivadas <code>[JsonDerivedType]</code> deben colocarse sobre la clase base.</li>
+        <li>Coloca las anotaciones <code>[JsonDerivedType]</code> sobre la clase base <code>Animal</code> solo para las clases concretas derivadas (<code>Perro</code>, <code>Gato</code> y <code>Pato</code>), ya que <code>Animal</code> es <code>abstract</code> y no se instancia directamente.</li>
         <li>Control de errores con <code>try-catch</code>.</li>
         <li>Gestión de duplicados al cargar (mismo nombre y clase).</li>
       </ol>
@@ -1116,16 +712,60 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
       <p><strong>Menú con opciones:</strong></p>
       <ul>
         <li><strong>Añadir:</strong> introducir animales (perros, gatos o patos).</li>
-        <li><strong>Guardar:</strong> ordenar y guardar en <code>../../../datos/animales.json</code> (crear carpeta si no existe).</li>
+        <li><strong>Guardar:</strong> ordenar y guardar en <code>./datos/animales.json</code> (crear carpeta con <code>Directory.CreateDirectory</code> si no existe).</li>
         <li><strong>Cargar:</strong> leer del fichero al iniciar el programa.</li>
         <li><strong>Listar:</strong> mostrar todos los animales.</li>
-        <li><strong>Buscar:</strong> por nombre, peso, color (solo gatos) o raza (solo perros).</li>
+        <li><strong>Buscar:</strong> por nombre, peso, color (solo gatos) o raza (solo perros) &mdash; puedes apoyarte en <em>pattern matching</em> (<code>a is Gato g</code>) o LINQ (<code>animales.OfType&lt;Gato&gt;()</code>).</li>
         <li><strong>Borrar:</strong> eliminar el fichero.</li>
       </ul>
     </div>
+
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <strong>Nota sobre tildes en JSON:</strong> por defecto, <code>System.Text.Json</code> escapa caracteres no ASCII como <code>"Pérez"</code> a <code>"P\u00E9rez"</code> (es JSON 100 % válido y al deserializar se recupera la tilde exacta). Si prefieres ver las tildes literales en el fichero, añade <code>Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping</code> (en <code>System.Text.Encodings.Web</code>) dentro de <code>JsonSerializerOptions</code>.
+    </div>
+
+    <h4 class="section-h3 h4 fw-bold">Resumen comparativo: Texto manual vs. XML vs. JSON</h4>
+    <div class="table-wrap table-responsive my-3">
+      <table class="data-table table table-bordered table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Característica</th>
+            <th>Texto plano «manual» (CSV / <code>;</code>)</th>
+            <th>XML (<code>XmlSerializer</code>)</th>
+            <th>JSON (<code>System.Text.Json</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Requisitos de la clase</td>
+            <td>Ninguno (tú escribes el parseo)</td>
+            <td>Clase <code>public</code>, propiedades públicas y constructor vacío obligatorio</td>
+            <td>Propiedades públicas (constructor vacío o constructor con nombres coincidentes)</td>
+          </tr>
+          <tr>
+            <td>Herencia / polimorfismo</td>
+            <td>Manual (prefijo con tipo de clase + <code>switch</code>)</td>
+            <td>Pasando <code>new Type[] { ... }</code> al constructor de <code>XmlSerializer</code></td>
+            <td>Atributos <code>[JsonDerivedType]</code> en la clase base (.NET 7+)</td>
+          </tr>
+          <tr>
+            <td>Legibilidad y tamaño</td>
+            <td>Muy compacto, frágil si el texto contiene el separador (<code>;</code>)</td>
+            <td>Legible pero verboso (etiquetas de apertura/cierre)</td>
+            <td>Muy legible, compacto y estándar en APIs web y configuración</td>
+          </tr>
+          <tr>
+            <td>Cuándo usarlo</td>
+            <td>Ejercicios didácticos o exportación sencilla a hojas de cálculo</td>
+            <td>Integración con sistemas empresariales, facturas o estándares XML</td>
+            <td>Opción recomendada por defecto en .NET moderno y servicios REST</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
-  <footer>
+  <footer class="text-center text-body-secondary small mt-5 pt-3 border-top">
     1º DAM &middot; Programación en C# &middot; Tema 10: Serialización
   </footer>
 </div>
@@ -1163,8 +803,8 @@ serializer.<span class="mt">Serialize</span>(stream, ListaDeObjetos);</code></pr
   });
 </script>
 
-
 <!-- site-nav-scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../assets/site-data.js"></script>
 <script src="../assets/nav.js"></script>
 <!-- /site-nav-scripts -->

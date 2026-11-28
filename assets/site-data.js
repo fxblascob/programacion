@@ -48,19 +48,15 @@ window.SITE_DATA = {
         },
         {
           "id": "sec-1-4-1",
-          "text": "1.4.1. Compilador online"
+          "text": "1.4.1. Linux / LliureX (1ª Ev.): Mono y Geany"
         },
         {
           "id": "sec-1-4-2",
-          "text": "1.4.2. Mono en Linux (y Geany)"
+          "text": "1.4.2. Windows (1ª Ev.): .NET y Geany"
         },
         {
           "id": "sec-1-4-3",
-          "text": "1.4.3. Windows: Visual Studio"
-        },
-        {
-          "id": "sec-1-4-4",
-          "text": "1.4.4. Windows ligero: .NET y Geany"
+          "text": "1.4.3. Windows (2ª y 3ª Ev.): Visual Studio"
         },
         {
           "id": "sec-1-5",
@@ -258,8 +254,8 @@ window.SITE_DATA = {
       "badge": "Tema 3 · 1ª Evaluación",
       "title": "Tema 3: Tipos de datos básicos",
       "shortTitle": "Tema 3: Tipos de datos básicos",
-      "subtitle": "Enteros, bits, reales, precisión, formateo, cambios de base, Math, char, string, bool, const y enum",
-      "keywords": "byte short int long float double decimal char string bool enum const var bits math typecast cast formato base binario hexadecimal",
+      "subtitle": "Enteros, reales, precisión, formateo, cambios de base, Math, char, string, bool, const y enum",
+      "keywords": "byte short int long float double decimal char string bool enum const var math typecast cast formato base binario hexadecimal",
       "group": "eval1",
       "path": "03_tipos_datos_basicos/03_tipos_datos_basicos.html",
       "prev": "tema-02",
@@ -273,10 +269,6 @@ window.SITE_DATA = {
         {
           "id": "sec-3-1-3",
           "text": "3.1.3. Incremento, decremento y abreviadas"
-        },
-        {
-          "id": "sec-3-1-6",
-          "text": "3.1.6. Operaciones con bits"
         },
         {
           "id": "sec-3-2",
@@ -540,43 +532,39 @@ window.SITE_DATA = {
         },
         {
           "id": "sec-6-18",
-          "text": "6.18. Sobrecarga de operadores (Ampliación)"
+          "text": "6.18. Clases abstractas e interfaces"
+        },
+        {
+          "id": "sec-6-18-1",
+          "text": "6.18.1. Clases abstractas"
+        },
+        {
+          "id": "sec-6-18-1-1",
+          "text": "6.18.1.1. Clases abstractas a partir de otras"
+        },
+        {
+          "id": "sec-6-18-1-2",
+          "text": "6.18.1.2. Clases abstractas sin métodos abstractos"
+        },
+        {
+          "id": "sec-6-18-2",
+          "text": "6.18.2. Interfaces"
+        },
+        {
+          "id": "sec-6-18-3",
+          "text": "6.18.3. Polimorfismo con clases abstractas o interfaces"
+        },
+        {
+          "id": "sec-6-18-4",
+          "text": "6.18.4. Clases selladas"
+        },
+        {
+          "id": "sec-6-18-4-1",
+          "text": "6.18.4.1. Ventajas de una clase sellada"
         },
         {
           "id": "sec-6-19",
-          "text": "6.19. Clases abstractas e interfaces"
-        },
-        {
-          "id": "sec-6-19-1",
-          "text": "6.19.1. Clases abstractas"
-        },
-        {
-          "id": "sec-6-19-1-1",
-          "text": "6.19.1.1. Clases abstractas a partir de otras"
-        },
-        {
-          "id": "sec-6-19-1-2",
-          "text": "6.19.1.2. Clases abstractas sin métodos abstractos"
-        },
-        {
-          "id": "sec-6-19-2",
-          "text": "6.19.2. Interfaces"
-        },
-        {
-          "id": "sec-6-19-3",
-          "text": "6.19.3. Polimorfismo con clases abstractas o interfaces"
-        },
-        {
-          "id": "sec-6-19-4",
-          "text": "6.19.4. Clases selladas"
-        },
-        {
-          "id": "sec-6-19-4-1",
-          "text": "6.19.4.1. Ventajas de una clase sellada"
-        },
-        {
-          "id": "sec-6-20",
-          "text": "6.20. Proyectos completos propuestos (Ampliación)"
+          "text": "6.19. Proyectos completos propuestos (Ampliación)"
         }
       ]
     },
